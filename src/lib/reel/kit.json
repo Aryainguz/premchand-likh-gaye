@@ -1,0 +1,497 @@
+{
+  "algu-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "algu-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "algu-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "alopidin-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "alopidin-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "alopidin-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "apron": {
+    "width": 955,
+    "height": 501,
+    "pin": [477.3, 57.3]
+  },
+  "babu-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "babu-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "babu-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "bhaisahab-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "bhaisahab-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "bhaisahab-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "boss-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "boss-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "boss-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "chhota-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "chhota-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "chhota-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "cover": {
+    "width": 408,
+    "height": 541,
+    "pin": [204, 24]
+  },
+  "elder-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "elder-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "elder-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "father-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "father-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "father-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "halku-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "halku-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "halku-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "hamid-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "hamid-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "hamid-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "heera-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "heera-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "ishwari-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "ishwari-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "ishwari-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "jhuri-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "jhuri-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "jhuri-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "jumman-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "jumman-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "jumman-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "kaki-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "kaki-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "kaki-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "kid-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "kid-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "kid-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "man-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "man-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "man-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "mother-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "mother-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "mother-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "moti-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "moti-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "place-bazaar": {
+    "width": 720,
+    "height": 1280,
+    "pin": [0, 0]
+  },
+  "place-classroom": {
+    "width": 720,
+    "height": 1280,
+    "pin": [0, 0]
+  },
+  "place-home": {
+    "width": 720,
+    "height": 1280,
+    "pin": [0, 0]
+  },
+  "place-night": {
+    "width": 720,
+    "height": 1280,
+    "pin": [0, 0]
+  },
+  "place-office": {
+    "width": 720,
+    "height": 1280,
+    "pin": [0, 0]
+  },
+  "place-party": {
+    "width": 720,
+    "height": 1280,
+    "pin": [0, 0]
+  },
+  "place-road": {
+    "width": 720,
+    "height": 1280,
+    "pin": [0, 0]
+  },
+  "place-village": {
+    "width": 720,
+    "height": 1280,
+    "pin": [0, 0]
+  },
+  "prop-bill": {
+    "width": 188,
+    "height": 261,
+    "pin": [94, 22.7]
+  },
+  "prop-book": {
+    "width": 261,
+    "height": 201,
+    "pin": [130.7, 22.7]
+  },
+  "prop-brokenheart": {
+    "width": 248,
+    "height": 221,
+    "pin": [124, 22.7]
+  },
+  "prop-cake": {
+    "width": 235,
+    "height": 235,
+    "pin": [117.3, 22.7]
+  },
+  "prop-clock": {
+    "width": 208,
+    "height": 228,
+    "pin": [104, 22.7]
+  },
+  "prop-coin": {
+    "width": 181,
+    "height": 181,
+    "pin": [90.7, 22.7]
+  },
+  "prop-cricket": {
+    "width": 235,
+    "height": 255,
+    "pin": [117.3, 22.7]
+  },
+  "prop-food": {
+    "width": 275,
+    "height": 181,
+    "pin": [137.3, 22.7]
+  },
+  "prop-gift": {
+    "width": 215,
+    "height": 228,
+    "pin": [107.3, 22.7]
+  },
+  "prop-heart": {
+    "width": 235,
+    "height": 221,
+    "pin": [117.3, 22.7]
+  },
+  "prop-key": {
+    "width": 148,
+    "height": 241,
+    "pin": [74, 22.7]
+  },
+  "prop-laptop": {
+    "width": 288,
+    "height": 215,
+    "pin": [144, 22.7]
+  },
+  "prop-letter": {
+    "width": 255,
+    "height": 195,
+    "pin": [127.3, 22.7]
+  },
+  "prop-marksheet": {
+    "width": 201,
+    "height": 255,
+    "pin": [100.7, 22.7]
+  },
+  "prop-medicine": {
+    "width": 168,
+    "height": 241,
+    "pin": [84, 22.7]
+  },
+  "prop-money": {
+    "width": 275,
+    "height": 188,
+    "pin": [137.3, 22.7]
+  },
+  "prop-parcel": {
+    "width": 228,
+    "height": 201,
+    "pin": [114, 22.7]
+  },
+  "prop-phone": {
+    "width": 161,
+    "height": 261,
+    "pin": [80.7, 22.7]
+  },
+  "prop-scooter": {
+    "width": 301,
+    "height": 248,
+    "pin": [150.7, 22.7]
+  },
+  "prop-suitcase": {
+    "width": 248,
+    "height": 228,
+    "pin": [124, 22.7]
+  },
+  "prop-tea": {
+    "width": 188,
+    "height": 221,
+    "pin": [94, 22.7]
+  },
+  "prop-trophy": {
+    "width": 221,
+    "height": 241,
+    "pin": [110.7, 22.7]
+  },
+  "prop-umbrella": {
+    "width": 275,
+    "height": 255,
+    "pin": [137.3, 22.7]
+  },
+  "rider-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "rider-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "rider-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "sign": {
+    "width": 608,
+    "height": 175,
+    "pin": [304, 24]
+  },
+  "toran": {
+    "width": 808,
+    "height": 161,
+    "pin": [404, 24]
+  },
+  "vanshidhar-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "vanshidhar-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "vanshidhar-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "woman-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "woman-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "woman-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  }
+}
