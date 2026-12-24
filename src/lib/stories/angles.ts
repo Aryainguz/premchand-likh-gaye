@@ -2,8 +2,9 @@ import type { StoryId } from "./catalog";
 
 /**
  * An angle is one way a modern day can meet a story. Everything that touches
- * Premchand's text is written by hand here, so no model ever speaks for him:
- * Prism only picks an angle, and 105B only writes about the visitor's own day.
+ * Premchand's text is fixed here in advance, so nothing about a story is made up
+ * while a visitor waits: Prism only picks an angle, and 105B only writes about the
+ * visitor's own day.
  *
  * `{a|b}` holds a masculine and a feminine form; see `inflect`.
  */

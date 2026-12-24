@@ -1,0 +1,143 @@
+.section {
+  background: var(--neel);
+  color: var(--white);
+  height: calc(var(--stops) * 78vh);
+  position: relative;
+}
+
+.view {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1.25fr 1fr;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  padding-inline: var(--edge);
+  position: sticky;
+  top: 0;
+}
+
+/* The same marigold border the little stage wears. */
+.view::before {
+  background: url("/border.svg") center / auto 100% repeat-x;
+  content: "";
+  height: 4rem;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.lines {
+  align-self: center;
+  display: grid;
+  font-family: var(--font-sign), serif;
+  font-size: clamp(1.75rem, 0.9rem + 3.1vw, 3.9rem);
+  gap: 0.35em;
+  line-height: 1.3;
+}
+
+.lines p {
+  opacity: 0.2;
+  transition:
+    opacity 0.35s,
+    color 0.35s,
+    transform 0.5s var(--snap);
+}
+
+.lines p[data-said="true"] {
+  opacity: 1;
+}
+
+.lines p[data-now="true"] {
+  color: var(--gold);
+  transform: translateX(0.4em);
+}
+
+.stage {
+  align-self: end;
+  height: min(82vh, 50rem);
+  position: relative;
+}
+
+.spot {
+  aspect-ratio: 1;
+  background: #3f3dae;
+  border-radius: 50%;
+  bottom: -14%;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 112%;
+}
+
+.year {
+  background: url("/kit/sign.webp") center / 100% 100%;
+  color: var(--ink);
+  display: grid;
+  font-family: var(--font-sign), serif;
+  font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+  font-variant-numeric: tabular-nums;
+  height: 1.95em;
+  left: 50%;
+  line-height: 1;
+  padding-top: 0.24em;
+  place-items: center;
+  position: absolute;
+  top: 1%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 5em;
+  z-index: 1;
+}
+
+.year::before,
+.year::after {
+  background: var(--white);
+  bottom: 88%;
+  content: "";
+  height: 60vh;
+  position: absolute;
+  width: 3px;
+}
+
+.year::before {
+  left: 13%;
+}
+
+.year::after {
+  right: 13%;
+}
+
+.puppet {
+  bottom: 0;
+  height: 82%;
+  left: 0;
+  position: absolute;
+  width: 100%;
+}
+
+@media (max-width: 55rem) {
+  .view {
+    gap: 0;
+    grid-template: auto 1fr / 1fr;
+    padding-top: 6.4rem;
+  }
+
+  .view::before {
+    height: 2.6rem;
+  }
+
+  .stage {
+    height: 100%;
+  }
+
+  .spot {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines p {
+    opacity: 1;
+  }
+}

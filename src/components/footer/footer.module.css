@@ -1,0 +1,78 @@
+.footer {
+  background: linear-gradient(#ff9d5c, var(--mango) 60%);
+  isolation: isolate;
+  margin-top: -4rem;
+  overflow: clip;
+  padding-top: clamp(5rem, 13vh, 8rem);
+  position: relative;
+}
+
+/* The torn edge of the night. */
+.footer::before {
+  background:
+    url("/site/hills-night.webp") center top / max(100%, 78rem) auto no-repeat;
+  content: "";
+  height: 7rem;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: scaleY(-1);
+}
+
+.sun {
+  aspect-ratio: 1;
+  background:
+    url("/site/sun-disc.webp") center / 72% auto no-repeat,
+    url("/site/sun-rays.webp") center / contain no-repeat;
+  bottom: -9vw;
+  left: 50%;
+  max-width: 62rem;
+  min-width: 36rem;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 64vw;
+  z-index: -1;
+}
+
+.words {
+  padding: clamp(2rem, 6vh, 4rem) var(--edge) 0;
+  text-align: center;
+}
+
+.words h2 {
+  font-size: var(--step-4);
+}
+
+.books {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-sign), serif;
+  font-size: var(--step-1);
+  gap: 0.35rem 2rem;
+  justify-content: center;
+  line-height: 1.5;
+  list-style: none;
+  margin: 1.4rem auto 0;
+  max-width: 52rem;
+  padding: 0;
+}
+
+.cast {
+  height: clamp(15rem, 44vh, 26rem);
+  margin-top: 2.5rem;
+  width: 100%;
+}
+
+.credits {
+  background:
+    url("/border.svg") top / auto 4rem repeat-x,
+    var(--neel);
+  color: var(--white);
+  display: flex;
+  flex-wrap: wrap;
+  font-weight: 500;
+  gap: 0.3rem 2.4rem;
+  justify-content: center;
+  padding: 5.6rem var(--edge) 2.2rem;
+}

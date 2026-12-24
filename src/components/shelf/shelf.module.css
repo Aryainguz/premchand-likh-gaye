@@ -1,0 +1,147 @@
+.shelf {
+  background: url("/site/grain.webp"), var(--mango);
+  padding-block: clamp(4.5rem, 10vh, 7.5rem) clamp(4rem, 9vh, 6.5rem);
+  position: relative;
+}
+
+.words {
+  display: grid;
+  gap: 0.6rem 3rem;
+  padding-inline: var(--edge);
+}
+
+.words h2 {
+  font-size: var(--step-3);
+}
+
+.words p {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 34rem;
+}
+
+@media (min-width: 62rem) {
+  .words {
+    align-items: end;
+    grid-template-columns: auto 1fr;
+  }
+
+  .words p {
+    justify-self: end;
+  }
+}
+
+.line {
+  --sway: 0deg;
+  /* The rope. */
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 2.3rem / 100% 4px no-repeat local;
+  display: flex;
+  gap: clamp(1.1rem, 2.4vw, 2.2rem);
+  list-style: none;
+  margin-top: clamp(1rem, 3vh, 2rem);
+  overflow: auto clip;
+  overflow-clip-margin: 3rem;
+  padding: 1rem var(--edge) 3.2rem;
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.peg {
+  flex: none;
+  position: relative;
+  scroll-snap-align: start;
+  transform: rotate(var(--sway));
+  transform-origin: 50% 1.3rem;
+  width: clamp(12.5rem, 62vw, 16.5rem);
+}
+
+/* No two hang exactly alike. */
+.peg:nth-child(3n + 1) {
+  rotate: -1.3deg;
+}
+
+.peg:nth-child(3n) {
+  rotate: 1.1deg;
+}
+
+.peg:nth-child(even) {
+  transform: rotate(calc(var(--sway) * 1.35));
+}
+
+.peg::before,
+.peg::after {
+  background: url("/site/clothespin.webp") center / contain no-repeat;
+  content: "";
+  height: 4.2rem;
+  position: absolute;
+  top: -0.3rem;
+  width: 1.9rem;
+  z-index: 1;
+}
+
+.peg::before {
+  left: 14%;
+}
+
+.peg::after {
+  right: 14%;
+}
+
+.poster {
+  background: var(--white);
+  box-shadow: var(--lift);
+  display: block;
+  margin-top: 2.1rem;
+  padding: 0.7rem 0.7rem 0.9rem;
+  text-decoration: none;
+  transition: transform 0.4s var(--snap);
+}
+
+.poster:hover {
+  transform: translateY(0.5rem) scale(1.025);
+}
+
+.still {
+  aspect-ratio: 9 / 14.4;
+  background: var(--neel);
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+.still img,
+.still video {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: top;
+  position: absolute;
+  width: 100%;
+}
+
+.still video {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.still video[data-playing="true"] {
+  opacity: 1;
+}
+
+.label {
+  display: grid;
+  line-height: 1.35;
+  padding: 0.8rem 0.3rem 0;
+}
+
+.label strong {
+  font-family: var(--font-sign), serif;
+  font-size: 1.32rem;
+  font-weight: 400;
+}
+
+.label span {
+  font-size: 1.05rem;
+}

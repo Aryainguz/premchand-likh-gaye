@@ -12,7 +12,8 @@
     "types": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:live": "node --env-file=.env.local node_modules/vitest/vitest.mjs run --project live",
-    "kit": "tsx art/build.ts && biome format --write src/lib/reel/kit.json"
+    "kit": "tsx art/build.ts && biome format --write src/lib/reel/kit.json",
+    "backstage": "node --env-file=.env.local --conditions=react-server --import tsx scripts/record-backstage.ts"
   },
   "dependencies": {
     "@mediabunny/aac-encoder": "^1.66.8",

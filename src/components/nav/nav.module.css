@@ -4,7 +4,12 @@
   position: fixed;
   right: 0;
   top: 0;
+  transition: transform 0.45s var(--glide);
   z-index: 20;
+}
+
+.hang[data-away="true"]:not(:focus-within) {
+  transform: translateY(-120%);
 }
 
 .board {

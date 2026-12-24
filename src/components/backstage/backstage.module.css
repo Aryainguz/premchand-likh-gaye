@@ -1,0 +1,335 @@
+.backstage {
+  background: var(--night);
+  color: var(--white);
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(5rem, 13vh, 9rem) var(--edge) clamp(12rem, 24vw, 21rem);
+  position: relative;
+}
+
+.sky {
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.stars {
+  background: url("/site/stars.webp") top / 75rem auto repeat;
+  inset: 0;
+  opacity: 0.55;
+  position: absolute;
+}
+
+.moon {
+  aspect-ratio: 1;
+  background: url("/site/moon-disc.webp") center / contain no-repeat;
+  position: absolute;
+  right: 7vw;
+  top: 5rem;
+  width: clamp(6rem, 13vw, 12rem);
+}
+
+.intro {
+  display: grid;
+  gap: 1rem;
+}
+
+.intro h2 {
+  font-size: var(--step-3);
+  max-width: min(100%, 70vw);
+}
+
+.intro > p {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 44rem;
+}
+
+.clock {
+  display: flex;
+  font-weight: 700;
+  gap: 3px;
+  list-style: none;
+  margin-top: 1.6rem;
+  padding: 0;
+}
+
+.clock li {
+  background: var(--gold);
+  color: var(--ink);
+  display: grid;
+  flex-basis: 0;
+  line-height: 1.3;
+  min-width: 4.6rem;
+  overflow: hidden;
+  padding: 0.7rem 0.75rem 0.5rem;
+}
+
+.clock li:first-child {
+  border-radius: 0.6rem 0 0 0.6rem;
+}
+
+.clock li:last-child {
+  border-radius: 0 0.6rem 0.6rem 0;
+}
+
+.clock [data-who="Prism"] {
+  background: var(--sky);
+}
+
+.clock [data-who="105B"] {
+  background: #ff8fbb;
+}
+
+.clock [data-who="Bulbul"] {
+  background: #ff9a4d;
+}
+
+.clock li span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.steps {
+  display: grid;
+  gap: clamp(4.5rem, 12vh, 8rem);
+  list-style: none;
+  margin-top: clamp(4rem, 11vh, 7rem);
+  padding: 0;
+}
+
+.step {
+  align-items: start;
+  display: grid;
+  gap: 1.8rem clamp(2rem, 6vw, 6rem);
+}
+
+.who {
+  max-width: 29rem;
+}
+
+.who h3 {
+  color: var(--gold);
+  font-size: calc(var(--step-3) * 0.92);
+}
+
+.who p {
+  font-size: calc(var(--step-0) * 1.1);
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 62rem) {
+  .step {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .who {
+    position: sticky;
+    top: 9rem;
+  }
+}
+
+.voices {
+  display: grid;
+  gap: 1rem;
+}
+
+.voice {
+  align-items: center;
+  background: var(--neel);
+  border-radius: 1rem;
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.1rem 1.4rem 1.1rem 1.2rem;
+}
+
+.play {
+  background: var(--gold);
+  border-radius: 50%;
+  color: var(--ink);
+  flex: none;
+  height: 3.6rem;
+  padding: 0.85rem;
+  transition: transform 0.3s var(--snap);
+  width: 3.6rem;
+}
+
+.play:hover {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.play svg {
+  fill: currentColor;
+}
+
+.said {
+  flex: 1;
+  min-width: 0;
+}
+
+.wave {
+  height: 2.6rem;
+  width: 100%;
+}
+
+.wave rect {
+  fill: rgb(255 255 255 / 0.42);
+}
+
+.wave rect[data-heard="true"] {
+  fill: var(--gold);
+}
+
+.said p {
+  font-size: calc(var(--step-0) * 1.04);
+  line-height: 1.45;
+  margin-top: 0.5rem;
+}
+
+.prism {
+  height: auto;
+  max-width: 46rem;
+  overflow: visible;
+  width: 100%;
+}
+
+.prism line {
+  stroke: rgb(255 255 255 / 0.13);
+  stroke-width: 1.5;
+}
+
+.prism circle {
+  fill: #fff0bd;
+}
+
+.prism .brightest {
+  fill: var(--kesari);
+}
+
+.prism text {
+  fill: var(--white);
+  text-anchor: middle;
+}
+
+.starName {
+  font-family: var(--font-sign), serif;
+  font-size: 1.9rem;
+}
+
+.starShare {
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.drafts {
+  color: var(--ink);
+  display: grid;
+  gap: 0.8rem;
+  list-style: none;
+  padding: 0;
+}
+
+.drafts li {
+  background: #8d8ac4;
+  border-radius: 0.3rem;
+  line-height: 1.45;
+  padding: 0.65rem 1rem 0.5rem;
+  text-decoration: line-through;
+  text-decoration-color: rgb(27 22 80 / 0.55);
+}
+
+.drafts li:nth-child(odd) {
+  rotate: -0.5deg;
+}
+
+.drafts li:nth-child(even) {
+  rotate: 0.6deg;
+}
+
+.drafts li[data-chosen="true"] {
+  background: var(--gold);
+  box-shadow: var(--lift);
+  font-size: calc(var(--step-0) * 1.16);
+  font-weight: 700;
+  margin-block: 0.5rem;
+  order: -1;
+  padding: 1rem 1.2rem 0.8rem;
+  rotate: -1.4deg;
+  text-decoration: none;
+}
+
+@media (min-width: 44rem) {
+  .drafts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .drafts li[data-chosen="true"] {
+    grid-column: 1 / -1;
+  }
+}
+
+.table {
+  background: var(--neel);
+  border-radius: 1rem;
+  padding: 1.4rem;
+}
+
+.pieces {
+  height: clamp(20rem, 48vh, 28rem);
+  width: 100%;
+}
+
+.hands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+
+.hands button {
+  background: var(--white);
+  border-radius: 0.7rem;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0.7rem 1.2rem 0.55rem;
+}
+
+.hands button:first-child {
+  background: var(--gold);
+}
+
+.hands button:active {
+  transform: translateY(2px);
+}
+
+.hills {
+  background:
+    url("/site/hills-night.webp") center top / max(100%, 78rem) auto no-repeat;
+  bottom: -1px;
+  height: clamp(9rem, 17vw, 17rem);
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+@media (max-width: 44rem) {
+  .moon {
+    opacity: 0.9;
+    top: 1.6rem;
+  }
+
+  .intro h2 {
+    max-width: 78vw;
+  }
+
+  .clock {
+    flex-wrap: wrap;
+  }
+
+  .voice {
+    align-items: start;
+    padding: 1rem;
+  }
+}
