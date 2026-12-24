@@ -1,0 +1,108 @@
+.hang {
+  left: 0;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 20;
+}
+
+.board {
+  align-items: center;
+  animation: settle 2.6s ease-out both;
+  background: var(--white);
+  border-radius: 0.95rem;
+  box-shadow: var(--lift);
+  display: flex;
+  gap: 1.6rem;
+  margin: 1.7rem auto 0;
+  padding: 0.5rem 0.55rem 0.5rem 1.1rem;
+  pointer-events: auto;
+  position: relative;
+  transform-origin: 50% -3rem;
+  width: fit-content;
+}
+
+/* The two strings it hangs from. */
+.board::before,
+.board::after {
+  background: var(--white);
+  bottom: 100%;
+  content: "";
+  height: 2.4rem;
+  position: absolute;
+  width: 3px;
+}
+
+.board::before {
+  left: 2.2rem;
+}
+
+.board::after {
+  right: 2.2rem;
+}
+
+@keyframes settle {
+  0% {
+    transform: translateY(-6rem) rotate(-5deg);
+  }
+  22% {
+    transform: translateY(0) rotate(3.4deg);
+  }
+  45% {
+    transform: rotate(-2deg);
+  }
+  68% {
+    transform: rotate(1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.name {
+  align-items: center;
+  display: flex;
+  font-family: var(--font-sign), serif;
+  font-size: 1.35rem;
+  gap: 0.6rem;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sun {
+  background: radial-gradient(
+    circle,
+    var(--gold) 38%,
+    var(--kesari) 40% 68%,
+    transparent 70%
+  );
+  height: 1.7rem;
+  width: 1.7rem;
+}
+
+.links {
+  display: flex;
+  font-weight: 600;
+  gap: 1.5rem;
+}
+
+.links a {
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+
+.links a:hover {
+  text-decoration-color: var(--rani);
+}
+
+@media (max-width: 44rem) {
+  .links {
+    display: none;
+  }
+
+  .board {
+    margin-top: 1.1rem;
+  }
+}

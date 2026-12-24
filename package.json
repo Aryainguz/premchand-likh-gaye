@@ -12,9 +12,10 @@
     "types": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:live": "node --env-file=.env.local node_modules/vitest/vitest.mjs run --project live",
-    "kit": "tsx art/build.ts"
+    "kit": "tsx art/build.ts && biome format --write src/lib/reel/kit.json"
   },
   "dependencies": {
+    "@mediabunny/aac-encoder": "^1.66.8",
     "mediabunny": "^1.66.8",
     "next": "16.5.3",
     "react": "19.3.1",

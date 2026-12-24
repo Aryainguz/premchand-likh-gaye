@@ -36,6 +36,8 @@ export interface Assets {
   fonts: { sign: Font; caption: Font };
   /** The story film at a given moment, or null while it is still loading. */
   filmFrame: (t: number) => CanvasImageSource | null;
+  /** Where the reel was made, written small under the last title. */
+  address?: string;
 }
 
 export type Show = Pick<ReelScript, "story" | "title" | "tender" | "scene">;
@@ -271,6 +273,15 @@ function drawEnding(
     font: assets.fonts.sign,
     color: PAPER,
     scale: snap((t - ending.end) / 0.25),
+  });
+  if (!assets.address) return;
+  write(ctx, assets.address, {
+    x: 540,
+    y: CAPTION_Y + 84,
+    size: 40,
+    font: { ...assets.fonts.caption, weight: 500 },
+    color: "#ffc23a",
+    scale: smooth((t - ending.end - 0.3) / 0.3),
   });
 }
 

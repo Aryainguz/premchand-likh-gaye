@@ -1,15 +1,41 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { REMEMBER_LANGUAGE } from "@/components/language/use-language";
+import { Nav } from "@/components/nav/nav";
+import { SITE_URL } from "@/lib/site";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "प्रेमचंद पहले ही लिख गए",
-  description: "अपना आज बताइए। प्रेमचंद की वही कहानी, काग़ज़ के थिएटर में।",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "प्रेमचंद पहले ही लिख गए",
+    template: "%s | प्रेमचंद पहले ही लिख गए",
+  },
+  description:
+    "आज आपके साथ क्या हुआ? प्रेमचंद को एक चिट्ठी डालिए। जवाब में आपकी अपनी रील आएगी, उसी कहानी के साथ जो वे सौ साल पहले लिख गए।",
+  openGraph: { locale: "hi_IN", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#b7c1ff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="hi">
-      <body>{children}</body>
+    <html
+      lang="hi"
+      data-lang="hi"
+      data-scroll-behavior="smooth"
+      className={fontVariables}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant from our own code */}
+        <script dangerouslySetInnerHTML={{ __html: REMEMBER_LANGUAGE }} />
+      </head>
+      <body>
+        <Nav />
+        {children}
+      </body>
     </html>
   );
 }

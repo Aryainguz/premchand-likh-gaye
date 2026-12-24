@@ -70,7 +70,7 @@ function say(part: Part, text: string, voice: Voice, at: number): Line {
 export function buildTimeline(
   { lines }: Pick<ReelScript, "lines">,
   voices: Record<Part, Voice>,
-  film: Film,
+  film: Pick<Film, "duration" | "pauseAt">,
 ): Timeline {
   const day = say("day", lines.day.join(" "), voices.day, BEFORE_FIRST_WORD);
   const bridge = say(

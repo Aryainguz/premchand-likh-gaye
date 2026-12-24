@@ -38,9 +38,11 @@ export interface ReelScript {
   };
 }
 
+export type StopReason = "danger" | "unclear" | "busy" | "failed";
+
 /** What `/api/reel` sends, one JSON object per line. */
 export type ReelEvent =
   | { type: "script"; script: ReelScript }
   | { type: "voice"; part: Part; audio: string }
   /** The day could not be made into a reel, and the page should say why. */
-  | { type: "stop"; reason: "danger" | "unclear" | "busy" | "failed" };
+  | { type: "stop"; reason: StopReason };

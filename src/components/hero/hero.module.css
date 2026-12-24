@@ -1,0 +1,171 @@
+.hero {
+  --ground: clamp(5.5rem, 13vh, 8.5rem);
+  background: linear-gradient(var(--sky) 40%, #ffd9b0 88%);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  min-height: max(100svh, 47rem);
+  overflow: clip;
+  padding: clamp(6.2rem, 13.5vh, 8.4rem) var(--edge) 0;
+  position: relative;
+}
+
+.sky {
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.sun {
+  aspect-ratio: 1;
+  bottom: calc(var(--ground) - 24vw);
+  left: 50%;
+  max-width: 58rem;
+  min-width: 34rem;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 60vw;
+}
+
+.rays,
+.disc {
+  background: center / contain no-repeat;
+  inset: 0;
+  position: absolute;
+}
+
+.rays {
+  animation: turn 90s steps(540) infinite;
+  background-image: url("/site/sun-rays.webp");
+}
+
+.disc {
+  animation: rise 1.5s var(--glide) both;
+  background-image: url("/site/sun-disc.webp");
+  inset: 14%;
+  transition: transform 0.5s var(--snap);
+}
+
+.sun[data-listening="true"] .disc {
+  transform: scale(1.07);
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+.cloud {
+  aspect-ratio: 420 / 190;
+  background: url("/site/cloud-day.webp") center / contain no-repeat;
+  position: absolute;
+  width: clamp(9rem, 19vw, 19rem);
+}
+
+.cloudLeft {
+  animation: drift 26s steps(180) infinite alternate;
+  left: -2rem;
+  top: 13%;
+}
+
+.cloudRight {
+  animation: drift 34s steps(220) infinite alternate-reverse;
+  right: 1rem;
+  top: 35%;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(9vw);
+  }
+}
+
+.hills {
+  background: center top / max(100%, 78rem) auto no-repeat;
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.far {
+  background-image: url("/site/hills-far.webp");
+  height: calc(var(--ground) + 11rem);
+}
+
+.mid {
+  background-image: url("/site/hills-mid.webp");
+  height: calc(var(--ground) + 5.5rem);
+}
+
+.near {
+  background-image: url("/site/hills-near.webp");
+  height: var(--ground);
+  z-index: 1;
+}
+
+.words {
+  margin-inline: auto;
+  max-width: 74rem;
+  text-align: center;
+}
+
+.title {
+  font-size: var(--step-4);
+  letter-spacing: -0.005em;
+  line-height: 1.26;
+}
+
+.title :global([lang="en"]) {
+  line-height: 1.12;
+}
+
+.face {
+  display: inline-block;
+  height: 1.16em;
+  margin: -0.28em -0.04em -0.2em;
+  vertical-align: baseline;
+  width: 0.98em;
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  margin: 0.7rem auto 0;
+  max-width: 47rem;
+}
+
+.cast {
+  bottom: calc(var(--ground) - 2.6rem);
+  height: clamp(15rem, 47vh, 27rem);
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+@media (max-width: 55rem) {
+  .hero {
+    padding-bottom: 21rem;
+  }
+
+  .cast {
+    height: 15.5rem;
+  }
+
+  .cloudLeft {
+    left: -4.5rem;
+    top: 2%;
+  }
+
+  .sun {
+    bottom: calc(var(--ground) - 13rem);
+  }
+}

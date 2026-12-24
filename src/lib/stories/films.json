@@ -1,17 +1,5 @@
 {
-  "poos": {
-    "src": "/films/poos-ki-raat.mp4",
-    "duration": 36,
-    "pauseAt": 12.75
-  },
-  "idgah": {
-    "src": "/films/idgah.mp4",
-    "duration": 41.417,
-    "pauseAt": 19.083
-  },
-  "kaki": {
-    "src": "/films/boodhi-kaki.mp4",
-    "duration": 39.25,
-    "pauseAt": 14.333
-  }
+  "poos": { "duration": 36, "pauseAt": 12.75 },
+  "idgah": { "duration": 41.417, "pauseAt": 19.083 },
+  "kaki": { "duration": 39.25, "pauseAt": 14.333 }
 }

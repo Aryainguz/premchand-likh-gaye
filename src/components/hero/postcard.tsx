@@ -1,0 +1,167 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { Say } from "@/components/language/say";
+import { useLanguage } from "@/components/language/use-language";
+import { askSaaras } from "@/lib/browser/ask";
+import { wakeAudio } from "@/lib/browser/audio";
+import {
+  canRecord,
+  LONGEST_RECORDING,
+  type Recording,
+  record,
+} from "@/lib/browser/microphone";
+import { DAY_LIMIT } from "@/lib/day";
+import styles from "./postcard.module.css";
+import { Stamp } from "./stamp";
+
+const EXAMPLES = [
+  "आज सैलरी आई, और शाम तक चली भी गई।",
+  "भाई ने फिर लेक्चर दिया, ख़ुद तीन सब्जेक्ट में फ़ेल है।",
+  "दादी के लिए पहली कमाई से चश्मा लिया।",
+  "बॉस ने शुक्रवार रात को बोला, बस छोटा सा काम है।",
+];
+
+const NOTES = {
+  denied: {
+    hi: "माइक की इजाज़त नहीं मिली। कोई बात नहीं, लिखकर बताइए।",
+    en: "The microphone is blocked. No problem, write it instead.",
+  },
+  silent: {
+    hi: "कुछ सुनाई नहीं दिया। थोड़ा पास आकर फिर बोलिए।",
+    en: "Nothing was heard. Come a little closer and try again.",
+  },
+  failed: {
+    hi: "आवाज़ पहुँच नहीं पाई। फिर से बोलिए, या लिखकर बताइए।",
+    en: "Your voice did not get through. Try again, or write it.",
+  },
+} as const;
+
+interface PostcardProps {
+  busy: boolean;
+  onSend: (day: string) => void;
+  onWriting: (writing: boolean) => void;
+  /** Gives the cast something to listen to, and undefined when it is over. */
+  onListening: (level?: () => number) => void;
+}
+
+export function Postcard({
+  busy,
+  onSend,
+  onWriting,
+  onListening,
+}: PostcardProps) {
+  const field = useId();
+  const language = useLanguage();
+  const [day, setDay] = useState("");
+  const [example, setExample] = useState(0);
+  const [mic, setMic] = useState<"off" | "on" | "reading">("off");
+  const [note, setNote] = useState<keyof typeof NOTES>();
+  const recording = useRef<Recording>(null);
+  const text = useRef<HTMLTextAreaElement>(null);
+  const ready = day.trim().length >= DAY_LIMIT.min;
+
+  useEffect(() => {
+    const change = setInterval(
+      () => setExample((shown) => (shown + 1) % EXAMPLES.length),
+      3600,
+    );
+    return () => clearInterval(change);
+  }, []);
+
+  useEffect(() => () => recording.current?.cancel(), []);
+
+  async function startListening() {
+    setNote(undefined);
+    wakeAudio();
+    try {
+      if (!canRecord()) throw new Error("no microphone");
+      recording.current = await record();
+    } catch {
+      setNote("denied");
+      return;
+    }
+    setMic("on");
+    onListening(recording.current.level);
+  }
+
+  async function stopListening() {
+    const tape = recording.current;
+    recording.current = null;
+    onListening();
+    if (!tape) return;
+    setMic("reading");
+    try {
+      const words = await askSaaras(
+        await tape.stop(),
+        AbortSignal.timeout(20_000),
+      );
+      if (words.trim()) setDay(words.trim().slice(0, DAY_LIMIT.max));
+      else setNote("silent");
+    } catch {
+      setNote("failed");
+    }
+    setMic("off");
+    text.current?.focus();
+  }
+
+  return (
+    <form
+      className={styles.card}
+      data-sent={busy}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!ready || busy) return;
+        wakeAudio();
+        onSend(day);
+      }}
+    >
+      <div className={styles.letter}>
+        <label className={styles.greeting} htmlFor={field}>
+          <Say hi="प्रिय मुंशी जी," en="Dear Munshi ji," />
+        </label>
+        <textarea
+          ref={text}
+          id={field}
+          className={styles.lines}
+          rows={3}
+          maxLength={DAY_LIMIT.max}
+          value={day}
+          placeholder={mic === "on" ? "सुन रहे हैं…" : EXAMPLES[example]}
+          onChange={(event) => setDay(event.target.value)}
+          onFocus={() => onWriting(true)}
+          onBlur={() => onWriting(false)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || event.shiftKey) return;
+            event.preventDefault();
+            event.currentTarget.form?.requestSubmit();
+          }}
+        />
+      </div>
+
+      <div className={styles.address}>
+        <Stamp
+          state={mic}
+          level={() => recording.current?.level() ?? 0}
+          longest={LONGEST_RECORDING}
+          disabled={busy}
+          onPress={mic === "on" ? stopListening : startListening}
+        />
+        <p className={styles.to} lang="hi">
+          <span>मुंशी प्रेमचंद</span>
+          <span>गाँव लमही</span>
+          <span>बनारस</span>
+        </p>
+      </div>
+
+      <output className={styles.note}>{note && NOTES[note][language]}</output>
+      <button
+        type="submit"
+        className={styles.post}
+        disabled={!ready || busy || mic !== "off"}
+      >
+        <Say hi="चिट्ठी डालिए" en="Post the letter" />
+      </button>
+    </form>
+  );
+}

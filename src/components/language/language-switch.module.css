@@ -1,0 +1,34 @@
+.switch {
+  height: 2.4rem;
+  perspective: 12rem;
+  width: 2.9rem;
+}
+
+.card {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--snap);
+}
+
+.card[data-side="en"] {
+  transform: rotateY(180deg);
+}
+
+.face {
+  backface-visibility: hidden;
+  background: var(--gold);
+  border-radius: 0.55rem;
+  display: grid;
+  font-size: 1rem;
+  font-weight: 700;
+  grid-area: 1 / 1;
+  line-height: 1;
+  place-items: center;
+}
+
+.face:last-child {
+  background: var(--rani);
+  color: var(--white);
+  transform: rotateY(180deg);
+}

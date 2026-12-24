@@ -124,19 +124,23 @@ function blinks(who: Puppet, t: number) {
   return beat % 30 === Math.floor(chance(Math.floor(beat / 30)) * 28);
 }
 
+export type HeadState = Pick<
+  PuppetState,
+  "who" | "mood" | "since" | "talk" | "look"
+>;
+
+/** A head with its live face, its neck at 0,0. */
+export function drawHead(
+  ctx: Canvas2D,
+  kit: Kit,
+  { who, mood, since, talk = 0, look }: HeadState,
+) {
+  put(ctx, kit, `${who}-head`, { x: 0, y: 0 });
+  drawFace(ctx, { mood, talk, look, blink: blinks(who, since) });
+}
+
 export function drawPuppet(ctx: Canvas2D, kit: Kit, state: PuppetState) {
-  const {
-    who,
-    x,
-    y,
-    scale = 1,
-    mood,
-    act,
-    since,
-    talk = 0,
-    look,
-    flip,
-  } = state;
+  const { who, x, y, scale = 1, act, since, talk = 0, flip } = state;
   const { lift, lean, nod, arms } = poseOf(act, since);
   const piece = (part: string) => `${who}-${part}` as PieceName;
 
@@ -155,8 +159,7 @@ export function drawPuppet(ctx: Canvas2D, kit: Kit, state: PuppetState) {
     if (arms[0] > 60) arm(-1, arms[0]);
     if (arms[1] > 60) arm(1, arms[1]);
     at(ctx, { x: 0, y: NECK - talk * 5, rotate: nod }, () => {
-      put(ctx, kit, piece("head"), { x: 0, y: 0 });
-      drawFace(ctx, { mood, talk, look, blink: blinks(who, since) });
+      drawHead(ctx, kit, state);
     });
   });
 }

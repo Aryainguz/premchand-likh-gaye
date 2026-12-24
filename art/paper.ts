@@ -13,11 +13,11 @@ interface Pixels {
 }
 
 const GRAIN = { width: 900, height: 1360 };
-let grainTile: Float32Array | undefined;
+let grainSheet: Float32Array | undefined;
 
 /** Three layers of blurred noise: fine fibre, long streaks and faint blotches. */
 async function grain(): Promise<Float32Array> {
-  if (grainTile) return grainTile;
+  if (grainSheet) return grainSheet;
   const { width, height } = GRAIN;
   const random = seeded(7);
   const noise = Buffer.from(
@@ -55,8 +55,8 @@ async function grain(): Promise<Float32Array> {
     layer(80, 1360, 0.018),
     layer(90, 136, 0.026, 7),
   ]);
-  grainTile = fibre.map((v, i) => 1 + v + streak[i] + blotch[i]);
-  return grainTile;
+  grainSheet = fibre.map((v, i) => 1 + v + streak[i] + blotch[i]);
+  return grainSheet;
 }
 
 /** Shrinks a shape by `r` pixels; what is left over is the pale cut edge. */
@@ -151,15 +151,21 @@ export async function paper(
   return { data: done, width, height, pin };
 }
 
-/** Stacks whole sheets into one backdrop, each throwing a shadow on the last. */
-export async function stack(layers: string[], width: number, height: number) {
+/** Lays sheets of one size on each other, each throwing a shadow on the last. */
+export async function stack(
+  layers: string[],
+  width: number,
+  height: number,
+  { scale = SCALE, seeThrough = false } = {},
+) {
   const sheets = await Promise.all(
     layers.map(async (body, i) => {
       const cut = { width, height, pin: [0, 0] as [number, number], body };
       const sheet = await paper(cut, {
+        scale,
         seed: i + 3,
         flush: true,
-        sheet: i === 0,
+        sheet: i === 0 && !seeThrough,
       });
       return {
         input: sheet.data,
@@ -168,5 +174,25 @@ export async function stack(layers: string[], width: number, height: number) {
     }),
   );
   const [first, ...rest] = sheets;
-  return sharp(first.input, { raw: first.raw }).composite(rest).removeAlpha();
+  const pile = sharp(first.input, { raw: first.raw }).composite(rest);
+  return seeThrough ? pile : pile.removeAlpha();
+}
+
+/** A see-through square of nothing but grain, to lay over flat colour on the page. */
+export async function grainTile(size: number) {
+  const tile = await grain();
+  const at = (x: number, y: number) => tile[y * GRAIN.width + x];
+  const out = Buffer.alloc(size * size * 4);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      // Each edge fades into what lies past the opposite edge, so the tile repeats.
+      const [kx, ky] = [x / size, y / size];
+      const near = at(x, y) * kx + at(x + size, y) * (1 - kx);
+      const far = at(x, y + size) * kx + at(x + size, y + size) * (1 - kx);
+      const depth = near * ky + far * (1 - ky) - 1;
+      const i = (y * size + x) * 4;
+      out.fill(depth > 0 ? 255 : 0, i, i + 3);
+      out[i + 3] = Math.min(255, Math.abs(depth) * 460);
+    }
+  return sharp(out, { raw: { width: size, height: size, channels: 4 } });
 }

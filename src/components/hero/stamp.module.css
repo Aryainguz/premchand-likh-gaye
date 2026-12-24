@@ -1,0 +1,109 @@
+.stamp {
+  --level: 0;
+  --spent: 0;
+  align-items: center;
+  /* The teeth of a postage stamp. */
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 3px, #0000 3.4px),
+    var(--white);
+  display: flex;
+  filter: drop-shadow(2px 4px 4px rgb(18 14 60 / 0.35));
+  flex-direction: column;
+  gap: 0.35rem;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 9px) calc(100% - 9px)
+    no-repeat,
+    radial-gradient(circle, transparent 3px, #000 3.6px) -5px -5px / 10px 10px;
+  padding: 0.75rem 0.75rem 0.5rem;
+  transform: rotate(3deg);
+  transition: transform 0.35s var(--snap);
+  width: 8.6rem;
+}
+
+.stamp:hover:not(:disabled) {
+  transform: rotate(-1.5deg) scale(1.05);
+}
+
+.stamp[data-state="on"] {
+  transform: rotate(0) scale(1.08);
+}
+
+.picture {
+  background: var(--kesari);
+  border-radius: 0.2rem;
+  display: grid;
+  height: 5.4rem;
+  overflow: hidden;
+  place-items: center;
+  position: relative;
+  width: 100%;
+}
+
+/* A small sun behind the microphone that grows with the voice. */
+.picture::before {
+  aspect-ratio: 1;
+  background: var(--gold);
+  border-radius: 50%;
+  content: "";
+  height: 78%;
+  position: absolute;
+  transform: scale(calc(1 + var(--level) * 1.1));
+  transition: transform 0.08s linear;
+}
+
+/* How much of the time is used up. */
+.picture::after {
+  background: var(--white);
+  bottom: 0;
+  content: "";
+  height: 0.3rem;
+  left: 0;
+  position: absolute;
+  transform: scaleX(var(--spent));
+  transform-origin: left;
+  width: 100%;
+}
+
+.stamp[data-state="on"] .picture {
+  background: var(--rani);
+}
+
+.stamp[data-state="reading"] .picture::before {
+  animation: beat 0.7s steps(8) infinite alternate;
+}
+
+@keyframes beat {
+  to {
+    transform: scale(1.4);
+  }
+}
+
+.mic {
+  fill: var(--ink);
+  height: 3.3rem;
+  position: relative;
+}
+
+.mic path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.label {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+@media (max-width: 44rem) {
+  .stamp {
+    width: 8.2rem;
+  }
+
+  .picture {
+    height: 4.4rem;
+  }
+}
