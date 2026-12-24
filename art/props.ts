@@ -1,5 +1,5 @@
-import type { Prop } from "../src/lib/reel/vocabulary.ts";
-import { type Cutout, line, oval, path, rect, repeat, star } from "./svg.ts";
+import type { Prop } from "../src/lib/reel/vocabulary";
+import { type Cutout, line, oval, path, rect, repeat, star } from "./svg";
 
 const DARK = "#2b2350";
 const PAPER = "#fff6e2";

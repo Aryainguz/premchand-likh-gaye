@@ -37,17 +37,6 @@ export const MOODS = {
   proud: "इतराता हुआ",
 } as const;
 
-export const ACTS = {
-  stand: "खड़ा है",
-  walk: "चलकर आता है",
-  run: "भागता है",
-  jump: "उछलता है",
-  shake: "काँपता है",
-  slump: "थककर झुक जाता है",
-  dance: "नाचता है",
-  point: "उँगली दिखाता है",
-} as const;
-
 export const PROPS = {
   none: "कुछ नहीं",
   phone: "फ़ोन",
@@ -78,7 +67,6 @@ export const PROPS = {
 export type Place = keyof typeof PLACES;
 export type Role = keyof typeof CAST;
 export type Mood = keyof typeof MOODS;
-export type Act = keyof typeof ACTS;
 export type Prop = keyof typeof PROPS;
 
 /** Object.keys that remembers which keys. */

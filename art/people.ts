@@ -1,4 +1,4 @@
-import { type Cutout, line, oval, path, rect, repeat, star } from "./svg.ts";
+import { type Cutout, line, oval, path, rect, repeat, star } from "./svg";
 
 /**
  * Every puppet is a head, a body and one arm that is used twice. Faces are left

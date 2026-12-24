@@ -7,11 +7,11 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import sharp from "sharp";
-import { paper, SCALE, stack } from "./paper.ts";
-import { arm, body, head, type Look, ox, PEOPLE } from "./people.ts";
-import { APRON, COVER, PLACE_ART, SIGN, TORAN } from "./places.ts";
-import { PROP_ART } from "./props.ts";
-import type { Cutout } from "./svg.ts";
+import { paper, SCALE, stack } from "./paper";
+import { arm, body, head, type Look, ox, PEOPLE } from "./people";
+import { APRON, COVER, CROWD, PLACE_ART, SIGN, TORAN } from "./places";
+import { PROP_ART } from "./props";
+import type { Cutout } from "./svg";
 
 const OUT = new URL("../public/kit/", import.meta.url);
 const MANIFEST = new URL("../src/lib/reel/kit.json", import.meta.url);
@@ -26,6 +26,7 @@ const cutouts: Record<string, Cutout> = {
   apron: APRON,
   toran: TORAN,
   cover: COVER,
+  crowd: CROWD,
   sign: SIGN,
 };
 for (const [who, look] of Object.entries<Look>(PEOPLE)) {

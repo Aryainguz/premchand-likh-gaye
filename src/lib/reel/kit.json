@@ -99,6 +99,11 @@
     "height": 541,
     "pin": [204, 24]
   },
+  "crowd": {
+    "width": 861,
+    "height": 255,
+    "pin": [430.7, 230.7]
+  },
   "elder-arm": {
     "width": 95,
     "height": 201,

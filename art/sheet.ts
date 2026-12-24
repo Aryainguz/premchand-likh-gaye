@@ -1,7 +1,7 @@
 /** Draws a contact sheet of cut-outs, to look at while making them. */
 import sharp from "sharp";
-import { paper } from "./paper.ts";
-import type { Cutout } from "./svg.ts";
+import { paper } from "./paper";
+import type { Cutout } from "./svg";
 
 export async function contactSheet(
   cutouts: Record<string, Cutout>,

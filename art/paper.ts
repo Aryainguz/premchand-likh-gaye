@@ -1,6 +1,6 @@
 import { Resvg } from "@resvg/resvg-js";
 import sharp from "sharp";
-import { type Cutout, seeded } from "./svg.ts";
+import { type Cutout, seeded } from "./svg";
 
 /** The kit is drawn on a 1080x1920 stage and saved at two thirds of that. */
 export const SCALE = 2 / 3;

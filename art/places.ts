@@ -1,5 +1,5 @@
-import type { Place } from "../src/lib/reel/vocabulary.ts";
-import { hill, line, oval, path, rect, repeat, seeded, star } from "./svg.ts";
+import type { Place } from "../src/lib/reel/vocabulary";
+import { hill, line, oval, path, rect, repeat, seeded, star } from "./svg";
 
 /**
  * Backdrops for the 1080x1920 stage, as sheets of paper from back to front. Each
@@ -301,9 +301,9 @@ export const APRON = {
       const x = 60 + i * 116;
       const petal = (a: number) =>
         `<ellipse cx="0" cy="-26" rx="13" ry="27" fill="#ff7a1a" transform="rotate(${a})"/>`;
-      return `<g transform="translate(${x} 560)">${[0, 60, 120, 180, 240, 300].map(petal).join("")}<circle r="13" fill="${GOLD}"/></g>`;
+      return `<g transform="translate(${x} 300)">${[0, 60, 120, 180, 240, 300].map(petal).join("")}<circle r="13" fill="${GOLD}"/></g>`;
     }) +
-    line(`M0 486 H${W + EDGE * 2} M0 634 H${W + EDGE * 2}`, "#5d62d6", 9),
+    line(`M0 236 H${W + EDGE * 2} M0 364 H${W + EDGE * 2}`, "#5d62d6", 9),
 };
 
 /** Marigolds and mango leaves strung across the top of the stage. */
@@ -362,4 +362,55 @@ export const SIGN = {
     `<rect x="26" y="46" width="808" height="138" rx="14" fill="none" stroke="#ff7a1a" stroke-width="7"/>` +
     oval(110, 34, 13, 13, DARK) +
     oval(750, 34, 13, 13, DARK),
+};
+
+/** The backs of the audience's heads: a turban, a bun, a cap, a pair of horns. */
+export const CROWD = {
+  width: 1240,
+  height: 330,
+  pin: [620, 320] as [number, number],
+  body: [
+    ["pagdi", 90],
+    ["bun", 270],
+    ["child", 432],
+    ["horns", 610],
+    ["topi", 800],
+    ["veil", 975],
+    ["pagdi", 1150],
+  ]
+    .map(([kind, x], i) => {
+      const head = "#17155c";
+      const cloth = [
+        "#3d3aa6",
+        "#17155c",
+        "#17155c",
+        "#17155c",
+        "#4a47b8",
+        "#33309a",
+        "#3d3aa6",
+      ][i];
+      const low = kind === "child" ? 60 : 0;
+      const shape = {
+        pagdi:
+          path("M-74 96 C-96 10 -30 -24 6 -20 C70 -18 96 40 74 96 Z", cloth) +
+          line(
+            "M-70 70 C-30 24 40 8 78 40 M-76 92 C-20 56 40 44 84 66",
+            head,
+            6,
+          ),
+        bun: oval(0, 6, 34, 30, cloth),
+        child: path("M-20 34 L0 6 L20 34 Z", cloth),
+        horns: path(
+          "M-50 70 C-110 50 -96 -14 -84 -34 C-74 0 -44 26 -20 34 Z M50 70 C110 50 96 -14 84 -34 C74 0 44 26 20 34 Z",
+          "#4a47b8",
+        ),
+        topi: path("M-62 82 C-62 24 -30 8 0 8 C30 8 62 24 62 82 Z", cloth),
+        veil: path(
+          "M-86 340 C-104 120 -60 6 0 6 C60 6 104 120 86 340 Z",
+          cloth,
+        ),
+      }[kind as string];
+      return `<g transform="translate(${x} ${40 + low})">${path("M-104 320 C-104 210 -50 192 0 192 C50 192 104 210 104 320 Z", cloth === head ? "#211f78" : cloth)}${oval(0, 108, 66, 80, head)}${shape}</g>`;
+    })
+    .join(""),
 };
