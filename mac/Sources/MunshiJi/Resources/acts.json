@@ -1,0 +1,40 @@
+{
+  "width": 238,
+  "height": 331,
+  "across": 12,
+  "posesPerSecond": 12,
+  "acts": {
+    "stand": {
+      "poses": 48,
+      "mouths": 1
+    },
+    "walk": {
+      "poses": 15,
+      "mouths": 1
+    },
+    "leap": {
+      "poses": 11,
+      "mouths": 1
+    },
+    "quote": {
+      "poses": 24,
+      "mouths": 1
+    },
+    "listen": {
+      "poses": 24,
+      "mouths": 1
+    },
+    "think": {
+      "poses": 24,
+      "mouths": 1
+    },
+    "talk": {
+      "poses": 12,
+      "mouths": 4
+    },
+    "sleep": {
+      "poses": 24,
+      "mouths": 1
+    }
+  }
+}

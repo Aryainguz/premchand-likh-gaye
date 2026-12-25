@@ -83,6 +83,25 @@ Eight stories, complete, each with a short film: पूस की रात, ई
 नमक का दारोग़ा, दो बैलों की कथा, नशा and पंच परमेश्वर. Old words are explained on a tap, and the
 story's puppet walks along the bottom of the page as you read.
 
+## Munshi ji on your Mac
+
+![Munshi ji on the desktop: a line from a story, the box for a Sarvam key, and an answer about a salary](docs/mac.jpg)
+
+A small companion app. Munshi ji walks along the Dock, climbs on to the window in front, and now and
+then says a line from one of the eight stories, word for word. Click him and tell him about your day.
+Saaras listens, Prism picks the story and the line that fit (often neither does), 105B answers, and
+Bulbul speaks. He says plainly that he is a paper puppet and that an AI writes his answers.
+
+Lines need no key. Talking uses your own Sarvam key, which is checked once, stays in the Mac's
+Keychain and goes only to Sarvam. At Sarvam's list prices of December 2026 one exchange costs about
+₹0.40.
+
+It is native Swift, needs macOS 14 and Xcode 16 to build, and has no dependencies:
+
+```sh
+./mac/build.sh && open "mac/dist/Munshi Ji.app"
+```
+
 ## Run it
 
 Node 24 or newer, pnpm, and a key from the [Sarvam dashboard](https://dashboard.sarvam.ai).
@@ -101,6 +120,8 @@ pnpm dev
 | `pnpm films [story…]` | Shoots the story films. Needs ffmpeg |
 | `pnpm cards` | Draws the share pictures and the icons |
 | `pnpm backstage` | Records a new real run for the home page |
+| `pnpm mascot` | Draws Munshi ji's poses for the Mac app |
+| `swift test` in `mac` | Tests the Mac app. With a key in `SARVAM_API_KEY`, also against the real models |
 
 To deploy, import the repository in Vercel and set `SARVAM_API_KEY` as a sensitive variable.
 
@@ -121,6 +142,7 @@ src/lib/browser    microphone, player, MP4 export
 content/stories    the full text of each story
 art                the paper: every cut-out is SVG drawn in code, then textured
 films              the story films, written as shot lists
+mac                Munshi ji for the desktop, in Swift
 ```
 
 `src/lib/reel` knows nothing about the browser or the server. The live reel, the exported MP4, the
