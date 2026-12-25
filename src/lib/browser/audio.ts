@@ -3,15 +3,21 @@ export const RATE = 44_100;
 let context: AudioContext | undefined;
 
 /**
+ * Tells an iPhone what the sound is for. Without "playback", a phone on silent plays
+ * the reel with no sound. While it is set, the same phone refuses the microphone.
+ */
+export function setSoundFor(type: "playback" | "play-and-record") {
+  if ("audioSession" in navigator)
+    (navigator.audioSession as { type: string }).type = type;
+}
+
+/**
  * Browsers only let sound start from a tap, so this is called in the tap that
  * posts the letter, a few seconds before there is anything to play.
  */
 export function wakeAudio() {
   context ??= new AudioContext({ sampleRate: RATE });
-  if ("audioSession" in navigator) {
-    // Without this an iPhone on silent plays the reel with no sound.
-    (navigator.audioSession as { type: string }).type = "playback";
-  }
+  setSoundFor("playback");
   void context.resume();
   return context;
 }

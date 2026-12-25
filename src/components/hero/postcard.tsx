@@ -6,10 +6,10 @@ import { useLanguage } from "@/components/language/use-language";
 import { askSaaras } from "@/lib/browser/ask";
 import { wakeAudio } from "@/lib/browser/audio";
 import {
-  canRecord,
   LONGEST_RECORDING,
   type Recording,
   record,
+  whyNoMicrophone,
 } from "@/lib/browser/microphone";
 import { DAY_LIMIT } from "@/lib/day";
 import styles from "./postcard.module.css";
@@ -25,8 +25,16 @@ const EXAMPLES = [
 
 const NOTES = {
   denied: {
-    hi: "माइक की इजाज़त नहीं मिली। कोई बात नहीं, लिखकर बताइए।",
-    en: "The microphone is blocked. No problem, write it instead.",
+    hi: "माइक की इजाज़त नहीं है। ब्राउज़र की सेटिंग में दीजिए, या लिखकर बताइए।",
+    en: "The microphone is blocked. Allow it in your browser settings, or write it instead.",
+  },
+  inApp: {
+    hi: "इस ऐप के अंदर माइक नहीं चलता। Chrome या Safari में खोलिए, या लिखकर बताइए।",
+    en: "The microphone does not work inside this app. Open the page in Chrome or Safari, or write it instead.",
+  },
+  unavailable: {
+    hi: "माइक चालू नहीं हुआ। फिर से दबाइए, या लिखकर बताइए।",
+    en: "The microphone did not start. Tap it again, or write it instead.",
   },
   silent: {
     hi: "कुछ सुनाई नहीं दिया। थोड़ा पास आकर फिर बोलिए।",
@@ -74,12 +82,10 @@ export function Postcard({
 
   async function startListening() {
     setNote(undefined);
-    wakeAudio();
     try {
-      if (!canRecord()) throw new Error("no microphone");
       recording.current = await record();
-    } catch {
-      setNote("denied");
+    } catch (error) {
+      setNote(whyNoMicrophone(error));
       return;
     }
     setMic("on");

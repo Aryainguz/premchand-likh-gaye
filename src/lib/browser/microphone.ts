@@ -1,3 +1,5 @@
+import { setSoundFor } from "./audio";
+
 /** What the phone can record in, best first. Saaras reads both. */
 const FORMATS = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"];
 
@@ -10,15 +12,36 @@ export interface Recording {
   cancel: () => void;
 }
 
-export const canRecord = () =>
-  typeof MediaRecorder !== "undefined" &&
-  Boolean(navigator.mediaDevices?.getUserMedia);
+/** Blocked by the visitor, by the app the page was opened in, or just not working. */
+export type MicrophoneProblem = "denied" | "inApp" | "unavailable";
 
-/** Starts recording. Throws if the visitor does not allow the microphone. */
+/** The browsers inside other apps, which mostly keep the microphone to themselves. */
+const IN_APP = /Instagram|FBAN|FBAV|Twitter|LinkedInApp|Snapchat|; wv\)/;
+
+export function whyNoMicrophone(
+  error: unknown,
+  browser = navigator.userAgent,
+): MicrophoneProblem {
+  if (IN_APP.test(browser)) return "inApp";
+  const name = error instanceof Error ? error.name : "";
+  return name === "NotAllowedError" ? "denied" : "unavailable";
+}
+
+/** Starts recording. Throws if there is no microphone, or no permission to use it. */
 export async function record(): Promise<Recording> {
+  setSoundFor("play-and-record");
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: { echoCancellation: true, noiseSuppression: true },
   });
+  try {
+    return tape(stream);
+  } catch (error) {
+    for (const track of stream.getTracks()) track.stop();
+    throw error;
+  }
+}
+
+function tape(stream: MediaStream): Recording {
   const mimeType = FORMATS.find((type) => MediaRecorder.isTypeSupported(type));
   const recorder = new MediaRecorder(stream, {
     mimeType,
@@ -29,6 +52,7 @@ export async function record(): Promise<Recording> {
   recorder.start();
 
   const context = new AudioContext();
+  void context.resume();
   const analyser = context.createAnalyser();
   analyser.fftSize = 512;
   context.createMediaStreamSource(stream).connect(analyser);
