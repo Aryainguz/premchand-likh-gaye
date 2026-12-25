@@ -123,8 +123,10 @@
   line-height: 1.26;
 }
 
-.title :global([lang="en"]) {
-  line-height: 1.12;
+/* The same words run longer in English. */
+:global([data-lang="en"]) .title {
+  font-size: max(1.9rem, 0.7 * var(--step-4));
+  line-height: 1.2;
 }
 
 .face {

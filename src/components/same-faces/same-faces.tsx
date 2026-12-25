@@ -118,30 +118,31 @@ export function SameFaces() {
               }
               const i = Math.floor(place);
               const u = place - i;
-              const { today, before, mood } = PAIRS[i];
-              const turned = turn(u);
-              const who = turned < 0.5 ? today : before;
-              const scale = (height / 800) * (SMALL.has(who) ? 0.84 : 1);
-              // Comes up through the floor, and goes back down at the end.
-              const rise = i === 0 ? 1 : smooth(u / 0.16);
-              const sink =
-                i === PAIRS.length - 1 ? 0 : smooth((u - 0.88) / 0.12);
-              ctx.save();
-              ctx.translate(width / 2, 0);
-              ctx.scale(
-                Math.max(0.03, Math.abs(Math.cos(turned * Math.PI))),
-                1,
-              );
-              drawPuppet(ctx, kit, {
-                who,
-                x: 0,
-                y: height + (1 - rise + sink) * height,
-                scale,
-                mood: mood[turned < 0.5 ? 0 : 1],
-                act: "stand",
-                since: t,
-              });
-              ctx.restore();
+              const last = i === PAIRS.length - 1;
+              // One goes down through the floor as the next one comes up.
+              const swap = last ? 0 : smooth((u - 0.82) / 0.18);
+              const stand = (pair: Pair, turned: number, away: number) => {
+                const side = turned < 0.5 ? 0 : 1;
+                const who = side ? pair.before : pair.today;
+                ctx.save();
+                ctx.translate(width * (0.5 + away * 0.3), 0);
+                ctx.scale(
+                  Math.max(0.03, Math.abs(Math.cos(turned * Math.PI))),
+                  1,
+                );
+                drawPuppet(ctx, kit, {
+                  who,
+                  x: 0,
+                  y: height * (1 + Math.abs(away)),
+                  scale: (height / 800) * (SMALL.has(who) ? 0.84 : 1),
+                  mood: pair.mood[side],
+                  act: "stand",
+                  since: t,
+                });
+                ctx.restore();
+              };
+              if (swap > 0) stand(PAIRS[i + 1], 0, 1 - swap);
+              stand(PAIRS[i], turn(u), -swap);
             }}
           />
         </div>

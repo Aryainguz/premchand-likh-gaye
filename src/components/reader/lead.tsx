@@ -5,10 +5,16 @@ import { lookFrom } from "@/components/paper/gaze";
 import { PaperCanvas } from "@/components/paper/paper-canvas";
 import { type Puppet, puppetPieces } from "@/lib/reel/kit";
 import { drawPuppet } from "@/lib/reel/puppet";
+import type { Mood } from "@/lib/reel/vocabulary";
 import styles from "./cover.module.css";
 
+interface LeadProps {
+  who: Puppet;
+  mood?: Mood;
+}
+
 /** The one the story is about, standing on the edge of the page. */
-export function Lead({ who }: { who: Puppet }) {
+export function Lead({ who, mood = "calm" }: LeadProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   return (
     <PaperCanvas
@@ -22,7 +28,7 @@ export function Lead({ who }: { who: Puppet }) {
           x: width / 2,
           y: height,
           scale,
-          mood: "calm",
+          mood,
           act: "stand",
           since: t,
           look: lookFrom(ref.current, width / 2, height * 0.3),

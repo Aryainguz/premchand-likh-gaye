@@ -4,15 +4,26 @@ import { REPO_URL } from "@/lib/site";
 import { STORIES, STORY_IDS, type StoryId } from "@/lib/stories/catalog";
 import styles from "./sheet.module.css";
 
-const HINDIKOSH =
-  "https://archive.org/details/MansarovarPart8-Hindi-MunshiPremchand";
+/** Which volume of Hindikosh's Mansarovar a story was taken from. */
+const VOLUME: Partial<Record<StoryId, number>> = {
+  poos: 1,
+  idgah: 1,
+  nasha: 1,
+  bail: 2,
+  panch: 7,
+  kaki: 8,
+  daroga: 8,
+};
+const hindikosh = (volume: number) =>
+  `https://archive.org/details/MansarovarPart${volume}-Hindi-MunshiPremchand`;
 const WIKISOURCE = "https://hi.wikisource.org/wiki/विषयसूची:मानसरोवर_१.pdf";
 
 /** What to do with a finished story: write to Premchand, or open the next one. */
 export function Afterword({ id }: { id: StoryId }) {
   const next =
     STORIES[STORY_IDS[(STORY_IDS.indexOf(id) + 1) % STORY_IDS.length]];
-  const scanned = id === "bhai";
+  const volume = VOLUME[id];
+  const source = volume ? hindikosh(volume) : WIKISOURCE;
   return (
     <aside className={styles.after}>
       <h2>
@@ -34,9 +45,7 @@ export function Afterword({ id }: { id: StoryId }) {
           hi={
             <>
               कहानी अब सबकी है (पब्लिक डोमेन)। पाठ{" "}
-              <a href={scanned ? WIKISOURCE : HINDIKOSH}>
-                {scanned ? "विकिस्रोत" : "हिंदीकोश के मानसरोवर"}
-              </a>{" "}
+              <a href={source}>{volume ? "हिंदीकोश के मानसरोवर" : "विकिस्रोत"}</a>{" "}
               से लिया है। टाइपिंग की ग़लतियाँ Sarvam 105B से पकड़वाईं और देखकर सुधारीं। कोई
               छूट गई हो तो <a href={`${REPO_URL}/issues`}>बताइए</a>।
             </>
@@ -44,8 +53,8 @@ export function Afterword({ id }: { id: StoryId }) {
           en={
             <>
               The story is in the public domain. The text comes from{" "}
-              <a href={scanned ? WIKISOURCE : HINDIKOSH}>
-                {scanned ? "Hindi Wikisource" : "Hindikosh’s Mansarovar"}
+              <a href={source}>
+                {volume ? "Hindikosh’s Mansarovar" : "Hindi Wikisource"}
               </a>
               . Sarvam 105B pointed out the typing slips, and each one was
               checked before it was corrected. Found another?{" "}

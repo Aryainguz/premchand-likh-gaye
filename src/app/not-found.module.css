@@ -1,0 +1,75 @@
+.lost {
+  align-items: end;
+  background:
+    linear-gradient(rgb(23 21 92 / 0.72) 0 0),
+    url("/site/stars.webp") top / 75rem auto repeat,
+    var(--night);
+  color: var(--white);
+  display: grid;
+  gap: 1rem clamp(2rem, 8vw, 8rem);
+  grid-template-columns: 1fr clamp(12rem, 26vw, 24rem);
+  min-height: 100svh;
+  padding: 8rem var(--edge) 0;
+}
+
+/* The one who scolds you for getting lost. */
+.lost canvas {
+  align-self: end;
+  aspect-ratio: 5 / 9;
+  display: block;
+  width: 100%;
+}
+
+.words {
+  align-self: center;
+  display: grid;
+  gap: 1.2rem;
+  justify-items: start;
+  padding-bottom: 4rem;
+}
+
+.words h1 {
+  font-size: var(--step-3);
+}
+
+.words p {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 40rem;
+}
+
+.words ul {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-sign), serif;
+  font-size: var(--step-1);
+  gap: 0.3rem 1.8rem;
+  list-style: none;
+  max-width: 44rem;
+  padding: 0;
+}
+
+.words .home {
+  background: var(--rani);
+  border-radius: 0.8rem;
+  font-weight: 700;
+  margin-top: 0.6rem;
+  padding: 0.75rem 1.5rem 0.65rem;
+  text-decoration: none;
+}
+
+@media (max-width: 44rem) {
+  .lost {
+    grid-template-columns: 1fr;
+    padding-top: 7rem;
+  }
+
+  .words {
+    padding-bottom: 0;
+  }
+
+  .lost canvas {
+    justify-self: center;
+    width: 11rem;
+  }
+}

@@ -6,6 +6,7 @@ import { Cover } from "@/components/reader/cover";
 import { Sheet } from "@/components/reader/sheet";
 import styles from "@/components/reader/story.module.css";
 import { Walk } from "@/components/reader/walk";
+import { SITE_URL } from "@/lib/site";
 import { STORIES, STORY_IDS, storyBySlug } from "@/lib/stories/catalog";
 import { filmOf } from "@/lib/stories/films";
 import { readStory } from "@/lib/stories/text";
@@ -25,7 +26,10 @@ export async function generateMetadata({
   return {
     title: `${title}, ${year}`,
     description: `${hook} मुंशी प्रेमचंद की पूरी कहानी पढ़िए, और काग़ज़ की कठपुतलियों वाली उसकी छोटी फ़िल्म देखिए।`,
-    openGraph: { images: [filmOf(id).poster], videos: [filmOf(id).src] },
+    openGraph: {
+      images: [{ url: `/cards/${story.slug}.jpg`, width: 1200, height: 630 }],
+      videos: [`${SITE_URL}${filmOf(id).src}`],
+    },
   };
 }
 

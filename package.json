@@ -14,6 +14,7 @@
     "test:live": "node --env-file=.env.local node_modules/vitest/vitest.mjs run --project live",
     "kit": "tsx art/build.ts && biome format --write src/lib/reel/kit.json",
     "backstage": "node --env-file=.env.local --conditions=react-server --import tsx scripts/record-backstage.ts",
+    "cards": "tsx scripts/share-cards.ts",
     "films": "node --env-file=.env.local --conditions=react-server --import tsx films/build.ts"
   },
   "dependencies": {

@@ -3,7 +3,7 @@
   color: var(--white);
   isolation: isolate;
   overflow: clip;
-  padding: clamp(5rem, 13vh, 9rem) var(--edge) clamp(12rem, 24vw, 21rem);
+  padding: clamp(5rem, 13vh, 9rem) var(--edge) clamp(9rem, 17vw, 15rem);
   position: relative;
 }
 
@@ -16,7 +16,7 @@
 .stars {
   background: url("/site/stars.webp") top / 75rem auto repeat;
   inset: 0;
-  opacity: 0.55;
+  opacity: 0.32;
   position: absolute;
 }
 
@@ -308,7 +308,7 @@
   background:
     url("/site/hills-night.webp") center top / max(100%, 78rem) auto no-repeat;
   bottom: -1px;
-  height: clamp(9rem, 17vw, 17rem);
+  height: clamp(6rem, 11vw, 11rem);
   left: 0;
   position: absolute;
   right: 0;

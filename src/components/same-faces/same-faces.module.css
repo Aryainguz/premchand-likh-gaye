@@ -37,6 +37,11 @@
   line-height: 1.3;
 }
 
+/* The same words run longer in English. */
+:global([data-lang="en"]) .lines {
+  font-size: clamp(1.4rem, 0.72rem + 2.5vw, 3.1rem);
+}
+
 .lines p {
   opacity: 0.2;
   transition:
@@ -133,6 +138,22 @@
 
   .spot {
     width: 100%;
+  }
+
+  /* No room for long strings here, so the board hangs from a nail. */
+  .year {
+    top: 1.7rem;
+  }
+
+  .year::before,
+  .year::after {
+    height: 2.1em;
+    transform: rotate(64deg);
+    transform-origin: bottom;
+  }
+
+  .year::after {
+    transform: rotate(-64deg);
   }
 }
 
