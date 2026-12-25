@@ -14,6 +14,7 @@ interface PlayerEvents {
 
 /** How far the film's picture may drift from the sound before it is moved. */
 const DRIFT = 0.18;
+const ONE_FRAME = 1 / 24;
 
 /**
  * Plays a reel on a canvas. The sound is the clock: every picture is drawn for the
@@ -23,6 +24,8 @@ export class ReelPlayer {
   private readonly ctx: Canvas2D;
   private readonly audio = wakeAudio();
   private readonly film = document.createElement("video");
+  /** The picture the film stopped on, shown until the stopped film is ready again. */
+  private still: HTMLCanvasElement | null = null;
   private source: AudioBufferSourceNode | null = null;
   private startedAt = 0;
   private position = 0;
@@ -43,6 +46,10 @@ export class ReelPlayer {
     this.film.playsInline = true;
     this.film.preload = "auto";
     this.film.src = reel.film.src;
+    this.film.addEventListener("seeked", () => {
+      this.still = null;
+      if (!this.source) this.draw();
+    });
     this.draw();
   }
 
@@ -127,16 +134,31 @@ export class ReelPlayer {
   private syncFilm() {
     const now = this.now();
     const scene = sceneAt(this.reel.timeline, now);
+    if (scene.kind === "aside") {
+      this.freezeFilm(scene.frozenAt);
+      return true;
+    }
     if (scene.kind !== "film") {
       this.film.pause();
       return true;
     }
+    this.still = null;
     const wanted = scene.from + now - scene.start;
     if (this.film.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return false;
     if (Math.abs(this.film.currentTime - wanted) > DRIFT)
       this.film.currentTime = wanted;
     if (this.film.paused) void this.film.play().catch(() => {});
     return true;
+  }
+
+  /** A film that is only paused can show an older picture, so it is sent to the exact one. */
+  private freezeFilm(at: number) {
+    const { film } = this;
+    if (!film.paused) {
+      this.still = copyOf(film);
+      film.pause();
+    }
+    if (Math.abs(film.currentTime - at) > ONE_FRAME) film.currentTime = at;
   }
 
   /** On a slow connection the whole show waits, and goes on when the film is ready. */
@@ -156,9 +178,21 @@ export class ReelPlayer {
     const { assets, script, timeline } = this.reel;
     const now = this.now();
     const { film } = this;
-    const filmFrame = () =>
-      film.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ? film : null;
+    const filmFrame = () => {
+      if (this.still) return this.still;
+      return film.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+        ? film
+        : null;
+    };
     drawReel(this.ctx, { ...assets, filmFrame }, script, timeline, now);
     this.events.onProgress(Math.min(1, now / timeline.duration));
   }
+}
+
+function copyOf(film: HTMLVideoElement) {
+  const copy = document.createElement("canvas");
+  copy.width = film.videoWidth;
+  copy.height = film.videoHeight;
+  copy.getContext("2d")?.drawImage(film, 0, 0);
+  return copy;
 }
