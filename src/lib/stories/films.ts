@@ -8,19 +8,14 @@ export interface StoryFilm extends Film {
   poster: string;
 }
 
-const known: Partial<Record<StoryId, Pick<Film, "duration" | "pauseAt">>> =
-  timings;
-
-export const hasFilm = (story: StoryId) => story in known;
+const known: Record<StoryId, Pick<Film, "duration" | "pauseAt">> = timings;
 
 export function filmOf(story: StoryId): StoryFilm {
-  const timing = known[story];
-  if (!timing) throw new Error(`There is no film of ${story} yet`);
   const file = `/films/${STORIES[story].slug}`;
   return {
     src: `${file}.mp4`,
     sound: `${file}.m4a`,
     poster: `${file}.webp`,
-    ...timing,
+    ...known[story],
   };
 }

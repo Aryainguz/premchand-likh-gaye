@@ -1,6 +1,6 @@
 import { Say } from "@/components/language/say";
 import { STORIES, STORY_IDS } from "@/lib/stories/catalog";
-import { filmOf, hasFilm } from "@/lib/stories/films";
+import { filmOf } from "@/lib/stories/films";
 import { HangingLine } from "./hanging-line";
 import { Poster } from "./poster";
 import styles from "./shelf.module.css";
@@ -21,7 +21,7 @@ export function Shelf() {
         </p>
       </div>
       <HangingLine>
-        {STORY_IDS.filter(hasFilm).map((id) => {
+        {STORY_IDS.map((id) => {
           const { slug, title, year, hook } = STORIES[id];
           const { src, poster } = filmOf(id);
           return (

@@ -89,7 +89,7 @@ function draw(cut: Cutout, scale: number, margin: number): Pixels {
   return { data: image.pixels, width: image.width, height: image.height };
 }
 
-interface PaperOptions {
+export interface PaperOptions {
   scale?: number;
   seed?: number;
   /** The rearmost sheet of a backdrop: grain, but no cut edge or shadow. */

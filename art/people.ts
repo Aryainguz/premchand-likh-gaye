@@ -6,7 +6,7 @@ import { type Cutout, line, oval, path, rect, repeat, star } from "./svg";
  * All heads share the same face position, which `FACE` in src/lib/reel/puppet.ts
  * relies on.
  */
-interface Look {
+export interface Look {
   skin: "wheat" | "brown" | "deep";
   face: "round" | "long";
   hair: string;
@@ -647,5 +647,3 @@ export function arm(look: Look): Cutout {
         : ""),
   };
 }
-
-export type { Look };

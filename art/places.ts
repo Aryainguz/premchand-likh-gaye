@@ -13,8 +13,8 @@ const DARK = "#2b2350";
 const PAPER = "#fff3da";
 const GOLD = "#ffc23a";
 
-const sky = (color: string) => rect(0, 0, W, 1920, color);
-const ground = (y: number, color: string, seed: number, swing = 14) =>
+export const sky = (color: string) => rect(0, 0, W, 1920, color);
+export const ground = (y: number, color: string, seed: number, swing = 14) =>
   hill(y, swing, color, seed);
 
 /** A row of flat city blocks with lit windows. */
@@ -34,12 +34,12 @@ function skyline(y: number, color: string, window: string, seed: number) {
   return out;
 }
 
-const cloud = (x: number, y: number, s: number, color = "#ffffffcc") =>
+export const cloud = (x: number, y: number, s: number, color = "#ffffffcc") =>
   oval(x, y, 90 * s, 34 * s, color) +
   oval(x - 44 * s, y - 20 * s, 44 * s, 36 * s, color) +
   oval(x + 24 * s, y - 32 * s, 54 * s, 44 * s, color);
 
-const tree = (
+export const tree = (
   x: number,
   y: number,
   s: number,
@@ -54,7 +54,7 @@ const tree = (
   oval(x - 74 * s, y - 206 * s, 72 * s, 62 * s, leaf) +
   oval(x + 74 * s, y - 206 * s, 72 * s, 62 * s, leaf);
 
-const hut = (x: number, y: number, s: number) =>
+export const hut = (x: number, y: number, s: number) =>
   rect(x - 120 * s, y - 150 * s, 240 * s, 160 * s, "#d99a62") +
   rect(x - 32 * s, y - 104 * s, 64 * s, 114 * s, "#6b3f29", 4) +
   path(
@@ -69,12 +69,12 @@ const hut = (x: number, y: number, s: number) =>
     ),
   );
 
-const moon = (x: number, y: number, r: number) =>
+export const moon = (x: number, y: number, r: number) =>
   oval(x, y, r, r, "#ffeeb8") +
   oval(x - r * 0.3, y - r * 0.2, r * 0.16, r * 0.14, "#e8d08a") +
   oval(x + r * 0.28, y + r * 0.26, r * 0.22, r * 0.18, "#e8d08a");
 
-const stars = (seed: number, n: number, bottom: number) => {
+export const stars = (seed: number, n: number, bottom: number) => {
   const random = seeded(seed);
   return repeat(n, () =>
     star(

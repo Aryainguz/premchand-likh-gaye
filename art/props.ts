@@ -11,7 +11,7 @@ const BLUE = "#4a5fd0";
 const ORANGE = "#ff7a1a";
 
 /** Props hang from strings, so each one is pinned at the middle of its top edge. */
-const hang = (width: number, height: number, body: string): Cutout => ({
+export const hang = (width: number, height: number, body: string): Cutout => ({
   width,
   height,
   pin: [width / 2, 8],

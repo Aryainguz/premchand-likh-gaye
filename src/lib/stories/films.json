@@ -1,5 +1,34 @@
 {
-  "poos": { "duration": 36, "pauseAt": 12.75 },
-  "idgah": { "duration": 41.417, "pauseAt": 19.083 },
-  "kaki": { "duration": 39.25, "pauseAt": 14.333 }
+  "poos": {
+    "duration": 36,
+    "pauseAt": 12.75
+  },
+  "idgah": {
+    "duration": 41.417,
+    "pauseAt": 19.083
+  },
+  "kaki": {
+    "duration": 39.25,
+    "pauseAt": 14.333
+  },
+  "nasha": {
+    "duration": 37.333,
+    "pauseAt": 19.917
+  },
+  "bhai": {
+    "duration": 37.667,
+    "pauseAt": 18.583
+  },
+  "daroga": {
+    "duration": 46.25,
+    "pauseAt": 23.833
+  },
+  "bail": {
+    "duration": 45.667,
+    "pauseAt": 20.667
+  },
+  "panch": {
+    "duration": 46.917,
+    "pauseAt": 24.083
+  }
 }
