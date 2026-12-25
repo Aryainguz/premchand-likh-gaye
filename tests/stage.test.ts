@@ -2,6 +2,7 @@ import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Canvas2D } from "@/lib/reel/draw";
 import { type Kit, openKit } from "@/lib/reel/kit";
+import { POSES_PER_SECOND } from "@/lib/reel/motion";
 import { drawReel, piecesFor, type Show, STAGE } from "@/lib/reel/stage";
 import { buildTimeline, sceneAt } from "@/lib/reel/timeline";
 import { hum } from "./voices";
@@ -34,6 +35,13 @@ const film = { src: "", duration: 10, pauseAt: 4 };
 const timeline = buildTimeline({ lines }, voices, film);
 
 describe("the timeline", () => {
+  it("stops the film in the last picture before its next shot", () => {
+    const aside = timeline.scenes.find(({ kind }) => kind === "aside");
+    if (aside?.kind !== "aside") throw new Error("There is no aside");
+    const picture = Math.floor(aside.frozenAt * POSES_PER_SECOND);
+    expect(picture).toBe(film.pauseAt * POSES_PER_SECOND - 1);
+  });
+
   it("plays the scenes one after another, with nothing in between", () => {
     const { scenes, duration } = timeline;
     expect(scenes.map(({ kind }) => kind)).toEqual([

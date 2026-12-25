@@ -1,5 +1,6 @@
 import type { Part, ReelScript } from "@/lib/director/script";
 import { type Caption, timeCaptions } from "./captions";
+import { POSES_PER_SECOND } from "./motion";
 import { spokenRange, type Voice } from "./voice";
 
 /** A finished story film, and the moment where it stops for the visitor. */
@@ -45,6 +46,8 @@ export interface Timeline {
 const BEFORE_FIRST_WORD = 0.2;
 const BEFORE_BRIDGE = 0.16;
 const INTO_THE_BOOK = 0.45;
+/** At `pauseAt` the film already turns to its next shot, so it stops in the picture before. */
+const BEFORE_NEXT_SHOT = 0.5 / POSES_PER_SECOND;
 const POP_UP = 0.28;
 const DUCK_DOWN = 0.3;
 const WALK_IN = 0.35;
@@ -80,7 +83,8 @@ export function buildTimeline(
     day.end + BEFORE_BRIDGE,
   );
   const opening = { start: 0, end: bridge.end + INTO_THE_BOOK };
-  const before = { start: opening.end, end: opening.end + film.pauseAt };
+  const frozenAt = film.pauseAt - BEFORE_NEXT_SHOT;
+  const before = { start: opening.end, end: opening.end + frozenAt };
   const aside = say("aside", lines.aside, voices.aside, before.end + POP_UP);
   const stop = { start: before.end, end: aside.end + DUCK_DOWN };
   const after = {
@@ -105,7 +109,7 @@ export function buildTimeline(
         turn: turnOf(lines.day, day),
       },
       { kind: "film", ...before, from: 0 },
-      { kind: "aside", ...stop, aside, frozenAt: film.pauseAt },
+      { kind: "aside", ...stop, aside, frozenAt },
       { kind: "film", ...after, from: film.pauseAt },
       { kind: "ending", ...close, ending },
     ],

@@ -14,7 +14,8 @@ interface PlayerEvents {
 
 /** How far the film's picture may drift from the sound before it is moved. */
 const DRIFT = 0.18;
-const ONE_FRAME = 1 / 24;
+/** The same, for a film that stands still: well inside one picture. */
+const STILL_DRIFT = 0.03;
 
 /**
  * Plays a reel on a canvas. The sound is the clock: every picture is drawn for the
@@ -151,14 +152,14 @@ export class ReelPlayer {
     return true;
   }
 
-  /** A film that is only paused can show an older picture, so it is sent to the exact one. */
+  /** Stops the film on one exact picture, wherever it happened to be. */
   private freezeFilm(at: number) {
     const { film } = this;
     if (!film.paused) {
       this.still = copyOf(film);
       film.pause();
     }
-    if (Math.abs(film.currentTime - at) > ONE_FRAME) film.currentTime = at;
+    if (Math.abs(film.currentTime - at) > STILL_DRIFT) film.currentTime = at;
   }
 
   /** On a slow connection the whole show waits, and goes on when the film is ready. */
