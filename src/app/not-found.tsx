@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Say } from "@/components/language/say";
+import { StoryTitle } from "@/components/language/story-title";
 import { Lead } from "@/components/reader/lead";
 import { STORIES, STORY_IDS } from "@/lib/stories/catalog";
 import styles from "./not-found.module.css";
 
-export const metadata: Metadata = { title: "ये पन्ना नहीं मिला" };
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
@@ -23,11 +24,11 @@ export default function NotFound() {
             en="The address is wrong, or the page is torn. These eight stories he really did write:"
           />
         </p>
-        <ul lang="hi">
+        <ul>
           {STORY_IDS.map((id) => (
             <li key={id}>
               <Link href={`/kahani/${STORIES[id].slug}`}>
-                {STORIES[id].title}
+                <StoryTitle id={id} />
               </Link>
             </li>
           ))}

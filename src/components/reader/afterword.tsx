@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Say } from "@/components/language/say";
+import { StoryTitle } from "@/components/language/story-title";
 import { REPO_URL } from "@/lib/site";
 import { STORIES, STORY_IDS, type StoryId } from "@/lib/stories/catalog";
 import styles from "./sheet.module.css";
@@ -20,8 +21,7 @@ const WIKISOURCE = "https://hi.wikisource.org/wiki/विषयसूची:म�
 
 /** What to do with a finished story: write to Premchand, or open the next one. */
 export function Afterword({ id }: { id: StoryId }) {
-  const next =
-    STORIES[STORY_IDS[(STORY_IDS.indexOf(id) + 1) % STORY_IDS.length]];
+  const next = STORY_IDS[(STORY_IDS.indexOf(id) + 1) % STORY_IDS.length];
   const volume = VOLUME[id];
   const source = volume ? hindikosh(volume) : WIKISOURCE;
   return (
@@ -33,11 +33,8 @@ export function Afterword({ id }: { id: StoryId }) {
         <Link href="/#chitthi" className={styles.write}>
           <Say hi="प्रेमचंद को चिट्ठी लिखिए" en="Write to Premchand" />
         </Link>
-        <Link href={`/kahani/${next.slug}`}>
-          <Say
-            hi={`अगली कहानी: ${next.title}`}
-            en={`Next story: ${next.title}`}
-          />
+        <Link href={`/kahani/${STORIES[next].slug}`}>
+          <Say hi="अगली कहानी" en="Next story" />: <StoryTitle id={next} />
         </Link>
       </p>
       <p className={styles.source}>

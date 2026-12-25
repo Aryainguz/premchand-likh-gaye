@@ -1,11 +1,10 @@
 import { chance } from "@/lib/reel/motion";
-import type { StoryId } from "@/lib/stories/catalog";
-import { STORIES } from "@/lib/stories/catalog";
+import { romanTitle, STORIES, type StoryId } from "@/lib/stories/catalog";
 import styles from "./backstage.module.css";
 
 interface PrismSkyProps {
   odds: { id: string; story: string; share: number }[];
-  winner: string;
+  winner: StoryId;
 }
 
 const SKY = { width: 640, height: 380 };
@@ -21,7 +20,7 @@ export function PrismSky({ odds, winner }: PrismSkyProps) {
       viewBox={`0 0 ${SKY.width} ${SKY.height}`}
       className={styles.prism}
       role="img"
-      aria-label={`${winner}: ${percent}%`}
+      aria-label={`${romanTitle(winner)}: ${percent}%`}
     >
       {others.map(({ id, story, share }, i) => {
         const turn = (i + 1) * GOLDEN_ANGLE;
@@ -34,7 +33,7 @@ export function PrismSky({ odds, winner }: PrismSkyProps) {
             <line x1={CENTRE.x} y1={CENTRE.y} x2={x} y2={y} />
             <circle cx={x} cy={y} r={r.toFixed(1)}>
               <title>
-                {`${STORIES[story as StoryId].title}: ${(share * 100).toFixed(1)}%`}
+                {`${romanTitle(story as StoryId)}: ${(share * 100).toFixed(1)}%`}
               </title>
             </circle>
           </g>
@@ -47,7 +46,8 @@ export function PrismSky({ odds, winner }: PrismSkyProps) {
         r={62 + 34 * best.share}
       />
       <text x={CENTRE.x} y={CENTRE.y - 4} className={styles.starName}>
-        {winner}
+        <tspan data-say="hi">{STORIES[winner].title}</tspan>
+        <tspan data-say="en">{romanTitle(winner)}</tspan>
       </text>
       <text x={CENTRE.x} y={CENTRE.y + 38} className={styles.starShare}>
         {percent}%

@@ -1,4 +1,4 @@
-import { AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_NAME, SITE_NAME_HINDI, SITE_URL } from "@/lib/site";
 import { romanTitle, STORIES, type StoryId } from "@/lib/stories/catalog";
 import { filmOf } from "@/lib/stories/films";
 
@@ -17,9 +17,9 @@ export function StructuredData({ data }: { data: object }) {
 export const website = () => ({
   "@type": "WebSite",
   name: SITE_NAME,
-  alternateName: "Premchand Pehle Hi Likh Gaye",
+  alternateName: [SITE_NAME_HINDI, "Premchand Pehle Hi Likh Gaye"],
   url: SITE_URL,
-  inLanguage: ["hi", "en"],
+  inLanguage: ["en", "hi"],
   creator: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
 });
 
@@ -45,8 +45,8 @@ export function shortStory(id: StoryId, minutes: number) {
     },
     video: {
       "@type": "VideoObject",
-      name: `${title}: काग़ज़ की कठपुतलियों वाली फ़िल्म`,
-      description: hook,
+      name: `${title} (${romanTitle(id)}), told by paper puppets`,
+      description: hook.en,
       contentUrl: `${SITE_URL}${src}`,
       thumbnailUrl: `${SITE_URL}${poster}`,
       duration: `PT${Math.round(duration)}S`,

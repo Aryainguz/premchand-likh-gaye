@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/language/use-language";
 import styles from "./backstage.module.css";
+import { IN_ENGLISH } from "./in-english";
 
 interface VoiceLineProps {
   src: string;
@@ -77,6 +78,9 @@ export function VoiceLine({ src, text, seconds, wave }: VoiceLineProps) {
           })}
         </svg>
         <p lang="hi">{text}</p>
+        <p className={styles.meaning} lang="en" data-say="en">
+          {IN_ENGLISH[text]}
+        </p>
       </div>
       {/* biome-ignore lint/a11y/useMediaCaption: the words are written beside it */}
       <audio

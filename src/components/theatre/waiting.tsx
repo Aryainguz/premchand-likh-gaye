@@ -6,7 +6,7 @@ import type { ReelScript } from "@/lib/director/script";
 import { put } from "@/lib/reel/draw";
 import { puppetPieces } from "@/lib/reel/kit";
 import { drawPuppet } from "@/lib/reel/puppet";
-import { STORIES } from "@/lib/stories/catalog";
+import { romanTitle, STORIES } from "@/lib/stories/catalog";
 import styles from "./waiting.module.css";
 
 /** The postman runs while Prism reads the letter; then the books come down. */
@@ -18,14 +18,17 @@ export function Waiting({ script }: { script?: ReelScript }) {
           <p className={styles.news}>
             <Say
               hi={`मिल गई! ये तो “${STORIES[script.story].title}” में हो चुका है।`}
-              en={`Found it! This already happened in “${STORIES[script.story].title}”.`}
+              en={`Found it! This already happened in “${romanTitle(script.story)}”.`}
             />
           </p>
           <ol className={styles.books}>
             {script.matches.slice(0, 3).map(({ story, share }) => (
               <li key={story} className={styles.book}>
-                <span className={styles.cover} lang="hi">
-                  {STORIES[story].title}
+                <span className={styles.cover}>
+                  <span lang="hi">{STORIES[story].title}</span>
+                  <small lang="en" data-say="en">
+                    {romanTitle(story)}
+                  </small>
                 </span>
                 <span className={styles.share}>{Math.round(share * 100)}%</span>
               </li>

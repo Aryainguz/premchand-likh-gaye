@@ -104,8 +104,8 @@ button:disabled {
 }
 
 /* Both languages are in the page; the switch decides which one is seen. */
-:root:not([data-lang="en"]) [data-say="en"],
-:root[data-lang="en"] [data-say="hi"] {
+:root:not([data-lang="hi"]) [data-say="hi"],
+:root[data-lang="hi"] [data-say="en"] {
   display: none;
 }
 

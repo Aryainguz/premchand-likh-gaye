@@ -13,7 +13,7 @@ function subscribe(onChange: () => void) {
 }
 
 const current = (): Language =>
-  document.documentElement.dataset.lang === "en" ? "en" : "hi";
+  document.documentElement.dataset.lang === "hi" ? "hi" : "en";
 
 export function chooseLanguage(language: Language) {
   document.documentElement.dataset.lang = language;
@@ -27,7 +27,7 @@ export function chooseLanguage(language: Language) {
 }
 
 export const useLanguage = () =>
-  useSyncExternalStore(subscribe, current, (): Language => "hi");
+  useSyncExternalStore(subscribe, current, (): Language => "en");
 
-/** Runs before the first paint, so a reader of English never sees Hindi flash by. */
-export const REMEMBER_LANGUAGE = `try{if(localStorage.getItem("${KEY}")==="en"){document.documentElement.dataset.lang="en";document.documentElement.lang="en"}}catch{}`;
+/** Runs before the first paint, so a reader of Hindi never sees English flash by. */
+export const REMEMBER_LANGUAGE = `try{if(localStorage.getItem("${KEY}")==="hi"){document.documentElement.dataset.lang="hi";document.documentElement.lang="hi"}}catch{}`;

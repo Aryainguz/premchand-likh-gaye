@@ -9,7 +9,12 @@ import { openKit, type Puppet } from "@/lib/reel/kit";
 import manifest from "@/lib/reel/kit.json";
 import { drawHead, drawPuppet } from "@/lib/reel/puppet";
 import type { Mood } from "@/lib/reel/vocabulary";
-import { STORIES, STORY_IDS, type StoryId } from "@/lib/stories/catalog";
+import {
+  romanTitle,
+  STORIES,
+  STORY_IDS,
+  type StoryId,
+} from "@/lib/stories/catalog";
 import { fromKit } from "../films/company";
 
 GlobalFonts.registerFromPath("art/fonts/RozhaOne-Regular.ttf", "Rozha");
@@ -123,9 +128,19 @@ function postcard(ctx: Canvas2D) {
     }
     const hand = "400 34px Kalam";
     const blue = "#2b2a86";
-    write(ctx, "प्रिय मुंशी जी,", { x: 30, y: 56, font: hand, color: "#a3174f" });
-    write(ctx, "आज सैलरी आई,", { x: 30, y: 112, font: hand, color: blue });
-    write(ctx, "और शाम तक चली भी गई।", {
+    write(ctx, "Dear Munshi ji,", {
+      x: 30,
+      y: 56,
+      font: hand,
+      color: "#a3174f",
+    });
+    write(ctx, "Salary came today,", {
+      x: 30,
+      y: 112,
+      font: hand,
+      color: blue,
+    });
+    write(ctx, "gone by evening.", {
       x: 30,
       y: 166,
       font: hand,
@@ -159,10 +174,10 @@ function postcard(ctx: Canvas2D) {
     ctx.roundRect(420, 212, 136, 48, 9);
     ctx.fill();
     ctx.textAlign = "center";
-    write(ctx, "चिट्ठी डालिए", {
+    write(ctx, "Post the letter", {
       x: 488,
       y: 244,
-      font: "700 22px Anek",
+      font: "700 19px Anek",
       color: WHITE,
     });
   });
@@ -286,8 +301,11 @@ const storyCard = (id: StoryId) => (ctx: Canvas2D) => {
   do ctx.font = `400 ${--size}px Rozha`;
   while (ctx.measureText(title).width > 560);
   write(ctx, title, { x, y: 304, font: ctx.font, color: letters });
-  write(ctx, hook, { x, y: 388, font: "600 38px Anek", color: letters });
-  write(ctx, `मुंशी प्रेमचंद, ${year}`, {
+  let line = 39;
+  do ctx.font = `600 ${--line}px Anek`;
+  while (ctx.measureText(hook.en).width > (people.length > 1 ? 560 : 640));
+  write(ctx, hook.en, { x, y: 388, font: ctx.font, color: letters });
+  write(ctx, `${romanTitle(id)}, by Premchand (${year})`, {
     x,
     y: 166,
     font: "700 34px Anek",
@@ -296,9 +314,9 @@ const storyCard = (id: StoryId) => (ctx: Canvas2D) => {
   // X writes the page's title over the bottom left corner, so that stays empty.
   ctx.fillStyle = "#e0367a";
   ctx.beginPath();
-  ctx.roundRect(x, 430, 400, 66, 14);
+  ctx.roundRect(x, 430, 440, 66, 14);
   ctx.fill();
-  write(ctx, "पूरी कहानी पढ़िए, फ़िल्म देखिए", {
+  write(ctx, "Read the story, watch the film", {
     x: x + 26,
     y: 473,
     font: "700 29px Anek",

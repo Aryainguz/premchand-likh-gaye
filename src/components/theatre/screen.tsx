@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Say } from "@/components/language/say";
+import { StoryTitle } from "@/components/language/story-title";
 import { useLanguage } from "@/components/language/use-language";
 import type { Reel } from "@/lib/browser/open-reel";
 import { type PlayerState, ReelPlayer } from "@/lib/browser/player";
 import { STAGE } from "@/lib/reel/stage";
-import { STORIES } from "@/lib/stories/catalog";
+import { romanTitle, STORIES } from "@/lib/stories/catalog";
 import { SaveButton } from "./save-button";
 import styles from "./screen.module.css";
 
@@ -93,14 +94,14 @@ export function Screen({ reel, onAnother }: ScreenProps) {
         </h2>
         <p>
           <Say
-            hi={`${storyTitle}, ${year}। ${STORIES[story].hook}`}
-            en={`From “${storyTitle}”, ${year}.`}
+            hi={`${storyTitle}, ${year}। ${STORIES[story].hook.hi}`}
+            en={`From “${romanTitle(story)}”, ${year}. ${STORIES[story].hook.en}`}
           />
         </p>
         <ul className={styles.matches}>
           {matches.slice(0, 3).map(({ story, share }) => (
             <li key={story} style={{ "--share": share } as React.CSSProperties}>
-              <span lang="hi">{STORIES[story].title}</span>
+              <StoryTitle id={story} />
               <span>{Math.round(share * 100)}%</span>
             </li>
           ))}

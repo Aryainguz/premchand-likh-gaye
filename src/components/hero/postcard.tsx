@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Say } from "@/components/language/say";
-import { useLanguage } from "@/components/language/use-language";
+import { type Language, useLanguage } from "@/components/language/use-language";
 import { askSaaras } from "@/lib/browser/ask";
 import { wakeAudio } from "@/lib/browser/audio";
 import {
@@ -15,13 +15,27 @@ import { DAY_LIMIT } from "@/lib/day";
 import styles from "./postcard.module.css";
 import { Stamp } from "./stamp";
 
-const EXAMPLES = [
-  "आज सैलरी आई, और शाम तक चली भी गई।",
-  "भाई ने फिर लेक्चर दिया, ख़ुद तीन सब्जेक्ट में फ़ेल है।",
-  "দিদার জন্য প্রথম মাইনে দিয়ে চশমা কিনলাম।",
-  "बॉस ने शुक्रवार रात को बोला, बस छोटा सा काम है।",
-  "இன்று சம்பளம் வந்தது, மாலைக்குள் போய்விட்டது.",
-];
+/** Any language may be posted, so each list has a few others in it. */
+const EXAMPLES: Record<Language, string[]> = {
+  en: [
+    "Salary came today. By evening it was gone.",
+    "भाई ने फिर लेक्चर दिया, ख़ुद तीन सब्जेक्ट में फ़ेल है।",
+    "Boss said on Friday night, it’s just a small task.",
+    "দিদার জন্য প্রথম মাইনে দিয়ে চশমা কিনলাম।",
+    "Dost ne udhaar liya, ab phone nahi uthata.",
+  ],
+  hi: [
+    "आज सैलरी आई, और शाम तक चली भी गई।",
+    "भाई ने फिर लेक्चर दिया, ख़ुद तीन सब्जेक्ट में फ़ेल है।",
+    "দিদার জন্য প্রথম মাইনে দিয়ে চশমা কিনলাম।",
+    "बॉस ने शुक्रवार रात को बोला, बस छोटा सा काम है।",
+    "இன்று சம்பளம் வந்தது, மாலைக்குள் போய்விட்டது.",
+  ],
+};
+const LISTENING: Record<Language, string> = {
+  en: "Listening…",
+  hi: "सुन रहे हैं…",
+};
 
 const NOTES = {
   denied: {
@@ -62,6 +76,7 @@ export function Postcard({
 }: PostcardProps) {
   const field = useId();
   const language = useLanguage();
+  const examples = EXAMPLES[language];
   const [day, setDay] = useState("");
   const [example, setExample] = useState(0);
   const [mic, setMic] = useState<"off" | "on" | "reading">("off");
@@ -71,10 +86,7 @@ export function Postcard({
   const ready = day.trim().length >= DAY_LIMIT.min;
 
   useEffect(() => {
-    const change = setInterval(
-      () => setExample((shown) => (shown + 1) % EXAMPLES.length),
-      3600,
-    );
+    const change = setInterval(() => setExample((shown) => shown + 1), 3600);
     return () => clearInterval(change);
   }, []);
 
@@ -134,7 +146,11 @@ export function Postcard({
           rows={3}
           maxLength={DAY_LIMIT.max}
           value={day}
-          placeholder={mic === "on" ? "सुन रहे हैं…" : EXAMPLES[example]}
+          placeholder={
+            mic === "on"
+              ? LISTENING[language]
+              : examples[example % examples.length]
+          }
           onChange={(event) => setDay(event.target.value)}
           onFocus={() => onWriting(true)}
           onBlur={() => onWriting(false)}

@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import styles from "./shelf.module.css";
 
 interface PosterProps {
   href: string;
-  title: string;
+  title: ReactNode;
   year: number;
-  hook: string;
+  hook: ReactNode;
   film: string;
   poster: string;
 }
@@ -48,7 +48,7 @@ export function Poster({ href, title, year, hook, film, poster }: PosterProps) {
             }}
           />
         </span>
-        <span className={styles.label} lang="hi">
+        <span className={styles.label}>
           <strong>
             {title}, {year}
           </strong>

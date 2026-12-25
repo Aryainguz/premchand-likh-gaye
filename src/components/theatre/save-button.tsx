@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Say } from "@/components/language/say";
+import { type Language, useLanguage } from "@/components/language/use-language";
 import type { Reel } from "@/lib/browser/open-reel";
 import styles from "./screen.module.css";
 
@@ -24,11 +25,16 @@ function download(file: File) {
   setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 }
 
-async function handOver(file: File) {
+const MESSAGE: Record<Language, string> = {
+  hi: "आज जो मेरे साथ हुआ, प्रेमचंद पहले ही लिख गए।",
+  en: "What happened to me today, Premchand already wrote it.",
+};
+
+async function handOver(file: File, message: string) {
   try {
     await navigator.share({
       files: [file],
-      text: `आज जो मेरे साथ हुआ, प्रेमचंद पहले ही लिख गए। ${window.location.origin}`,
+      text: `${message} ${window.location.origin}`,
     });
   } catch (error) {
     // Closing the share sheet is not a problem; anything else falls back to a file.
@@ -44,6 +50,7 @@ interface SaveButtonProps {
 
 export function SaveButton({ reel, onStart }: SaveButtonProps) {
   const [saving, setSaving] = useState<Saving>({ step: "idle" });
+  const language = useLanguage();
   const abort = useRef<AbortController>(null);
   useEffect(() => () => abort.current?.abort(), []);
 
@@ -88,7 +95,7 @@ export function SaveButton({ reel, onStart }: SaveButtonProps) {
         <button
           type="button"
           className={styles.save}
-          onClick={() => handOver(saving.file)}
+          onClick={() => handOver(saving.file, MESSAGE[language])}
         >
           <Say hi="तैयार है, भेजिए" en="Ready, share it" />
         </button>

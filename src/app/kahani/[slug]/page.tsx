@@ -29,20 +29,21 @@ export async function generateMetadata({
   const story = storyBySlug((await params).slug);
   if (!story) return {};
   const { id, slug, title, year, hook } = story;
+  const name = `${romanTitle(id)} (${title})`;
   const page = `/kahani/${slug}`;
   const card = {
     url: `/cards/${slug}.jpg`,
     width: 1200,
     height: 630,
-    alt: `${title}, मुंशी प्रेमचंद, ${year}: ${hook}`,
+    alt: `${name} by Munshi Premchand, ${year}: ${hook.en}`,
   };
   return {
-    title: `${title} (${romanTitle(id)}), प्रेमचंद की पूरी कहानी`,
-    description: `${hook} मुंशी प्रेमचंद की ${year} की कहानी “${title}” पूरी पढ़िए, मुश्किल शब्दों के मतलब के साथ, और काग़ज़ की कठपुतलियों वाली उसकी छोटी फ़िल्म देखिए।`,
+    title: `${name}, the full story by Premchand`,
+    description: `${hook.en} Read Munshi Premchand’s ${year} story in full, in Hindi, with old words explained on a tap, and watch its short film with paper puppets.`,
     alternates: { canonical: page },
     openGraph: {
       siteName: SITE_NAME,
-      locale: "hi_IN",
+      locale: "en_IN",
       type: "article",
       url: page,
       images: [card],

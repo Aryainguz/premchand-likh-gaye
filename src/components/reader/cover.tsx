@@ -1,5 +1,5 @@
 import { Say } from "@/components/language/say";
-import { STORIES, type StoryId } from "@/lib/stories/catalog";
+import { romanTitle, STORIES, type StoryId } from "@/lib/stories/catalog";
 import { filmOf } from "@/lib/stories/films";
 import styles from "./cover.module.css";
 import { FilmFrame } from "./film-frame";
@@ -18,13 +18,13 @@ export function Cover({ id, minutes }: CoverProps) {
     <header className={styles.cover}>
       <div className={styles.words}>
         <h1 lang="hi">{title}</h1>
-        <p className={styles.hook} lang="hi">
-          {hook}
+        <p className={styles.hook}>
+          <Say {...hook} />
         </p>
         <p className={styles.facts}>
           <Say
             hi={`मुंशी प्रेमचंद ने ${year} में लिखी। पूरी कहानी पढ़ने में ${minutes} मिनट।`}
-            en={`Written by Munshi Premchand in ${year}. The full story, in Hindi, takes ${minutes} minutes.`}
+            en={`${romanTitle(id)}, written by Munshi Premchand in ${year}. The full story, in Hindi, takes ${minutes} minutes.`}
           />
         </p>
         <a href="#kahani" className={styles.begin}>

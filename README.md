@@ -39,7 +39,7 @@ sequenceDiagram
 ```
 
 In a measured run this took about 1.5 seconds from voice note to voices. The home page shows that
-run, with real timings, under "पर्दे के पीछे".
+run, with real timings, under "Backstage".
 
 | Model | Its job here |
 | --- | --- |
@@ -56,6 +56,9 @@ reviewed before it was made.
 Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu, as well
 as English and Hinglish. The reel that comes back is in Hindi, because the stories are. Each language
 is tested from letter to voices in `tests/live/languages.test.ts`.
+
+The site itself opens in English, with one tap for Hindi. The signboard, the story names on the book
+covers, the reels and the stories stay in Hindi in both.
 
 ### Decisions worth knowing
 
@@ -101,9 +104,8 @@ pnpm dev
 
 To deploy, import the repository in Vercel and set `SARVAM_API_KEY` as a sensitive variable.
 
-Letters cost credits, so there are limits at two levels. A Vercel Firewall rule on `/api/` stops an
-IP address that sends too much. Then `src/lib/limits.ts` allows each address 10 reels in ten minutes
-and 40 a day, and the whole site 300 a day. Add the two Upstash variables from `.env.example` to
+Letters cost credits, so there are limits. `src/lib/limits.ts` allows each address 10 reels in ten
+minutes and 40 a day, and the whole site 300 a day. Add the two Upstash variables from `.env.example` to
 share these counts between server instances; without them each instance counts on its own.
 
 ## Where things are

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { Say } from "@/components/language/say";
 import kit from "@/lib/reel/kit.json";
-import { STORIES, type StoryId } from "@/lib/stories/catalog";
+import type { StoryId } from "@/lib/stories/catalog";
 import styles from "./backstage.module.css";
 import { ExplodedPuppet } from "./exploded-puppet";
+import { IN_ENGLISH } from "./in-english";
 import { PrismSky } from "./prism-sky";
 import trace from "./trace.json";
 import { VoiceLine } from "./voice-line";
@@ -11,7 +12,6 @@ import { VoiceLine } from "./voice-line";
 const { ms, waves, script } = trace;
 const total = Object.values(ms).reduce((sum, one) => sum + one, 0);
 const seconds = (total / 1000).toFixed(1);
-const story = STORIES[script.story as StoryId].title;
 
 const PARTS = [
   { name: "Saaras", ms: ms.saaras },
@@ -76,18 +76,18 @@ export function Backstage() {
           hi={`समझता है। ${trace.odds.length} मोड़ों में से वही चुनता है, जो आपके दिन जैसा है। साथ में जगह, लोग, चीज़ और मूड भी, सब एक ही सवाल में।`}
           en={`Understands. Out of ${trace.odds.length} turning points it picks the one like your day, along with the place, the people, the prop and the mood, all in one call.`}
         >
-          <PrismSky odds={trace.odds} winner={story} />
+          <PrismSky odds={trace.odds} winner={script.story as StoryId} />
         </Step>
 
         <Step
           name="Sarvam 105B"
           hi={`लिखता है। आपके दिन पर एक साथ आठ मज़ाक़, और फिर Prism सबसे सच्चा और मज़ेदार वाला चुनता है। कहानी के शब्द वो नहीं छूता।`}
-          en="Writes. Eight jokes about your day at once, then Prism picks the truest and funniest. It never touches the words of the story."
+          en="Writes. Eight jokes about your day at once, in Hindi (put into English here), then Prism picks the truest and funniest. It never touches the words of the story."
         >
-          <ul className={styles.drafts} lang="hi">
+          <ul className={styles.drafts}>
             {trace.drafts.map(({ text, chosen }) => (
               <li key={text} data-chosen={chosen}>
-                {text}
+                <Say hi={text} en={IN_ENGLISH[text]} />
               </li>
             ))}
           </ul>

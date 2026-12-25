@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Say } from "@/components/language/say";
 import { Face } from "@/components/paper/face";
 import { STORIES, type StoryId } from "@/lib/stories/catalog";
 import type { Paragraph, StoryText } from "@/lib/stories/text";
@@ -9,7 +10,12 @@ import styles from "./sheet.module.css";
 export function Sheet({ id, text }: { id: StoryId; text: StoryText }) {
   return (
     <article className={styles.sheet} id="kahani" lang="hi">
-      <p className={styles.help}>जिस शब्द के नीचे बिंदियाँ हैं, उसे छूकर मतलब देखिए।</p>
+      <p className={styles.help}>
+        <Say
+          hi="जिस शब्द के नीचे बिंदियाँ हैं, उसे छूकर मतलब देखिए।"
+          en="Premchand’s own words, in Hindi. Tap a word with dots under it for its meaning in simple Hindi."
+        />
+      </p>
       {text.parts.map((part) => (
         <section key={part[0].id} className={styles.part}>
           {part.map((paragraph) => (
@@ -21,7 +27,10 @@ export function Sheet({ id, text }: { id: StoryId; text: StoryText }) {
                     mood="shocked"
                     className={styles.face}
                   />
-                  फ़िल्म यहीं रुकती है, और आप बोल पड़ते हैं।
+                  <Say
+                    hi="फ़िल्म यहीं रुकती है, और आप बोल पड़ते हैं।"
+                    en="The film stops here, and you speak up."
+                  />
                 </p>
               )}
               <Lines spans={paragraph.spans} />

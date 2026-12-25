@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Say } from "@/components/language/say";
+import { StoryTitle } from "@/components/language/story-title";
 import { AUTHOR, REPO_URL } from "@/lib/site";
 import { STORIES, STORY_IDS } from "@/lib/stories/catalog";
 import styles from "./footer.module.css";
@@ -17,11 +18,11 @@ export function Footer() {
             en="The reel is over. Open the book."
           />
         </h2>
-        <ul className={styles.books} lang="hi">
+        <ul className={styles.books}>
           {STORY_IDS.map((id) => (
             <li key={id}>
               <Link href={`/kahani/${STORIES[id].slug}`}>
-                {STORIES[id].title}
+                <StoryTitle id={id} />
               </Link>
             </li>
           ))}
