@@ -47,6 +47,7 @@ export async function* directReel(
   }
 
   const tender = kind === "grief" || angle.tender === true;
+  const tone = tender ? "tender" : angle.warm ? "warm" : "funny";
   const feminine = FEMININE.has(scene.hero);
   const script: ReelScript = {
     story: angle.story,
@@ -55,7 +56,7 @@ export async function* directReel(
     tender,
     scene,
     lines: {
-      day: await writeDay(day, { tender, feminine }, signal),
+      day: await writeDay(day, { tone, feminine }, signal),
       bridge: angle.bridge,
       aside: inflect(angle.aside, feminine),
       ending: angle.ending,

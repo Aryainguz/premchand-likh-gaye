@@ -21,6 +21,8 @@ export interface Angle {
   ending: string;
   /** Tender angles never carry a joke, and are the only ones used for grief. */
   tender?: true;
+  /** Warm angles play as usual, but the line about the day is from the heart, not a joke. */
+  warm?: true;
 }
 
 export const ANGLES = {
@@ -65,6 +67,7 @@ export const ANGLES = {
     aside:
       "मज़बूत रहना हामिद! मैं {होता|होती}, तो अब तक मिठाई खा {चुका होता|चुकी होती}।",
     ending: "तोहफ़ा दाम से बड़ा नहीं होता। याद से होता है।",
+    warm: true,
   },
   "idgah.broke": {
     story: "idgah",

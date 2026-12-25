@@ -39,6 +39,7 @@
 }
 
 .books {
+  align-items: start;
   display: flex;
   gap: clamp(0.9rem, 3.4vw, 3rem);
   margin-block: 1.4rem 1.2rem;

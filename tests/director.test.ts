@@ -121,6 +121,7 @@ describe("parseDraft", () => {
 
   it.each([
     ["one line only", "बात: आज बारिश हुई।"],
+    ["another script", "बात: கண்ணாடி வாங்கினேன்.\nमोड़: दादी मुस्कुराईं।"],
     ["English letters", "बात: आज boss आया।\nमोड़: और फिर चला गया।"],
     [
       "a joke copied from the prompt",
