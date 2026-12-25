@@ -85,6 +85,9 @@ export function parseDraft(draft: string): DayLines | null {
   return readable && !SAMPLES.includes(lines[1]) ? lines : null;
 }
 
+/** How long to let a crowd pass when 105B is too busy for every draft. */
+const CROWD = 1800;
+
 /** Several drafts at once from 105B, then Prism picks the one worth saying. */
 export async function writeDay(
   day: string,
@@ -92,27 +95,35 @@ export async function writeDay(
   signal?: AbortSignal,
 ): Promise<DayLines> {
   const speaker = feminine ? "औरत (गई, थी, करती)" : "आदमी (गया, था, करता)";
-  const drafts = await Promise.allSettled(
-    TRICKS[tender ? "tender" : "funny"].map((trick) =>
-      write(
-        tender ? TENDER : FUNNY,
-        `दिन: ${day}\nबोलने वाला: ${speaker}\nमोड़ का तरीक़ा: ${trick}`,
-        signal,
-      ),
-    ),
-  );
-  const candidates = drafts
-    .map((draft) =>
-      draft.status === "fulfilled" ? parseDraft(draft.value) : null,
-    )
-    .filter((lines) => lines !== null);
+  const tricks = TRICKS[tender ? "tender" : "funny"];
 
-  if (candidates.length === 0) {
-    const failed = drafts.find((draft) => draft.status === "rejected");
-    throw failed?.reason ?? new SarvamError(502, "105B wrote nothing usable");
+  async function draft(tricks: string[]) {
+    const drafts = await Promise.allSettled(
+      tricks.map((trick) =>
+        write(
+          tender ? TENDER : FUNNY,
+          `दिन: ${day}\nबोलने वाला: ${speaker}\nमोड़ का तरीक़ा: ${trick}`,
+          signal,
+        ),
+      ),
+    );
+    const lines = drafts
+      .map((one) => (one.status === "fulfilled" ? parseDraft(one.value) : null))
+      .filter((one) => one !== null);
+    const failed = drafts.find((one) => one.status === "rejected");
+    return { lines, error: failed?.reason };
   }
-  if (candidates.length === 1) return candidates[0];
-  return pickBest(day, candidates, tender, signal);
+
+  let { lines, error } = await draft(tricks);
+  if (lines.length === 0 && !signal?.aborted) {
+    await new Promise((done) => setTimeout(done, CROWD));
+    ({ lines, error } = await draft(tricks.slice(0, 2)));
+  }
+  if (lines.length === 0) {
+    throw error ?? new SarvamError(502, "105B wrote nothing usable");
+  }
+  if (lines.length === 1) return lines[0];
+  return pickBest(day, lines, tender, signal);
 }
 
 async function pickBest(
