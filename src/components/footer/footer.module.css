@@ -76,3 +76,38 @@
   justify-content: center;
   padding: 5.6rem var(--edge) 2.2rem;
 }
+
+.maker {
+  flex-basis: 100%;
+  font-size: var(--step-1);
+  font-weight: 700;
+  margin-top: 0.7rem;
+  text-align: center;
+}
+
+.maker a {
+  color: var(--gold);
+}
+
+.heart {
+  animation: beat 1.4s steps(9) infinite;
+  display: inline-block;
+}
+
+/* Two quick beats, then a rest. */
+@keyframes beat {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+
+  12%,
+  32% {
+    transform: scale(1.28);
+  }
+
+  22% {
+    transform: scale(1.05);
+  }
+}

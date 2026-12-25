@@ -1,20 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import { REMEMBER_LANGUAGE } from "@/components/language/use-language";
 import { Nav } from "@/components/nav/nav";
-import { SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "प्रेमचंद पहले ही लिख गए",
-    template: "%s | प्रेमचंद पहले ही लिख गए",
+    default: `${SITE_NAME} | Premchand already wrote it`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     "आज आपके साथ क्या हुआ? प्रेमचंद को एक चिट्ठी डालिए। जवाब में आपकी अपनी रील आएगी, उसी कहानी के साथ जो वे सौ साल पहले लिख गए।",
-  openGraph: { locale: "hi_IN", type: "website" },
-  twitter: { card: "summary_large_image" },
+  applicationName: SITE_NAME,
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  creator: AUTHOR.name,
+  openGraph: { siteName: SITE_NAME, locale: "hi_IN", type: "website" },
+  twitter: { card: "summary_large_image", creator: AUTHOR.x },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
 };
 
 export const viewport: Viewport = { themeColor: "#b7c1ff" };

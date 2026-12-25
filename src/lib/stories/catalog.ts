@@ -110,3 +110,9 @@ export function storyBySlug(slug: string) {
   const id = STORY_IDS.find((key) => STORIES[key].slug === slug);
   return id && { id, ...STORIES[id] };
 }
+
+/** "Do Bailon Ki Katha": how people type a title when they look for it. */
+export const romanTitle = (id: StoryId) =>
+  STORIES[id].slug
+    .replace(/-/g, " ")
+    .replace(/\b[a-z]/g, (c) => c.toUpperCase());

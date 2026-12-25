@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Say } from "@/components/language/say";
-import { REPO_URL } from "@/lib/site";
+import { AUTHOR, REPO_URL } from "@/lib/site";
 import { STORIES, STORY_IDS } from "@/lib/stories/catalog";
 import styles from "./footer.module.css";
 import { FooterCast } from "./footer-cast";
@@ -52,18 +52,16 @@ export function Footer() {
           />
         </p>
         <p>
-          <Say
-            hi={
-              <>
-                काग़ज़ और कैंची <a href={REPO_URL}>inguz</a> की।
-              </>
-            }
-            en={
-              <>
-                Paper and scissors by <a href={REPO_URL}>inguz</a>.
-              </>
-            }
-          />
+          <a href={REPO_URL}>
+            <Say hi="पूरा कोड GitHub पर" en="All the code is on GitHub" />
+          </a>
+        </p>
+        <p className={styles.maker} lang="en">
+          Built with{" "}
+          <span className={styles.heart} role="img" aria-label="love">
+            ❤️
+          </span>{" "}
+          by <a href={AUTHOR.url}>{AUTHOR.name}</a>
         </p>
       </div>
     </footer>
