@@ -51,6 +51,12 @@ run, with real timings, under "पर्दे के पीछे".
 105B also proofread the story texts: it pointed at likely typing slips, and every change was
 reviewed before it was made.
 
+### Letters in eleven Indian languages
+
+Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu, as well
+as English and Hinglish. The reel that comes back is in Hindi, because the stories are. Each language
+is tested from letter to voices in `tests/live/languages.test.ts`.
+
 ### Decisions worth knowing
 
 - **AI never writes Premchand.** The stories, the films and every line that links a day to a story
