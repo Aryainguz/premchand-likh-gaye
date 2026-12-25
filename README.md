@@ -2,6 +2,8 @@
 
 **Whatever happened to you today, Premchand already wrote it.**
 
+**Try it: [premchand-likh-gaye.vercel.app](https://premchand-likh-gaye.vercel.app)**
+
 Tell a postcard about your day, by voice or by hand. A small cardboard theatre finds the
 Premchand story where the same thing happened about a hundred years ago, and plays it back as a
 reel: your puppet opens it, the story follows, your puppet interrupts it halfway, and at the end
