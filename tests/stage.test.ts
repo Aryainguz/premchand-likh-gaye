@@ -65,10 +65,10 @@ describe("the timeline", () => {
     });
   });
 
-  it("plays the whole film, minus nothing", () => {
+  it("plays the whole film, less half a picture at the stop", () => {
     const films = timeline.scenes.filter(({ kind }) => kind === "film");
     const played = films.reduce((sum, s) => sum + s.end - s.start, 0);
-    expect(played).toBeCloseTo(film.duration);
+    expect(played).toBeCloseTo(film.duration - 0.5 / POSES_PER_SECOND);
   });
 
   it("starts the joke with the second sentence", () => {
