@@ -41,7 +41,7 @@
 .books {
   display: flex;
   gap: clamp(0.9rem, 3.4vw, 3rem);
-  margin-block: 1.4rem clamp(2.8rem, 5vw, 4.8rem);
+  margin-block: 1.4rem 1.2rem;
   justify-content: center;
   list-style: none;
   padding: 0;
@@ -57,8 +57,9 @@
 
 .book:nth-child(1) {
   animation-delay: 0.55s;
+  --size: clamp(7.5rem, 27.4vw, 14.2rem);
+  margin-top: 2.6rem;
   order: 2;
-  scale: 1.14;
 }
 
 .book:nth-child(2) {
