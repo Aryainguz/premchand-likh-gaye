@@ -1,0 +1,33 @@
+.walk {
+  bottom: 0;
+  height: clamp(5.6rem, 13vh, 7.6rem);
+  left: 0;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  transform: translateY(110%);
+  transition: transform 0.5s var(--glide);
+  z-index: 10;
+}
+
+.walk[data-here="true"] {
+  transform: none;
+}
+
+/* The strip of earth it walks on. */
+.walk::before {
+  background: url("/site/grain.webp"), var(--mango);
+  bottom: 0;
+  box-shadow: 0 -3px 0 rgb(18 14 60 / 0.14);
+  content: "";
+  height: 1.15rem;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.path {
+  height: 100%;
+  position: relative;
+  width: 100%;
+}

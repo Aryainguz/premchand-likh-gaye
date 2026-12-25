@@ -1,0 +1,139 @@
+.sheet {
+  background: var(--white);
+  box-shadow: 0 0 2.2rem rgb(18 14 60 / 0.35);
+  color: var(--ink);
+  font-family: var(--font-book), serif;
+  font-size: clamp(1.22rem, 1.12rem + 0.5vw, 1.45rem);
+  line-height: 1.95;
+  margin-inline: auto;
+  max-width: 50rem;
+  padding: clamp(6.5rem, 12vh, 8rem) clamp(1.4rem, 6vw, 5rem) 6rem;
+  scroll-margin-top: -3rem;
+  width: calc(100% - 1.2rem);
+}
+
+.help {
+  color: #6b5140;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 2.4rem;
+}
+
+.part {
+  display: grid;
+  gap: 1.35em;
+}
+
+.part + .part {
+  margin-top: 6.5rem;
+  position: relative;
+}
+
+/* A new part of the story: three paper kites. */
+.part + .part::before {
+  background: conic-gradient(
+    from 45deg,
+    var(--rani) 25%,
+    var(--gold) 0 50%,
+    var(--rani) 0 75%,
+    var(--gold) 0
+  );
+  box-shadow:
+    2.4rem 0 0 -0.3rem var(--neel),
+    -2.4rem 0 0 -0.3rem var(--neel);
+  content: "";
+  height: 1.4rem;
+  left: 50%;
+  position: absolute;
+  top: -4rem;
+  transform: translateX(-50%) rotate(45deg);
+  width: 1.4rem;
+}
+
+.part:nth-of-type(1) > p:first-child {
+  font-size: 1.2em;
+  line-height: 1.8;
+}
+
+.word {
+  cursor: help;
+  text-decoration: underline dotted var(--rani) 0.13em;
+  text-underline-offset: 0.3em;
+}
+
+.word:hover,
+.word[aria-expanded="true"] {
+  background: var(--gold);
+}
+
+.meaning {
+  color: #b01f5c;
+  font-family: var(--font-hand), cursive;
+}
+
+.stop {
+  align-items: center;
+  background: var(--gold);
+  box-shadow: var(--shadow);
+  display: flex;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  gap: 0.8rem;
+  justify-self: start;
+  line-height: 1.35;
+  margin-block: 0.6rem;
+  padding: 0.35rem 1.3rem 0.3rem 0.5rem;
+  rotate: -1.1deg;
+}
+
+.face {
+  flex: none;
+  height: 3.6rem;
+  margin-top: -1.1rem;
+  width: 3.4rem;
+}
+
+.after {
+  display: grid;
+  gap: 1.6rem;
+  justify-items: center;
+  padding: clamp(4.5rem, 12vh, 7.5rem) var(--edge);
+  text-align: center;
+}
+
+.after h2 {
+  font-size: var(--step-3);
+}
+
+.ways {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--step-1);
+  font-weight: 700;
+  gap: 1rem 2.2rem;
+  justify-content: center;
+}
+
+.write {
+  background: var(--gold);
+  border-radius: 0.8rem;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  padding: 0.75rem 1.6rem 0.6rem;
+  text-decoration: none;
+  transition: transform 0.25s var(--snap);
+}
+
+.write:hover {
+  transform: translateY(-3px) rotate(-1.2deg);
+}
+
+.source {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-top: 1.5rem;
+  max-width: 39rem;
+}

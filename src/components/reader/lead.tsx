@@ -1,0 +1,33 @@
+"use client";
+
+import { useRef } from "react";
+import { lookFrom } from "@/components/paper/gaze";
+import { PaperCanvas } from "@/components/paper/paper-canvas";
+import { type Puppet, puppetPieces } from "@/lib/reel/kit";
+import { drawPuppet } from "@/lib/reel/puppet";
+import styles from "./cover.module.css";
+
+/** The one the story is about, standing on the edge of the page. */
+export function Lead({ who }: { who: Puppet }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  return (
+    <PaperCanvas
+      canvasRef={ref}
+      className={styles.lead}
+      pieces={puppetPieces(who)}
+      draw={(ctx, { kit, t, width, height }) => {
+        const scale = height / 900;
+        drawPuppet(ctx, kit, {
+          who,
+          x: width / 2,
+          y: height,
+          scale,
+          mood: "calm",
+          act: "stand",
+          since: t,
+          look: lookFrom(ref.current, width / 2, height * 0.3),
+        });
+      }}
+    />
+  );
+}

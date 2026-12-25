@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { Say } from "@/components/language/say";
+import { REPO_URL } from "@/lib/site";
+import { STORIES, STORY_IDS, type StoryId } from "@/lib/stories/catalog";
+import styles from "./sheet.module.css";
+
+const HINDIKOSH =
+  "https://archive.org/details/MansarovarPart8-Hindi-MunshiPremchand";
+const WIKISOURCE = "https://hi.wikisource.org/wiki/विषयसूची:मानसरोवर_१.pdf";
+
+/** What to do with a finished story: write to Premchand, or open the next one. */
+export function Afterword({ id }: { id: StoryId }) {
+  const next =
+    STORIES[STORY_IDS[(STORY_IDS.indexOf(id) + 1) % STORY_IDS.length]];
+  const scanned = id === "bhai";
+  return (
+    <aside className={styles.after}>
+      <h2>
+        <Say hi="आपके साथ आज क्या हुआ?" en="And what happened to you today?" />
+      </h2>
+      <p className={styles.ways}>
+        <Link href="/#chitthi" className={styles.write}>
+          <Say hi="प्रेमचंद को चिट्ठी लिखिए" en="Write to Premchand" />
+        </Link>
+        <Link href={`/kahani/${next.slug}`}>
+          <Say
+            hi={`अगली कहानी: ${next.title}`}
+            en={`Next story: ${next.title}`}
+          />
+        </Link>
+      </p>
+      <p className={styles.source}>
+        <Say
+          hi={
+            <>
+              कहानी अब सबकी है (पब्लिक डोमेन)। पाठ{" "}
+              <a href={scanned ? WIKISOURCE : HINDIKOSH}>
+                {scanned ? "विकिस्रोत" : "हिंदीकोश के मानसरोवर"}
+              </a>{" "}
+              से लिया है। टाइपिंग की ग़लतियाँ Sarvam 105B से पकड़वाईं और देखकर सुधारीं। कोई
+              छूट गई हो तो <a href={`${REPO_URL}/issues`}>बताइए</a>।
+            </>
+          }
+          en={
+            <>
+              The story is in the public domain. The text comes from{" "}
+              <a href={scanned ? WIKISOURCE : HINDIKOSH}>
+                {scanned ? "Hindi Wikisource" : "Hindikosh’s Mansarovar"}
+              </a>
+              . Sarvam 105B pointed out the typing slips, and each one was
+              checked before it was corrected. Found another?{" "}
+              <a href={`${REPO_URL}/issues`}>Tell us</a>.
+            </>
+          }
+        />
+      </p>
+    </aside>
+  );
+}

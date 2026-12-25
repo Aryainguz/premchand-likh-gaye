@@ -1,0 +1,39 @@
+/* Every story has its own wall behind the page. */
+.story {
+  --wall: var(--night);
+  --letters: var(--white);
+  background: url("/site/grain.webp"), var(--wall);
+  color: var(--letters);
+}
+
+.story[data-story="idgah"] {
+  --wall: var(--leaf);
+}
+
+.story[data-story="kaki"] {
+  --wall: #a32358;
+}
+
+.story[data-story="bhai"] {
+  --letters: var(--ink);
+  --wall: var(--sky);
+}
+
+.story[data-story="daroga"] {
+  --letters: var(--ink);
+  --wall: var(--kesari);
+}
+
+.story[data-story="bail"] {
+  --letters: var(--ink);
+  --wall: var(--mango);
+}
+
+.story[data-story="nasha"] {
+  --wall: #5a2a8c;
+}
+
+.story[data-story="panch"] {
+  --letters: var(--ink);
+  --wall: var(--gold);
+}
