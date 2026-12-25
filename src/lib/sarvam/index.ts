@@ -5,8 +5,11 @@ export { SarvamError } from "./client";
 
 /** Saaras: speech in any language it knows, back as text in that language. */
 export async function transcribe(audio: Blob, signal?: AbortSignal) {
+  // Browsers say "audio/webm;codecs=opus"; Saaras only accepts the part before the ";".
+  const [type] = audio.type.split(";");
+  const file = new Blob([audio], { type });
   const body = new FormData();
-  body.set("file", audio, audio.type.includes("mp4") ? "day.m4a" : "day.webm");
+  body.set("file", file, type.endsWith("mp4") ? "day.m4a" : "day.webm");
   body.set("model", "saaras:v4");
   body.set("mode", "transcribe");
   body.set("language_code", "unknown");
