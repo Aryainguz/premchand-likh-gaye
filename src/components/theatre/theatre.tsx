@@ -21,8 +21,12 @@ export function Theatre({ show, onClose }: TheatreProps) {
   const open = show.step !== "closed";
 
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else dialog.current?.close();
+    const theatre = dialog.current;
+    if (!open || !theatre) return;
+    theatre.showModal();
+    // Next keeps a page alive after you leave it. A window left open there would
+    // block every tap on the page you went to.
+    return () => theatre.close();
   }, [open]);
 
   return (
