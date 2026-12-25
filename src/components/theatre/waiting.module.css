@@ -32,13 +32,16 @@
   font-size: var(--step-1);
   line-height: 1.4;
   padding: 0.55em 1.1em 0.4em;
+  position: relative;
   transform: rotate(-1deg);
+  /* In front of the strings the books hang from. */
+  z-index: 1;
 }
 
 .books {
   display: flex;
   gap: clamp(0.9rem, 3.4vw, 3rem);
-  margin-block: 1.4rem 1.2rem;
+  margin-block: 1.4rem 2.8rem;
   justify-content: center;
   list-style: none;
   padding: 0;

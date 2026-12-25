@@ -172,14 +172,6 @@ button.save:active {
     margin: 0;
   }
 
-  .screen {
-    display: block;
-  }
-
-  .frame {
-    margin-inline: auto;
-  }
-
   /* On a phone the choices come up like a sheet when the show is not running. */
   .side {
     background: var(--night);
