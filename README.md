@@ -91,9 +91,12 @@ pnpm dev
 | `pnpm cards` | Draws the share pictures and the icons |
 | `pnpm backstage` | Records a new real run for the home page |
 
-To deploy, import the repository in Vercel and set `SARVAM_API_KEY`. Each visitor and the whole
-site have a usage limit (`src/lib/limits.ts`). Add the two Upstash variables from `.env.example` to
-share the counts between server instances; without them each instance counts on its own.
+To deploy, import the repository in Vercel and set `SARVAM_API_KEY` as a sensitive variable.
+
+Letters cost credits, so there are limits at two levels. A Vercel Firewall rule on `/api/` stops an
+IP address that sends too much. Then `src/lib/limits.ts` allows each address 10 reels in ten minutes
+and 40 a day, and the whole site 300 a day. Add the two Upstash variables from `.env.example` to
+share these counts between server instances; without them each instance counts on its own.
 
 ## Where things are
 

@@ -61,6 +61,7 @@ export async function askDirector(
     body: JSON.stringify({ day }),
     signal,
   });
+  if (response.status === 429) throw new Stopped("busy");
   if (!response.ok || !response.body) throw new Stopped("failed");
 
   let script: ReelScript | undefined;

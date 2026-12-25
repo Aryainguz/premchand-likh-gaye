@@ -2,12 +2,15 @@ import "server-only";
 
 /**
  * Every reel spends Sarvam credits, so each visitor and the whole site have a cap.
+ * The Vercel Firewall also limits each IP address before a request gets this far.
  * With Upstash Redis the counts are shared by all server instances; without it they
- * live in this instance's memory, which is enough for development.
+ * live in this instance's memory.
  */
+const TEN_MINUTES = 600;
+const DAY = 86_400;
 const LIMITS = {
-  reel: { perVisitor: 8, windowSeconds: 600, siteEachDay: 2000 },
-  listen: { perVisitor: 12, windowSeconds: 600, siteEachDay: 3000 },
+  reel: { burst: 10, visitorEachDay: 40, siteEachDay: 300 },
+  listen: { burst: 15, visitorEachDay: 60, siteEachDay: 450 },
 } as const;
 
 type Action = keyof typeof LIMITS;
@@ -57,13 +60,36 @@ async function count(key: string, seconds: number) {
   }
 }
 
-/** Counts one use, and says whether it is still within both caps. */
+/**
+ * Who is asking, by IP address. Vercel sets this header itself, so it cannot be faked.
+ * One IPv6 connection owns a whole /64, so only that half of the address counts.
+ */
+export function visitorOf(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim();
+  if (!ip) return "local";
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [start, end] = ip.split("::");
+  const groups = start.split(":").filter(Boolean);
+  if (end !== undefined) {
+    const last = end.split(":").filter(Boolean);
+    while (groups.length + last.length < 8) groups.push("0");
+    groups.push(...last);
+  }
+  return groups
+    .slice(0, 4)
+    .map((group) => Number.parseInt(group, 16).toString(16))
+    .join(":");
+}
+
+/** Counts one use, and says whether it is still within every cap. */
 export async function allow(action: Action, request: Request) {
-  const { perVisitor, windowSeconds, siteEachDay } = LIMITS[action];
-  const visitor =
-    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
-  const mine = await count(`${action}:${visitor}`, windowSeconds);
-  if (mine > perVisitor) return false;
+  const { burst, visitorEachDay, siteEachDay } = LIMITS[action];
+  const visitor = `${action}:${visitorOf(request)}`;
   const today = new Date().toISOString().slice(0, 10);
-  return (await count(`${action}:${today}`, 86_400)) <= siteEachDay;
+  // One after another, so a visitor who is over their own cap uses up nobody else's.
+  return (
+    (await count(visitor, TEN_MINUTES)) <= burst &&
+    (await count(`${visitor}:${today}`, DAY)) <= visitorEachDay &&
+    (await count(`${action}:${today}`, DAY)) <= siteEachDay
+  );
 }
