@@ -168,6 +168,9 @@ describe("what he writes", () => {
     expect(isHonest(invented)).toBe(false);
     expect(isHonest(invented, line)).toBe(false);
     expect(isHonest("मुंशी जी लिखते हैं कि दिल बड़ा हो।", line)).toBe(false);
+    expect(isHonest("मुंशी जी की पंक्ति है, दिल बड़ा हो।", line)).toBe(false);
+    expect(isHonest(`मुंशी जी की पंक्ति है, ${line.hi}`, line)).toBe(true);
+    expect(isHonest("इस पर मुंशी जी की कोई पंक्ति याद नहीं।")).toBe(true);
     expect(isHonest(`मुंशी जी लिख गए हैं, ${line.hi}`, line)).toBe(true);
   });
 });

@@ -108,6 +108,8 @@ import Testing
     #expect(!Persona.opening(of: Library.story("idgah")!.brief).contains("रो पड़ती है"))
     #expect(!Persona.isHonest("मुंशी जी ने लिखा है, मंज़िल निराश नहीं करती।", line: nil))
     #expect(!Persona.isHonest("मुंशी जी लिखते हैं कि दिल बड़ा हो।", line: line))
+    #expect(!Persona.isHonest("मुंशी जी की पंक्ति है, दिल बड़ा हो।", line: line))
+    #expect(Persona.isHonest("इस पर मुंशी जी की कोई पंक्ति याद नहीं।", line: nil))
     #expect(!Persona.isHonest("मुंशी जी लिख गए हैं, मंज़िल निराश नहीं करती।", line: line))
     #expect(Persona.isHonest("मुंशी जी लिख गए हैं, \(line.hi) समझे?", line: line))
   }

@@ -135,7 +135,7 @@ enum Persona {
   /// and he must never say that he is the man himself.
   static func isHonest(_ hindi: String, line: Quote?) -> Bool {
     let quoting =
-      #/(?:मुंशी|प्रेमचंद)(?: जी)?(?: ने| तो| भी| ही| पहले)* (?:लिखा (?:है|था)|लिख गए|लिखते (?:हैं|थे)|कहा (?:है|था)|कह गए|कहते (?:हैं|थे))/#
+      #/(?:मुंशी|प्रेमचंद)(?: जी)?(?:(?: ने| तो| भी| ही| पहले)* (?:लिखा (?:है|था)|लिख गए|लिखते (?:हैं|थे)|कहा (?:है|था)|कह गए|कहते (?:हैं|थे))| की(?: यह| वह| एक)? पंक्ति)/#
       .matchingSemantics(.unicodeScalar)
     let pretending = #/मैं (?:ही )?(?:मुंशी )?प्रेमचंद(?: ही)? हूँ/#.matchingSemantics(.unicodeScalar)
     if hindi.contains(pretending) { return false }
