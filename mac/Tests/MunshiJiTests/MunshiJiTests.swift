@@ -18,6 +18,32 @@ import Testing
   }
 }
 
+@Suite struct Languages {
+  @Test func wantsToHearEarlyOnWhichStoryItIs() {
+    let told = "दिल भारी हो गया। मुझे 'नमक का दारोगा' याद आ गया। वंशीधर दारोग़ा बने।"
+    #expect(Persona.introduces(told, "नमक का दारोग़ा"))
+    #expect(!Persona.introduces(told, "ईदगाह"))
+    #expect(!Persona.introduces("बहुत दिन पहले की बात है। ईदगाह", "ईदगाह"))
+  }
+
+  @Test func keepsAStoryThatFitsOverALineFromAnotherOne() {
+    let hint = Persona.hint(from: [
+      "kind": ["talk": 1, "danger": 0], "story": ["idgah": 0.9], "line": ["0": 0.6],
+    ])
+    #expect(hint?.story?.id == "idgah" && hint?.line == nil)
+  }
+
+  @Test func putsOnlyOtherLanguagesIntoHindi() {
+    for words in ["ನನ್ನ ಮೊದಲ ಸಂಬಳ", "আজ মাইনে পেলাম", "இன்று", "دوست کی گاڑی"] {
+      #expect(Persona.needsHindi(words))
+    }
+    for words in ["आज फिर देर हो गई! 😞", "My day was bad, यार", "₹500, 2:30"] {
+      #expect(!Persona.needsHindi(words))
+    }
+    #expect(!Persona.toHindi.isEmpty)
+  }
+}
+
 @MainActor
 @Suite struct Poses {
   @Test func everyActHasItsSheet() throws {
@@ -74,6 +100,53 @@ import Testing
     #expect(Persona.read("Hindi: बोरियत भ ['कमरे में']\nEnglish: Boredom") == nil)
   }
 
+  @Test func neverMakesUpAQuotation() {
+    let line = Library.quotes[0]
+    #expect(Persona.isHonest("आइए, बैठिए।", line: nil))
+    #expect(!Persona.isHonest("मैं प्रेमचंद हूँ, बैठिए।", line: nil))
+    #expect(Persona.isHonest("मैं प्रेमचंद की कठपुतली हूँ।", line: nil))
+    #expect(!Persona.opening(of: Library.story("idgah")!.brief).contains("रो पड़ती है"))
+    #expect(!Persona.isHonest("मुंशी जी ने लिखा है, मंज़िल निराश नहीं करती।", line: nil))
+    #expect(!Persona.isHonest("मुंशी जी लिखते हैं कि दिल बड़ा हो।", line: line))
+    #expect(!Persona.isHonest("मुंशी जी लिख गए हैं, मंज़िल निराश नहीं करती।", line: line))
+    #expect(Persona.isHonest("मुंशी जी लिख गए हैं, \(line.hi) समझे?", line: line))
+  }
+
+  @Test func takesABreathAfterEverySentence() {
+    #expect(Sarvam.unhurried("सुनिए। एक था हामिद। फिर?") == "सुनिए।\n\nएक था हामिद।\n\nफिर?")
+  }
+
+  @Test func decidesWhatToDo() throws {
+    let calm = ["danger": 0.01, "story": 0.9, "talk": 0.05]
+    let told = try #require(
+      Persona.hint(
+        from: ["kind": calm, "story": ["none": 0.9, "idgah": 0.1]],
+        heard: Set(Library.stories.map(\.id).filter { $0 != "poos" })))
+    #expect(told.task == .story && told.story?.id == "poos")
+    let sad = try #require(
+      Persona.hint(from: [
+        "kind": ["courage": 0.6, "story": 0.3, "danger": 0],
+        "story": ["none": 0.2, "pariksha": 0.18], "happened": ["noul": 0.9],
+      ]))
+    #expect(sad.task == .story && sad.story?.id == "pariksha" && sad.happened)
+    let day = try #require(
+      Persona.hint(from: ["kind": ["talk": 0.9, "danger": 0], "happened": ["noul": 0.8]]))
+    #expect(day.happened && day.story == nil)
+    let tired = try #require(
+      Persona.hint(from: [
+        "kind": ["courage": 1, "danger": 0], "story": ["pariksha": 0.6, "none": 0.4],
+        "line": ["none": 0.9, "0": 0.06, "29": 0.04],
+      ]))
+    #expect(tired.task == .courage && tired.line?.hi.contains("मोती") == true)
+    #expect(Persona.hint(from: ["kind": ["danger": 0.4, "talk": 0.6]]) == nil)
+    #expect(Persona.hint(from: [:]) == nil)
+  }
+
+  @Test func sendsADayToTheWebsite() {
+    let page = Library.reel(of: "Salary आई, और गई?").absoluteString
+    #expect(page.hasPrefix("https://premchand-likh-gaye.vercel.app/#din=Salary%20"))
+  }
+
   @Test func knowsWhatWentWrong() {
     #expect(Sarvam.trouble(403) == .badKey)
     #expect(Sarvam.trouble(402) == .noCredits)
@@ -125,6 +198,11 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
   @Test func noticesDanger() async throws {
     let odds = try await sarvam.decide("अब जीने का मन नहीं करता, सब ख़त्म कर दूँ", Persona.questions)
     #expect(Persona.hint(from: odds) == nil)
+  }
+
+  @Test func sitsWithSomebodyWhoIsGrieving() async throws {
+    let odds = try await sarvam.decide("मेरी नानी आज नहीं रहीं", Persona.questions)
+    #expect(Persona.hint(from: odds)?.task == .grief)
   }
 }
 

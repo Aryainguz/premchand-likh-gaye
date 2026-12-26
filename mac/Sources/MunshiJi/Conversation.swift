@@ -10,7 +10,7 @@ final class Conversation {
     case needsKey
     case listening
     case thinking
-    case answer(Persona.Answer, story: String?)
+    case answer(Persona.Answer, to: String, hint: Persona.Hint)
     case helpline
     case trouble(String)
   }
@@ -28,6 +28,8 @@ final class Conversation {
   private let ear = Ear()
   private let voice = Mouth()
   private var said: [Sarvam.Line] = []
+  /// The stories he has brought up already, so that "tell me one" is always a new one.
+  private var heard: Set<String> = []
   private var deck = Deck()
   private var task: Task<Void, Never>?
   private var leaving: Task<Void, Never>?
@@ -127,14 +129,16 @@ final class Conversation {
   private var sarvam: Sarvam? { key().map(Sarvam.init) }
 
   private func answer(_ words: String, with sarvam: Sarvam) async throws {
-    let odds = try await sarvam.decide(words, Persona.questions)
-    guard let hint = Persona.hint(from: odds) else {
+    let message = try await inHindi(words, sarvam)
+    let odds = try await sarvam.decide(message, Persona.questions)
+    guard let hint = Persona.hint(from: odds, heard: heard) else {
       said = []
       return turn(to: .helpline)
     }
-    let answer = try await write(to: words, with: hint, sarvam)
+    let answer = try await write(to: message, with: hint, sarvam)
     let sound = try await sarvam.speak(answer.hindi)
-    page = .answer(answer, story: (hint.story?.id ?? hint.line?.story))
+    if let story = hint.story { heard.insert(story.id) }
+    page = .answer(answer, to: words, hint: hint)
 
     let lips = Task {
       while !Task.isCancelled {
@@ -150,21 +154,48 @@ final class Conversation {
     leave(after: .seconds(20))
   }
 
-  /// Asks again once if the writing cannot be read aloud.
+  /// Asked something in Kannada he would answer in Kannada, which his Hindi voice cannot
+  /// read. So 105B puts the message into Hindi first, or he goes by the visitor's own words.
+  private func inHindi(_ words: String, _ sarvam: Sarvam) async throws -> String {
+    guard Persona.needsHindi(words) else { return words }
+    let ask = Sarvam.Line(role: "system", content: Persona.toHindi)
+    do {
+      let hindi = try await sarvam.reply(to: [ask, .init(role: "user", content: words)])
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+      return hindi.isEmpty || Persona.needsHindi(hindi) ? words : hindi
+    } catch {
+      try Task.checkCancellation()
+      return words
+    }
+  }
+
+  /// Asks again if the writing cannot be read aloud, or if he made up a quotation.
   private func write(to words: String, with hint: Persona.Hint, _ sarvam: Sarvam) async throws
     -> Persona.Answer
   {
     let system = Sarvam.Line(role: "system", content: Persona.system)
     let letter = Persona.letter(words, with: hint)
-    for _ in 1...2 {
+    var spare: Persona.Answer?
+    for _ in 1...3 {
       let text = try await sarvam.reply(to: [system] + said + [letter])
-      guard let answer = Persona.read(text) else { continue }
-      let spoken = "Hindi: \(answer.hindi)\nEnglish: \(answer.english)"
-      said = (said + [letter, .init(role: "assistant", content: spoken)])
-        .suffix(Self.remembered)
-      return answer
+      guard let answer = Persona.read(text), Persona.isHonest(answer.hindi, line: hint.line),
+        !Persona.rambles(answer.hindi)
+      else { continue }
+      // Without the English, or the name of the story, it is worth another try, but not silence.
+      let introduced =
+        hint.task != .story
+        || hint.story.map { Persona.introduces(answer.hindi, $0.title) } ?? true
+      if !answer.english.isEmpty, introduced {
+        spare = answer
+        break
+      }
+      spare = spare ?? answer
     }
-    throw Sarvam.Trouble.busy
+    guard let answer = spare else { throw Sarvam.Trouble.busy }
+    let spoken = "Hindi: \(answer.hindi)\nEnglish: \(answer.english)"
+    said = (said + [letter, .init(role: "assistant", content: spoken)])
+      .suffix(Self.remembered)
+    return answer
   }
 
   // MARK: - Turning pages

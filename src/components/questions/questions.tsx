@@ -11,10 +11,17 @@ interface Question {
 
 const QUESTIONS: Question[] = [
   {
-    ask: ["क्या कहानी AI ने लिखी है?", "Did AI write the story?"],
+    ask: ["मुंशी जी असल में कौन हैं?", "Who is Munshi ji, really?"],
     answer: [
-      "नहीं, कहानी प्रेमचंद की है। रील में जो सुनते हैं, वो उनके मूल पाठ से पहले ही तैयार किया गया है। AI आपके आने पर बस दो काम करता है: आपके दिन पर दो लाइनें लिखता है, और चुनता है कि कौन सी कहानी उससे मिलती है।",
-      "No, the story is Premchand’s. What you hear in the reel was prepared in advance from his original text. When you arrive, AI does only two things: it writes two lines about your day, and it picks the story that matches.",
+      "काग़ज़ की एक कठपुतली। असली प्रेमचंद 1936 में चले गए। कठपुतली के जवाब Sarvam का AI लिखता है, पर वह प्रेमचंद के नाम से वही पंक्ति सुना सकती है जो सच में उनकी किताब में है। हर जवाब इस बात पर जाँचा जाता है।",
+      "A paper puppet. The real Premchand died in 1936. Sarvam’s AI writes the puppet’s answers, but it may only quote Premchand with a sentence that really stands in his stories. Every answer is checked for that before you see it.",
+    ],
+  },
+  {
+    ask: ["क्या कहानियाँ AI ने लिखी हैं?", "Did AI write the stories?"],
+    answer: [
+      "नहीं, कहानियाँ प्रेमचंद की हैं। चौदहों रील उनके मूल पाठ से पहले ही बनाई गई हैं। आपके दिन की रील में AI बस आपके दिन पर दो लाइनें लिखता है, और चुनता है कि कौन सी कहानी उससे मिलती है।",
+      "No, the stories are Premchand’s. All fourteen reels were made in advance from his original text. For a reel of your own day, AI writes two lines about the day and picks the story that matches it.",
     ],
   },
   {
@@ -23,8 +30,8 @@ const QUESTIONS: Question[] = [
       "Where do my voice and my letter go?",
     ],
     answer: [
-      "Sarvam AI के पास, ताकि आवाज़ लिखी जा सके और कहानी चुनी जा सके। हम अपने पास न चिट्ठी रखते हैं, न आवाज़। वीडियो भी आपके ही फ़ोन में बनता है, इसलिए रील सिर्फ़ आपके पास होती है।",
-      "To Sarvam AI, to turn your voice into words and to pick the story. We keep neither the letter nor the voice. The video is made on your own phone, so the reel exists only with you.",
+      "Sarvam AI के पास, ताकि आवाज़ लिखी जा सके और जवाब बन सके। मुंशी जी को बातें बस इसी टैब में याद रहती हैं। हम अपने पास न चिट्ठी रखते हैं, न आवाज़। वीडियो भी आपके ही फ़ोन में बनता है, इसलिए रील सिर्फ़ आपके पास होती है।",
+      "To Sarvam AI, to turn your voice into words and to answer you. Munshi ji remembers the conversation only while this tab is open. We keep neither the letter nor the voice. The video is made on your own phone, so the reel exists only with you.",
     ],
   },
   {
@@ -35,6 +42,13 @@ const QUESTIONS: Question[] = [
     answer: [
       "हाँ। हिंदी, বাংলা, தமிழ், తెలుగు, मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, اردو या English। मुंशी जी सब पढ़ लेते हैं, पर जवाब हिंदी में देते हैं।",
       "Yes. हिंदी, বাংলা, தமிழ், తెలుగు, मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, اردو or English. Munshi ji reads them all, but he replies in Hindi.",
+    ],
+  },
+  {
+    ask: ["क्या यह मुफ़्त है?", "Is it free?"],
+    answer: [
+      "हाँ। बात करने और रील बनाने की एक छोटी सी हद है, ताकि सबकी बारी आए। ज़्यादा बात करनी हो तो Mac ऐप लीजिए, वह आपकी अपनी Sarvam चाबी से चलता है। चौदहों रील और सब कहानियाँ जितनी बार चाहें देखिए, पढ़िए।",
+      "Yes. The site has a small limit on talking and making reels, so that everyone gets a turn. If you want to talk more, take the Mac app, which runs on your own Sarvam key. All fourteen reels and every story are yours as often as you like.",
     ],
   },
   {

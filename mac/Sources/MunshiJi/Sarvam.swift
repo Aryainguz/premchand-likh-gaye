@@ -41,7 +41,7 @@ struct Sarvam: Sendable {
       let model = "sarvam-105b-conversations"
       let messages: [Line]
       let temperature = 0.6
-      let max_tokens = 260
+      let max_tokens = 520
     }
     struct Answer: Decodable {
       struct Choice: Decodable { let message: Message }
@@ -52,43 +52,54 @@ struct Sarvam: Sendable {
     return answer.choices.first?.message.content ?? ""
   }
 
-  struct Question: Encodable, Sendable {
-    let type = "choice"
-    let instructions: String
-    let criteria: [String: String]
+  /// One of several described options, or, as a "noul", a yes or no without any.
+  struct Question: Codable, Sendable {
+    let type, instructions: String
+    var criteria: [String: String]?
   }
 
-  /// Prism: how likely each option of each question is.
-  func decide(_ state: String, _ questions: [String: Question]) async throws
-    -> [String: [String: Double]]
-  {
+  /// For each question, how likely each option is. A yes or no has the one option "noul".
+  typealias Odds = [String: [String: Double]]
+
+  /// Prism: many questions about one message, answered together.
+  func decide(_ state: String, _ questions: [String: Question]) async throws -> Odds {
     struct Ask: Encodable {
       let model = "sarvam-prism"
       let state: String
       let questions: [String: Question]
     }
     struct Answers: Decodable {
-      struct Odds: Decodable { let probabilities: [String: Double] }
-      let answers: [String: Odds]
+      struct One: Decodable {
+        let probabilities: [String: Double]?
+        let noul: Double?
+      }
+      let answers: [String: One]
     }
     let found: Answers = try await post(
       "v2/systemone", json: Ask(state: state, questions: questions))
-    return found.answers.mapValues(\.probabilities)
+    return found.answers.mapValues { one in
+      one.probabilities ?? one.noul.map { ["noul": $0] } ?? [:]
+    }
   }
 
   /// Bulbul: Hindi in, an MP3 out.
+  /// He is telling a story, not reading the news: an empty line is a breath to Bulbul.
+  static func unhurried(_ hindi: String) -> String {
+    hindi.replacing(#/([।?!])\s+(?=\S)/#) { "\($0.output.1)\n\n" }
+  }
+
   func speak(_ hindi: String) async throws -> Data {
     struct Ask: Encodable {
       let model = "bulbul:v4-flash"
       let language_code = "hi-IN"
       let text: String
       let speaker = "ratan_hi_latenight_warm"
-      let pace = 1.06
+      let pace = 0.78
       let speech_sample_rate = 24_000
       let output_audio_codec = "mp3"
     }
     struct Spoken: Decodable { let audios: [Data] }
-    let spoken: Spoken = try await post("text-to-speech", json: Ask(text: hindi))
+    let spoken: Spoken = try await post("text-to-speech", json: Ask(text: Self.unhurried(hindi)))
     guard let sound = spoken.audios.first else { throw Trouble.refused(502) }
     return sound
   }
@@ -97,7 +108,7 @@ struct Sarvam: Sendable {
   func check() async throws {
     _ = try await decide(
       "नमस्ते",
-      ["hello": Question(instructions: "क्या यह नमस्ते है?", criteria: ["yes": "हाँ", "no": "नहीं"])])
+      ["hello": Question(type: "noul", instructions: "क्या यह नमस्ते है?")])
   }
 
   // MARK: - The post

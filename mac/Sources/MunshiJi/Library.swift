@@ -1,8 +1,8 @@
 import AppKit
 
 /// Everything he brings along: his poses, his stories and his own words.
-struct Story: Decodable, Identifiable, Sendable {
-  let id, slug, title, name, brief: String
+struct Story: Decodable, Equatable, Identifiable, Sendable {
+  let id, slug, title, name, about, heart, brief: String
   let year: Int
 
   var page: URL { Library.site.appending(path: "kahani/\(slug)") }
@@ -10,12 +10,23 @@ struct Story: Decodable, Identifiable, Sendable {
 
 struct Quote: Decodable, Equatable, Sendable {
   let story, hi, en: String
+  /// It gives heart, so he may say it to somebody who is tired.
+  var lifts: Bool?
 }
 
 enum Library {
   static let site = URL(string: "https://premchand-likh-gaye.vercel.app")!
   static let stories: [Story] = read("stories")
   static let quotes: [Quote] = read("quotes")
+
+  /// The website, with a day already written on the card. What stands after "#" stays in
+  /// the browser, so no server sees it until the visitor sends it.
+  static func reel(of day: String) -> URL {
+    var page = URLComponents(url: site, resolvingAgainstBaseURL: false)!
+    page.path = "/"
+    page.fragment = "din=\(day)"
+    return page.url!
+  }
 
   static func story(_ id: String) -> Story? { stories.first { $0.id == id } }
 

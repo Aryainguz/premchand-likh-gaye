@@ -1,11 +1,18 @@
-import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { STORIES, type StoryId } from "@/lib/stories/catalog";
+import { persona, QUESTIONS, TO_HINDI } from "@/lib/munshi/persona";
+import { STORY_IDS } from "@/lib/stories/catalog";
+import { LINES } from "@/lib/stories/lines";
+import character from "../mac/Sources/MunshiJi/Resources/persona.json";
 import quotes from "../mac/Sources/MunshiJi/Resources/quotes.json";
+import stories from "../mac/Sources/MunshiJi/Resources/stories.json";
 
-it.each(quotes)("Munshi ji on the Mac quotes his own words: $hi", (quote) => {
-  const { slug } = STORIES[quote.story as StoryId];
-  expect(readFileSync(`content/stories/${slug}.txt`, "utf8")).toContain(
-    quote.hi,
-  );
+/** The app carries copies. After a change here, `pnpm mascot` brings them up to date. */
+it("Munshi ji is the same on the Mac as on the website", () => {
+  expect(character).toEqual({
+    system: persona("mac"),
+    toHindi: TO_HINDI,
+    questions: QUESTIONS,
+  });
+  expect(quotes).toEqual(LINES);
+  expect(stories.map(({ id }) => id)).toEqual(STORY_IDS);
 });

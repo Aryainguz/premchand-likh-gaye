@@ -13,8 +13,11 @@ export function Nav() {
         <span lang="hi">पहले ही लिख गए</span>
       </Link>
       <span className={styles.links}>
-        <Link href="/#kahaniyan">
-          <Say hi="कहानियाँ" en="Stories" />
+        <Link href="/#reels">
+          <Say hi="रील" en="Reels" />
+        </Link>
+        <Link href="/#mac">
+          <Say hi="Mac ऐप" en="Mac app" />
         </Link>
         <Link href="/#parde-ke-peeche">
           <Say hi="पर्दे के पीछे" en="Backstage" />

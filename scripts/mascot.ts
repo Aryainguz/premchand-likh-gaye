@@ -1,17 +1,20 @@
 /**
  * Films Munshi ji for the Mac app: `pnpm mascot`. Every act becomes one sheet of
  * poses, drawn by the same code that moves the puppets on the website. The app
- * only has to turn the pages. It also copies out what the app knows of the stories.
+ * only has to turn the pages. It also copies out who he is, what he knows of the stories
+ * and the lines he quotes, so that he is the same Munshi ji in both places.
  */
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import sharp from "sharp";
+import { persona, QUESTIONS, TO_HINDI } from "@/lib/munshi/persona";
 import { at, type Canvas2D } from "@/lib/reel/draw";
 import type { Kit, Piece, Puppet } from "@/lib/reel/kit";
 import { POSES_PER_SECOND } from "@/lib/reel/motion";
 import { type Act, drawHead, drawPuppet } from "@/lib/reel/puppet";
 import type { Mood } from "@/lib/reel/vocabulary";
 import { romanTitle, STORIES, STORY_IDS } from "@/lib/stories/catalog";
+import { LINES } from "@/lib/stories/lines";
 import { dressed, MUNSHI } from "../art/munshi";
 import { paper } from "../art/paper";
 import { arm, body, head } from "../art/people";
@@ -62,8 +65,7 @@ const pieces = await Promise.all(
   }),
 );
 const kit = new Map(pieces) as unknown as Kit;
-// He lives on the desktop only, so the website's kit does not know his name.
-const who = "munshi" as Puppet;
+const who: Puppet = "munshi";
 
 await mkdir(OUT, { recursive: true });
 
@@ -132,21 +134,37 @@ await Promise.all([
   portrait("icon.png", 1024, true),
   portrait("menu.png", 44, false),
 ]);
-await writeFile(
-  new URL("acts.json", OUT),
-  `${JSON.stringify({ width: W, height: H, across: ACROSS, posesPerSecond: POSES_PER_SECOND, acts }, null, 2)}\n`,
-);
-await writeFile(
-  new URL("stories.json", OUT),
-  `${JSON.stringify(
+const book = (name: string, content: unknown) =>
+  writeFile(
+    new URL(`${name}.json`, OUT),
+    `${JSON.stringify(content, null, 2)}\n`,
+  );
+const size = { width: W, height: H, across: ACROSS };
+await Promise.all([
+  book("acts", { ...size, posesPerSecond: POSES_PER_SECOND, acts }),
+  book("quotes", LINES),
+  book("persona", {
+    system: persona("mac"),
+    toHindi: TO_HINDI,
+    questions: QUESTIONS,
+  }),
+  book(
+    "stories",
     STORY_IDS.map((id) => {
-      const { slug, title, year, brief } = STORIES[id];
-      return { id, slug, title, name: romanTitle(id), year, brief };
+      const { slug, title, year, about, heart, brief } = STORIES[id];
+      return {
+        id,
+        slug,
+        title,
+        name: romanTitle(id),
+        year,
+        about,
+        heart,
+        brief,
+      };
     }),
-    null,
-    2,
-  )}\n`,
-);
+  ),
+]);
 await copyFile(
   new URL("../art/fonts/Kalam-Regular.ttf", import.meta.url),
   new URL("Kalam-Regular.ttf", OUT),

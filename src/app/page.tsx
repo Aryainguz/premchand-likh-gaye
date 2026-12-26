@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Backstage } from "@/components/backstage/backstage";
 import { Footer } from "@/components/footer/footer";
 import { Hero } from "@/components/hero/hero";
+import { Mac } from "@/components/mac/mac";
 import { Questions } from "@/components/questions/questions";
 import { SameFaces } from "@/components/same-faces/same-faces";
 import { Shelf } from "@/components/shelf/shelf";
@@ -15,8 +16,9 @@ export default function Home() {
       <StructuredData data={website()} />
       <main>
         <Hero />
-        <SameFaces />
         <Shelf />
+        <Mac />
+        <SameFaces />
         <Backstage />
         <Questions />
       </main>

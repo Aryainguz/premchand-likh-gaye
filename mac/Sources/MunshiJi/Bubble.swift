@@ -37,6 +37,13 @@ struct Bubble: View {
     .padding(16)
     .foregroundStyle(Paper.ink)
     .environment(\.colorScheme, .light)
+    .environment(
+      \.openURL,
+      OpenURLAction { _ in
+        // A story is about to open, so he makes room for it. The key form waits.
+        if talk.page != .needsKey { talk.close() }
+        return .systemAction
+      })
   }
 
   @ViewBuilder
@@ -54,11 +61,12 @@ struct Bubble: View {
         Listening(talk: talk)
       case .thinking:
         Text("Munshi ji is thinking…").font(.system(size: 14, weight: .medium))
-      case .answer(let answer, let story):
+      case .answer(let answer, let day, let hint):
         words(answer.hindi, answer.english)
-        if let story = story.flatMap(Library.story) {
-          StoryLink(story: story, label: "Read \(story.name)")
+        if let story = hint.story {
+          StoryLink(story: story, label: "Watch and read \(story.name)")
         }
+        if hint.happened { PaperLink(label: "Make a reel of my day", to: Library.reel(of: day)) }
         WriteBack(talk: talk, hint: "Click him to talk, or type")
       case .helpline:
         words(
@@ -76,10 +84,13 @@ struct Bubble: View {
   }
 
   private func words(_ hindi: String, _ english: String) -> some View {
-    VStack(alignment: .leading, spacing: 5) {
-      Text(hindi).font(Paper.hand(18.5)).lineSpacing(1).padding(.trailing, 12)
+    // A whole story in large letters would be taller than a small screen.
+    let long = hindi.count > 200
+    return VStack(alignment: .leading, spacing: 5) {
+      Text(hindi).font(Paper.hand(long ? 15.5 : 18.5)).lineSpacing(long ? 0 : 1)
+        .padding(.trailing, 12)
       if !english.isEmpty {
-        Text(english).font(.system(size: 13)).foregroundStyle(Paper.ink.opacity(0.72))
+        Text(english).font(.system(size: long ? 12 : 13)).foregroundStyle(Paper.ink.opacity(0.72))
       }
     }
     .textSelection(.enabled)
@@ -110,8 +121,14 @@ private struct Tail: Shape {
 private struct StoryLink: View {
   let story: Story
   let label: String
+  var body: some View { PaperLink(label: label, to: story.page) }
+}
+
+private struct PaperLink: View {
+  let label: String
+  let to: URL
   var body: some View {
-    Link(destination: story.page) {
+    Link(destination: to) {
       Text(label).font(.system(size: 13, weight: .semibold)).underline()
     }
     .foregroundStyle(Paper.pink)

@@ -104,7 +104,7 @@ extension App: NSMenuDelegate {
       Keychain.key == nil ? "Add Sarvam key…" : "Remove Sarvam key…", #selector(changeKey), to: menu
     )
     menu.addItem(.separator())
-    _ = add("Read the stories", #selector(openSite), to: menu)
+    _ = add("Stories and reels", #selector(openSite), to: menu)
     menu.addItem(withTitle: "Quit", action: #selector(NSApplication.terminate), keyEquivalent: "q")
   }
 }
