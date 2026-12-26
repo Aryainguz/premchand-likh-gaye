@@ -20,8 +20,8 @@ export default function NotFound() {
         </h1>
         <p>
           <Say
-            hi="पता ग़लत है, या पन्ना फट गया है। ये आठ कहानियाँ उन्होंने सच में लिखी हैं:"
-            en="The address is wrong, or the page is torn. These eight stories he really did write:"
+            hi="पता ग़लत है, या पन्ना फट गया है। ये चौदह कहानियाँ उन्होंने सच में लिखी हैं:"
+            en="The address is wrong, or the page is torn. These fourteen stories he really did write:"
           />
         </p>
         <ul>

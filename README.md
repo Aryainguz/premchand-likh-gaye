@@ -1,23 +1,51 @@
 # प्रेमचंद पहले ही लिख गए
 
-**Whatever happened to you today, Premchand already wrote it.**
+**Munshi ji is an AI companion made of paper. Tell him about your day: Premchand already wrote it.**
 
-**Try it: [premchand-likh-gaye.vercel.app](https://premchand-likh-gaye.vercel.app)**
+**Talk to him: [premchand-likh-gaye.vercel.app](https://premchand-likh-gaye.vercel.app)**
 
-Tell a postcard about your day, by voice or by hand. A small cardboard theatre finds the
-Premchand story where the same thing happened about a hundred years ago, and plays it back as a
-reel: your puppet opens it, the story follows, your puppet interrupts it halfway, and at the end
-the person from the story walks into your scene to have the last word. Save the MP4, or stay and
-read the whole story.
+He knows fourteen Premchand stories by heart. Speak or write to him in any of eleven Indian
+languages, or English, and he answers aloud in Hindi: with a story, a little courage on a tired day,
+or a line that Premchand really wrote. Then he makes a reel of it, ready for Instagram.
 
-![The home page: a postcard to Munshi Premchand, with a microphone for a stamp](docs/home.jpg)
+![Munshi ji in front of the sun, answering a letter about a salary that is already gone](https://premchand-likh-gaye.vercel.app/readme/home.jpg)
 
-![Five moments of one reel, made from "a traffic policeman asked me for a bribe"](docs/reel.jpg)
+- **Talk.** He listens, picks the story that fits, and brings someone from it along.
+- **Make reels.** Your own day with you as a puppet, any answer of his, or any of the fourteen
+  story films. Each is a 1080×1920 MP4, made in your browser.
+- **Take him home.** A small Mac app: he lives on your Dock.
+- **Read.** Every story in full, with old words explained on a tap.
+
+![Four frames: a visitor's day, the farmer Halku who had the same night, an answer of Munshi ji's, and the film of Mantra](https://premchand-likh-gaye.vercel.app/readme/reels.jpg)
 
 Built for the Sarvam Year-End Hackathon with four [Sarvam](https://www.sarvam.ai) models, Next.js
 and no video model at all.
 
-## What happens to a letter
+## Munshi ji on your Mac
+
+```sh
+curl -fsSL https://premchand-likh-gaye.vercel.app/munshi.sh | sh
+```
+
+That is the whole installation. He walks along the Dock, climbs on to the window in front, and now
+and then says a line from one of the stories, word for word. That needs no key.
+
+To talk to him, click him and paste a key from the [Sarvam dashboard](https://dashboard.sarvam.ai).
+It is checked once, stays in the Mac's Keychain and goes only to Sarvam. At Sarvam's list prices of
+December 2026 one exchange costs about ₹0.40.
+
+![Munshi ji on the desktop: a line from a story, the box for a Sarvam key, and an answer about a salary](https://premchand-likh-gaye.vercel.app/readme/mac.jpg)
+
+He needs macOS 14. The app is not notarised, because that takes a paid Apple account. The line above
+opens it right away; [the zip](https://premchand-likh-gaye.vercel.app/download/Munshi-Ji.zip) has to be
+allowed once under System Settings, Privacy & Security, "Open Anyway". What the line does is in
+[mac/install.sh](mac/install.sh). To build him yourself, with Xcode 16:
+
+```sh
+./mac/build.sh && open "mac/dist/Munshi Ji.app"
+```
+
+## What happens when you talk to him
 
 ```mermaid
 sequenceDiagram
@@ -27,9 +55,42 @@ sequenceDiagram
     V->>N: voice note
     N->>S: Saaras v4: speech to text
     N-->>V: the words, to check on the postcard
+    V->>N: the words
+    N->>S: Prism: four questions in one call
+    Note over S: talk, story, line, courage, grief or danger?<br/>which of 14 stories? which of 37 lines?<br/>did something happen to them today?
+    N->>S: 105B: an answer, with only that story and that line
+    Note over N: Is it readable aloud? Is every quotation real?<br/>If not, write it again
+    N-->>V: his words
+    N->>S: Bulbul v4: his voice
+    N-->>V: his voice
+```
+
+- **He cannot make up a quotation.** A line of Premchand's has to come from a list of 37, each checked
+  by a test against the full text of its story. If 105B writes "Munshi ji wrote…" in front of
+  anything else, the answer is thrown away and written again.
+- **He cannot spoil an ending.** When he tells a story, the writer is only given its first half.
+- **He says why.** Every story carries one hand-written reason to think of it. If he starts one without
+  naming it and linking it to your day, he is asked again.
+- **He says what he is.** A paper puppet, whose answers are written by an AI. He never claims to be
+  Premchand.
+- **He follows any of eleven languages.** A message in Kannada or Bengali is first put into Hindi by
+  105B, in about a tenth of a second, so that Prism finds the right story and he can answer aloud.
+- **He knows when to be quiet.** Someone in mourning gets two gentle sentences, no story and no moral.
+  Someone in danger gets a helpline (Tele-MANAS, 14416) and nothing else.
+
+The Mac app is the same Munshi ji: `pnpm mascot` copies his character, his stories and his lines out
+of the website's code, and a test fails if the copies differ.
+
+## What happens when you ask for a reel
+
+```mermaid
+sequenceDiagram
+    participant V as Visitor's browser
+    participant N as Next.js on Vercel
+    participant S as Sarvam
     V->>N: the day
     N->>S: Prism: seven questions in one call
-    Note over S: ordinary, grief, danger or unclear?<br/>which of 34 turning points?<br/>place, hero, other person, prop, mood
+    Note over S: ordinary, grief, danger or unclear?<br/>which of 58 turning points?<br/>place, hero, other person, prop, mood
     N->>S: 105B: eight drafts of the joke, side by side
     N->>S: Prism: which draft is truest and funniest?
     N-->>V: the script (the stage is set at once)
@@ -44,9 +105,9 @@ run, with real timings, under "Backstage".
 | Model | Its job here |
 | --- | --- |
 | **Saaras v4** | Listens in any language it knows, and writes down what was said |
-| **Prism** | Decides: the story, the staging, whether to joke at all, and which joke |
-| **Sarvam 105B** | Writes two short lines about the visitor's day. Nothing else |
-| **Bulbul v4 Flash** | Speaks: one voice for the visitor's puppet, one for the storyteller |
+| **Prism** | Decides: what the visitor needs, the story, the line, the staging, and which joke |
+| **Sarvam 105B** | Writes Munshi ji's answers, and two short lines about the visitor's day |
+| **Bulbul v4 Flash** | Speaks: Munshi ji, the visitor's puppet and the storyteller |
 
 105B also proofread the story texts: it pointed at likely typing slips, and every change was
 reviewed before it was made.
@@ -63,7 +124,8 @@ covers, the reels and the stories stay in Hindi in both.
 ### Decisions worth knowing
 
 - **AI never writes Premchand.** The stories, the films and every line that links a day to a story
-  were prepared in advance. A model only writes about the visitor's own day.
+  were prepared in advance. A model only writes about the visitor's own day, and what the puppet of
+  Munshi ji says in its own name.
 - **A classifier as director.** Prism answers with probabilities over fixed options, so there is no
   JSON to repair, a scene can never ask for a puppet that does not exist, and a letter that tries to
   give orders is simply "unclear".
@@ -77,30 +139,11 @@ covers, the reels and the stories stay in Hindi in both.
 
 ## The stories
 
-![The page of Idgah: title, Hamid, and the film hanging from pegs](docs/story.jpg)
+![The page of Idgah: title, Hamid, and the film hanging from pegs](https://premchand-likh-gaye.vercel.app/readme/story.jpg)
 
-Eight stories, complete, each with a short film: पूस की रात, ईदगाह, बूढ़ी काकी, बड़े भाई साहब,
-नमक का दारोग़ा, दो बैलों की कथा, नशा and पंच परमेश्वर. Old words are explained on a tap, and the
-story's puppet walks along the bottom of the page as you read.
-
-## Munshi ji on your Mac
-
-![Munshi ji on the desktop: a line from a story, the box for a Sarvam key, and an answer about a salary](docs/mac.jpg)
-
-A small companion app. Munshi ji walks along the Dock, climbs on to the window in front, and now and
-then says a line from one of the eight stories, word for word. Click him and tell him about your day.
-Saaras listens, Prism picks the story and the line that fit (often neither does), 105B answers, and
-Bulbul speaks. He says plainly that he is a paper puppet and that an AI writes his answers.
-
-Lines need no key. Talking uses your own Sarvam key, which is checked once, stays in the Mac's
-Keychain and goes only to Sarvam. At Sarvam's list prices of December 2026 one exchange costs about
-₹0.40.
-
-It is native Swift, needs macOS 14 and Xcode 16 to build, and has no dependencies:
-
-```sh
-./mac/build.sh && open "mac/dist/Munshi Ji.app"
-```
+Fourteen stories, complete, each with a short film: पूस की रात, ईदगाह, बूढ़ी काकी, बड़े भाई साहब,
+नमक का दारोग़ा, दो बैलों की कथा, नशा, पंच परमेश्वर, शतरंज के खिलाड़ी, सवा सेर गेहूँ, परीक्षा, बड़े घर की बेटी,
+गुल्ली-डंडा and मंत्र. The story's puppet walks along the bottom of the page as you read.
 
 ## Run it
 
@@ -120,25 +163,30 @@ pnpm dev
 | `pnpm films [story…]` | Shoots the story films. Needs ffmpeg |
 | `pnpm cards` | Draws the share pictures and the icons |
 | `pnpm backstage` | Records a new real run for the home page |
-| `pnpm mascot` | Draws Munshi ji's poses for the Mac app |
+| `pnpm lines` | Records Munshi ji reading the 37 lines, so that hearing one costs nothing |
+| `pnpm mascot` | Draws Munshi ji's poses for the Mac app, and copies his character into it |
 | `swift test` in `mac` | Tests the Mac app. With a key in `SARVAM_API_KEY`, also against the real models |
 
 To deploy, import the repository in Vercel and set `SARVAM_API_KEY` as a sensitive variable.
 
-Letters cost credits, so there are limits. `src/lib/limits.ts` allows each address 10 reels in ten
-minutes and 40 a day, and the whole site 300 a day. Add the two Upstash variables from `.env.example` to
-share these counts between server instances; without them each instance counts on its own.
+Answers and reels cost credits, so there are limits, in `src/lib/limits.ts`. Each address gets 20
+messages and 8 reels in ten minutes, and 120 and 30 a day; the whole site gets 600 and 200 a day. An
+office shares one address, so this leaves room for several people trying it together. Reels of an
+answer, a line or a story film are drawn in the browser and cost nothing. Add the two Upstash variables
+from `.env.example` to share the counts between server instances; without them each instance counts on
+its own.
 
 ## Where things are
 
 ```
-src/app            the pages and two API routes: /api/listen and /api/reel
+src/app            the pages and three API routes: /api/listen, /api/talk and /api/reel
 src/components     the page, the theatre and the story reader
+src/lib/munshi     who Munshi ji is, and how he answers
 src/lib/director   a day in, a script and four voices out
 src/lib/sarvam     the only code that talks to Sarvam
-src/lib/stories    the shelf: eight stories, 34 turning points, a glossary
-src/lib/reel       the puppet theatre: poses, faces, captions, music, timeline
-src/lib/browser    microphone, player, MP4 export
+src/lib/stories    the shelf: fourteen stories, 58 turning points, 37 lines, a glossary
+src/lib/reel       the puppet theatre: poses, faces, captions, music, timelines
+src/lib/browser    microphone, voice, player, MP4 export
 content/stories    the full text of each story
 art                the paper: every cut-out is SVG drawn in code, then textured
 films              the story films, written as shot lists
@@ -150,11 +198,12 @@ story films and the share cards are all drawn by the same code.
 
 ## Credits
 
-- Stories by Munshi Premchand (1880 to 1936), in the public domain in India. Seven texts come from
-  [Hindikosh's Mansarovar](https://archive.org/details/MansarovarPart1-Hindi-MunshiPremchand) on
-  the Internet Archive, and "बड़े भाई साहब" from Hindi Wikisource.
+- Stories by Munshi Premchand (1880 to 1936), in the public domain in India. The page of each story
+  names its source: Hindi Wikisource, or
+  [Hindikosh's Mansarovar](https://archive.org/details/MansarovarPart1-Hindi-MunshiPremchand) on the
+  Internet Archive.
 - The films of पूस की रात, ईदगाह and बूढ़ी काकी were first made as reels with an earlier version of
-  these puppets. The other five are built by `pnpm films`.
+  these puppets. The other eleven are built by `pnpm films`.
 - Fonts: Rozha One, Anek Devanagari, Tiro Devanagari Hindi and Kalam, all under the SIL Open Font
   License.
 - MP4 export by [Mediabunny](https://mediabunny.dev).
