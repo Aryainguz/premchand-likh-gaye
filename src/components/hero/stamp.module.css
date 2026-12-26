@@ -17,7 +17,7 @@
   padding: 0.75rem 0.75rem 0.5rem;
   transform: rotate(3deg);
   transition: transform 0.35s var(--snap);
-  width: 8.6rem;
+  width: 7.6rem;
 }
 
 .stamp:hover:not(:disabled) {

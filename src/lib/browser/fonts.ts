@@ -1,4 +1,4 @@
-import type { Font } from "@/lib/reel/stage";
+import type { Font } from "@/lib/reel/set";
 
 const HINDI = "प्रेमचंद १२";
 

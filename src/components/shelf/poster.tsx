@@ -2,34 +2,45 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { type ReactNode, useRef } from "react";
+import { useRef } from "react";
+import { Say } from "@/components/language/say";
+import { StoryTitle } from "@/components/language/story-title";
+import { useLanguage } from "@/components/language/use-language";
+import { romanTitle, STORIES, type StoryId } from "@/lib/stories/catalog";
+import { filmOf } from "@/lib/stories/films";
 import styles from "./shelf.module.css";
 
 interface PosterProps {
-  href: string;
-  title: ReactNode;
-  year: number;
-  hook: ReactNode;
-  film: string;
-  poster: string;
+  story: StoryId;
+  onWatch: () => void;
 }
 
 /** A still that starts to move, without sound, while it is pointed at. */
-export function Poster({ href, title, year, hook, film, poster }: PosterProps) {
+export function Poster({ story, onWatch }: PosterProps) {
   const video = useRef<HTMLVideoElement>(null);
+  const language = useLanguage();
+  const { slug, title, year, hook } = STORIES[story];
+  const { src, poster } = filmOf(story);
   const play = () => void video.current?.play().catch(() => {});
   const stop = () => video.current?.pause();
   return (
     <li className={styles.peg}>
-      <Link
-        href={href}
-        className={styles.poster}
-        onPointerEnter={(event) => event.pointerType === "mouse" && play()}
-        onPointerLeave={stop}
-        onFocus={play}
-        onBlur={stop}
-      >
-        <span className={styles.still}>
+      <article className={styles.poster}>
+        <button
+          type="button"
+          className={styles.still}
+          aria-label={
+            language === "hi" ? `${title} देखिए` : `Watch ${romanTitle(story)}`
+          }
+          onClick={() => {
+            stop();
+            onWatch();
+          }}
+          onPointerEnter={(event) => event.pointerType === "mouse" && play()}
+          onPointerLeave={stop}
+          onFocus={play}
+          onBlur={stop}
+        >
           <Image
             src={poster}
             alt=""
@@ -38,7 +49,7 @@ export function Poster({ href, title, year, hook, film, poster }: PosterProps) {
           />
           <video
             ref={video}
-            src={film}
+            src={src}
             preload="none"
             muted
             loop
@@ -47,14 +58,22 @@ export function Poster({ href, title, year, hook, film, poster }: PosterProps) {
               event.currentTarget.dataset.playing = "true";
             }}
           />
-        </span>
-        <span className={styles.label}>
+          <svg className={styles.play} viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M20 12 L52 32 L20 52 Z" />
+          </svg>
+        </button>
+        <div className={styles.label}>
           <strong>
-            {title}, {year}
+            <StoryTitle id={story} />, {year}
           </strong>
-          <span>{hook}</span>
-        </span>
-      </Link>
+          <span>
+            <Say {...hook} />
+          </span>
+          <Link href={`/kahani/${slug}`}>
+            <Say hi="कहानी पढ़िए" en="Read the story" />
+          </Link>
+        </div>
+      </article>
     </li>
   );
 }

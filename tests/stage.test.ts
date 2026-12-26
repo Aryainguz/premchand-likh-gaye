@@ -3,7 +3,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { Canvas2D } from "@/lib/reel/draw";
 import { type Kit, openKit } from "@/lib/reel/kit";
 import { POSES_PER_SECOND } from "@/lib/reel/motion";
-import { drawReel, piecesFor, type Show, STAGE } from "@/lib/reel/stage";
+import { STAGE } from "@/lib/reel/set";
+import { drawReel, piecesFor, type Show } from "@/lib/reel/stage";
 import { buildTimeline, sceneAt } from "@/lib/reel/timeline";
 import { hum } from "./voices";
 

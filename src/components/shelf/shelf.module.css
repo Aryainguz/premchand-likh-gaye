@@ -17,18 +17,7 @@
 .words p {
   font-size: var(--step-1);
   line-height: 1.45;
-  max-width: 34rem;
-}
-
-@media (min-width: 62rem) {
-  .words {
-    align-items: end;
-    grid-template-columns: auto 1fr;
-  }
-
-  .words p {
-    justify-self: end;
-  }
+  max-width: 46rem;
 }
 
 .line {
@@ -95,7 +84,6 @@
   display: block;
   margin-top: 2.1rem;
   padding: 0.7rem 0.7rem 0.9rem;
-  text-decoration: none;
   transition: transform 0.4s var(--snap);
 }
 
@@ -109,6 +97,24 @@
   display: block;
   overflow: hidden;
   position: relative;
+  width: 100%;
+}
+
+.play {
+  background: var(--kesari);
+  border-radius: 50%;
+  bottom: 0.8rem;
+  box-shadow: var(--lift);
+  fill: var(--white);
+  height: 3.2rem;
+  padding: 0.7rem 0.55rem 0.7rem 0.85rem;
+  position: absolute;
+  right: 0.8rem;
+  transition: transform 0.3s var(--snap);
+}
+
+.still:hover .play {
+  transform: scale(1.14);
 }
 
 .still img,
@@ -144,4 +150,14 @@
 
 .label span {
   font-size: 1.05rem;
+}
+
+.label strong span {
+  font-size: inherit;
+}
+
+.label a {
+  font-weight: 700;
+  justify-self: start;
+  margin-top: 0.35rem;
 }

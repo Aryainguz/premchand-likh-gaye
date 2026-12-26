@@ -37,3 +37,29 @@
   --letters: var(--ink);
   --wall: var(--gold);
 }
+
+.story[data-story="shatranj"] {
+  --wall: #7c2f38;
+}
+
+.story[data-story="gehun"] {
+  --letters: var(--ink);
+  --wall: #e9b44c;
+}
+
+.story[data-story="pariksha"] {
+  --wall: #2f4f8f;
+}
+
+.story[data-story="beti"] {
+  --wall: #b3213f;
+}
+
+.story[data-story="gulli"] {
+  --letters: var(--ink);
+  --wall: #8fc06a;
+}
+
+.story[data-story="mantra"] {
+  --wall: #28406b;
+}

@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/language/use-language";
 import { Screen } from "./screen";
 import { Stop } from "./stop";
 import styles from "./theatre.module.css";
-import type { Show } from "./use-reel";
+import type { Show } from "./use-theatre";
 import { Waiting } from "./waiting";
 
 interface TheatreProps {

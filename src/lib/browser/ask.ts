@@ -4,6 +4,8 @@ import type {
   ReelScript,
   StopReason,
 } from "@/lib/director/script";
+import type { Answer, TalkEvent, Turn } from "@/lib/munshi/script";
+import type { StoryId } from "@/lib/stories/catalog";
 
 /** The day could not be made into a reel, and the page should say why. */
 export class Stopped extends Error {
@@ -27,7 +29,7 @@ export async function askSaaras(recording: Blob, signal: AbortSignal) {
   return text;
 }
 
-async function* readLines(body: ReadableStream<Uint8Array>) {
+async function* linesOf(body: ReadableStream<Uint8Array>) {
   const reader = body.pipeThrough(new TextDecoderStream() as never).getReader();
   let rest = "";
   for (;;) {
@@ -43,6 +45,45 @@ async function* readLines(body: ReadableStream<Uint8Array>) {
   if (rest) yield rest;
 }
 
+/** Posts a question and reads the events that come back, until one says stop. */
+async function* post<Event extends { type: string }>(
+  path: string,
+  question: object,
+  signal: AbortSignal,
+) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(question),
+    signal,
+  });
+  if (!response.ok || !response.body) throw new Stopped("failed");
+  for await (const line of linesOf(response.body)) {
+    const event = JSON.parse(line) as
+      | Exclude<Event, { type: "stop" }>
+      | { type: "stop"; reason: StopReason };
+    if (event.type === "stop")
+      throw new Stopped((event as { reason: StopReason }).reason);
+    yield event as Exclude<Event, { type: "stop" }>;
+  }
+}
+
+/**
+ * Says something to Munshi ji. `onAnswer` is called as soon as he has the words;
+ * his voice, as base64 MP3, comes a moment later.
+ */
+export async function askMunshi(
+  message: { words: string; past: Turn[]; heard: StoryId[] },
+  signal: AbortSignal,
+  onAnswer: (answer: Answer) => void,
+) {
+  for await (const event of post<TalkEvent>("/api/talk", message, signal)) {
+    if (event.type === "answer") onAnswer(event.answer);
+    else return event.audio;
+  }
+  throw new Stopped("failed");
+}
+
 export interface Directions {
   script: ReelScript;
   /** Each spoken line, as base64 MP3. */
@@ -55,20 +96,9 @@ export async function askDirector(
   signal: AbortSignal,
   onScript: (script: ReelScript) => void,
 ): Promise<Directions> {
-  const response = await fetch("/api/reel", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ day }),
-    signal,
-  });
-  if (response.status === 429) throw new Stopped("busy");
-  if (!response.ok || !response.body) throw new Stopped("failed");
-
   let script: ReelScript | undefined;
   const voices: Partial<Record<Part, string>> = {};
-  for await (const line of readLines(response.body)) {
-    const event = JSON.parse(line) as ReelEvent;
-    if (event.type === "stop") throw new Stopped(event.reason);
+  for await (const event of post<ReelEvent>("/api/reel", { day }, signal)) {
     if (event.type === "voice") voices[event.part] = event.audio;
     if (event.type === "script") {
       script = event.script;

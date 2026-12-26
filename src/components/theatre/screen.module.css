@@ -160,6 +160,17 @@ button.save:active {
   text-underline-offset: 0.25em;
 }
 
+.caption {
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.caption button {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
 .sorry {
   font-weight: 600;
 }

@@ -18,6 +18,12 @@ const WAITING: Record<StoryId, Puppet> = {
   bail: "jhuri",
   nasha: "ishwari",
   panch: "jumman",
+  shatranj: "mir",
+  gehun: "halku",
+  pariksha: "jhuri",
+  beti: "lalbihari",
+  gulli: "babu",
+  mantra: "chaddha",
 };
 const HEIGHT = 900;
 /** Seconds the legs keep going after the page stops moving. */

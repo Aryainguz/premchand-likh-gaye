@@ -1,24 +1,55 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Say } from "@/components/language/say";
+import { useLanguage } from "@/components/language/use-language";
 import { Face } from "@/components/paper/face";
 import { Theatre } from "@/components/theatre/theatre";
-import { useReel } from "@/components/theatre/use-reel";
-import { Cast } from "./cast";
+import { useTheatre } from "@/components/theatre/use-theatre";
+import { openFilm, openSaying } from "@/lib/browser/open-reel";
+import { STORIES } from "@/lib/stories/catalog";
+import { Bubble } from "./bubble";
 import styles from "./hero.module.css";
+import { Munshi } from "./munshi";
 import { Postcard } from "./postcard";
+import { useMunshi } from "./use-munshi";
+
+/** What people ask him first, in the reader's language. */
+const OPENERS = [
+  { hi: "कोई कहानी सुनाइए", en: "Tell me a story" },
+  { hi: "थोड़ी हिम्मत चाहिए", en: "I need some courage" },
+  { hi: "दोस्ती पर कुछ सुनाइए", en: "A line about friendship" },
+  { hi: "आप कौन हैं?", en: "Who are you?" },
+] as const;
 
 export function Hero() {
-  const { show, send, close } = useReel();
-  const [writing, setWriting] = useState(false);
-  const [listening, setListening] = useState(false);
-  const level = useRef<() => number>(() => 0);
+  const theatre = useTheatre();
+  const munshi = useMunshi(theatre.care);
+  const [visitor, setVisitor] = useState<() => number>();
+  const language = useLanguage();
+  const answer = useRef<HTMLDivElement>(null);
+  const { said, doing, trouble } = munshi;
+
+  const { hush } = munshi;
+  const { direct, play } = theatre;
+  const sendDay = useCallback(
+    (day: string) => {
+      hush();
+      void direct(day);
+    },
+    [hush, direct],
+  );
+
+  // On a phone he stands above the card, and his answer must not appear out of sight.
+  useEffect(() => {
+    if (doing === "thinking")
+      answer.current?.scrollIntoView({ block: "nearest" });
+  }, [doing]);
 
   return (
     <section className={styles.hero} id="chitthi">
       <div className={styles.sky} aria-hidden="true">
-        <div className={styles.sun} data-listening={listening}>
+        <div className={styles.sun} data-listening={visitor !== undefined}>
           <span className={styles.rays} />
           <span className={styles.disc} />
         </div>
@@ -33,49 +64,81 @@ export function Hero() {
           <Say
             hi={
               <>
-                आज जो <Face who="man" mood="shocked" className={styles.face} />{" "}
-                आपके साथ हुआ,
-                <br />
-                प्रेमचंद <Face who="halku" className={styles.face} /> पहले ही लिख
-                गए।
+                मुंशी जी से दिल की बात कीजिए।{" "}
+                <Face who="munshi" mood="happy" className={styles.face} /> प्रेमचंद
+                पहले ही लिख गए।
               </>
             }
             en={
               <>
-                Whatever happened{" "}
-                <Face who="man" mood="shocked" className={styles.face} /> to you
-                today,
-                <br />
-                Premchand <Face who="halku" className={styles.face} /> already
-                wrote it.
+                Tell Munshi ji about your day.{" "}
+                <Face who="munshi" mood="happy" className={styles.face} />{" "}
+                Premchand already wrote it.
               </>
             }
           />
         </h1>
         <p className={styles.lead}>
           <Say
-            hi="उन्हें एक चिट्ठी डालिए। जवाब में रील आएगी, जिसमें आप भी होंगे और उनकी वो कहानी भी, जिसमें यही सब हो चुका है।"
-            en="Post him a letter. He replies with a reel: you are in it, and so is the story where all of this has happened before."
+            hi="काग़ज़ का एक साथी, जिसे प्रेमचंद की चौदह कहानियाँ याद हैं। कहानी सुनिए, थोड़ी हिम्मत लीजिए, या अपने दिन की रील बनवाइए।"
+            en="An AI companion made of paper, who knows fourteen Premchand stories by heart. Ask for a story, a little courage, or a reel with you in it."
           />
         </p>
       </div>
 
-      <Postcard
-        busy={show.step !== "closed"}
-        onSend={send}
-        onWriting={setWriting}
-        onListening={(meter) => {
-          level.current = meter ?? (() => 0);
-          setListening(Boolean(meter));
-        }}
-      />
-      <Cast
-        attentive={writing || listening}
-        listening={listening}
-        level={level}
-      />
+      <div ref={answer} className={styles.company}>
+        <Bubble
+          said={said}
+          doing={doing}
+          trouble={trouble}
+          onHear={munshi.hear}
+          onHush={hush}
+          onAnother={munshi.another}
+          onDay={sendDay}
+          onShare={(saying) => {
+            hush();
+            void play(async () => openSaying(saying, await saying.voice()));
+          }}
+          onFilm={({ story }) => {
+            hush();
+            if (story) void play(() => openFilm(story));
+          }}
+        />
+        <Munshi
+          doing={doing}
+          voice={munshi.level}
+          visitor={visitor}
+          guest={said?.story && STORIES[said.story].puppet}
+        />
+      </div>
+
+      <div className={styles.desk}>
+        <Postcard
+          sent={theatre.show.step !== "closed"}
+          thinking={doing === "thinking"}
+          onAsk={munshi.ask}
+          onDay={sendDay}
+          onListening={(level) => {
+            hush();
+            setVisitor(() => level);
+          }}
+        />
+        <ul className={styles.openers}>
+          {OPENERS.map((opener) => (
+            <li key={opener.en}>
+              <button
+                type="button"
+                disabled={doing === "thinking"}
+                onClick={() => munshi.ask(opener[language])}
+              >
+                <Say {...opener} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
       <span className={`${styles.hills} ${styles.near}`} aria-hidden="true" />
-      <Theatre show={show} onClose={close} />
+      <Theatre show={theatre.show} onClose={theatre.close} />
     </section>
   );
 }

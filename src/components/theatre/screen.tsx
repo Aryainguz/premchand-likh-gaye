@@ -1,14 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Say } from "@/components/language/say";
-import { StoryTitle } from "@/components/language/story-title";
 import { useLanguage } from "@/components/language/use-language";
 import type { Reel } from "@/lib/browser/open-reel";
 import { type PlayerState, ReelPlayer } from "@/lib/browser/player";
-import { STAGE } from "@/lib/reel/stage";
-import { romanTitle, STORIES } from "@/lib/stories/catalog";
+import { STAGE } from "@/lib/reel/set";
+import { Beside } from "./beside";
+import { CaptionButton } from "./caption-button";
 import { SaveButton } from "./save-button";
 import styles from "./screen.module.css";
 
@@ -26,8 +24,6 @@ export function Screen({ reel, onAnother }: ScreenProps) {
   const player = useRef<ReelPlayer>(null);
   const [state, setState] = useState<PlayerState>("paused");
   const language = useLanguage();
-  const { story, matches, title } = reel.script;
-  const { slug, title: storyTitle, year } = STORIES[story];
 
   useEffect(() => {
     if (!canvas.current) return;
@@ -89,30 +85,10 @@ export function Screen({ reel, onAnother }: ScreenProps) {
       </div>
 
       <div className={styles.side}>
-        <h2 className={styles.title} lang="hi">
-          {title}
-        </h2>
-        <p>
-          <Say
-            hi={`${storyTitle}, ${year}। ${STORIES[story].hook.hi}`}
-            en={`From “${romanTitle(story)}”, ${year}. ${STORIES[story].hook.en}`}
-          />
-        </p>
-        <ul className={styles.matches}>
-          {matches.slice(0, 3).map(({ story, share }) => (
-            <li key={story} style={{ "--share": share } as React.CSSProperties}>
-              <StoryTitle id={story} />
-              <span>{Math.round(share * 100)}%</span>
-            </li>
-          ))}
-        </ul>
-        <SaveButton reel={reel} onStart={() => player.current?.pause()} />
-        <Link className={styles.read} href={`/kahani/${slug}`}>
-          <Say hi="पूरी कहानी पढ़िए" en="Read the whole story" />
-        </Link>
-        <button type="button" className={styles.another} onClick={onAnother}>
-          <Say hi="एक और चिट्ठी" en="Write another letter" />
-        </button>
+        <Beside reel={reel} onAnother={onAnother}>
+          <SaveButton reel={reel} onStart={() => player.current?.pause()} />
+          <CaptionButton reel={reel} />
+        </Beside>
       </div>
     </div>
   );

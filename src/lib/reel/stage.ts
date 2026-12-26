@@ -11,33 +11,28 @@ import {
 } from "./kit";
 import { clamp, lerp, onTwos, smooth, snap, swing } from "./motion";
 import { type Act, drawPuppet } from "./puppet";
-import { type Line, type Scene, sceneAt, type Timeline } from "./timeline";
-import type { Mood, Place, Role } from "./vocabulary";
-import { loudnessAt } from "./voice";
+import {
+  type Assets,
+  dim,
+  drawCaption,
+  drawFarewell,
+  drawFilm,
+  drawFront,
+  drawPlace,
+  drawSign,
+  FLOOR,
+  PAPER,
+  sizeOf,
+  string,
+  talkingIn,
+  write,
+} from "./set";
+import { type Scene, sceneAt, type Timeline } from "./timeline";
+import type { Mood, Role } from "./vocabulary";
 
-export const STAGE = { width: 1080, height: 1920 } as const;
-
-/** Where the puppets stand. The stage front covers everything below. */
-const FLOOR = 1290;
-const CAPTION_Y = 1412;
-
-const PAPER = "#fff6e2";
-const INK = "#241a5e";
-const NIGHT = "24, 18, 84";
-
-/** A CSS font without its size. */
-export interface Font {
-  family: string;
-  weight: number;
-}
-
-export interface Assets {
-  kit: Kit;
-  fonts: { sign: Font; caption: Font };
-  /** The story film at a given moment, or null while it is still loading. */
-  filmFrame: (t: number) => CanvasImageSource | null;
-  /** Where the reel was made, written small under the last title. */
-  address?: string;
+interface FilmAssets extends Assets {
+  /** The picture the film is showing, or null while it is still loading. */
+  filmFrame: () => CanvasImageSource | null;
 }
 
 export type Show = Pick<ReelScript, "story" | "title" | "tender" | "scene">;
@@ -58,13 +53,6 @@ export function piecesFor({ scene, story }: Show): PieceName[] {
   ];
 }
 
-const SMALL: Partial<Record<Puppet, number>> = {
-  kid: 0.76,
-  hamid: 0.76,
-  chhota: 0.86,
-};
-const sizeOf = (who: Puppet) => SMALL[who] ?? 1;
-
 /** What the body does with the joke, for each way of feeling about it. */
 const REACTIONS: Record<Mood, Act> = {
   calm: "shrug",
@@ -84,7 +72,7 @@ const awake = (mood: Mood): Mood =>
 /** Draws the reel at one moment. The same moment always gives the same picture. */
 export function drawReel(
   ctx: Canvas2D,
-  assets: Assets,
+  assets: FilmAssets,
   show: Show,
   timeline: Timeline,
   time: number,
@@ -95,7 +83,7 @@ export function drawReel(
     case "opening":
       return drawOpening(ctx, assets, show, scene, t);
     case "film":
-      return drawFilm(ctx, assets, scene.from + time - scene.start);
+      return drawFilm(ctx, assets.filmFrame());
     case "aside":
       return drawAside(ctx, assets, show, scene, t);
     case "ending":
@@ -104,11 +92,6 @@ export function drawReel(
 }
 
 type SceneOf<K extends Scene["kind"]> = Extract<Scene, { kind: K }>;
-
-const talkingIn = (line: Line, t: number) => {
-  const level = loudnessAt(line.voice, t - line.start);
-  return level > 0.12 ? clamp(level * 1.25) : 0;
-};
 
 function drawOpening(
   ctx: Canvas2D,
@@ -172,7 +155,7 @@ function drawOpening(
   });
 
   if (dive > 0) dim(ctx, dive * dive);
-  drawCaption(ctx, assets, [day, bridge], t, dive);
+  if (dive <= 0.5) drawCaption(ctx, assets, [day, bridge], t);
 }
 
 function drawOther(
@@ -198,12 +181,12 @@ function drawOther(
 
 function drawAside(
   ctx: Canvas2D,
-  assets: Assets,
+  assets: FilmAssets,
   { scene: { hero, mood }, tender }: Show,
-  { start, end, aside, frozenAt }: SceneOf<"aside">,
+  { start, end, aside }: SceneOf<"aside">,
   t: number,
 ) {
-  drawFilm(ctx, assets, frozenAt);
+  drawFilm(ctx, assets.filmFrame());
   const up = snap((t - start) / 0.3) * (1 - smooth((t - end + 0.26) / 0.26));
   dim(ctx, 0.34 * clamp(up));
   const size = sizeOf(hero) * 1.42;
@@ -266,61 +249,7 @@ function drawEnding(
     drawSign(ctx, assets, `${title}, ${year}`, since);
   });
   if (t <= ending.end + 0.1) return drawCaption(ctx, assets, [ending], t);
-  write(ctx, "प्रेमचंद पहले ही लिख गए", {
-    x: 540,
-    y: CAPTION_Y,
-    size: 76,
-    font: assets.fonts.sign,
-    color: PAPER,
-    scale: snap((t - ending.end) / 0.25),
-  });
-  if (!assets.address) return;
-  write(ctx, assets.address, {
-    x: 540,
-    y: CAPTION_Y + 84,
-    size: 40,
-    font: { ...assets.fonts.caption, weight: 500 },
-    color: "#ffc23a",
-    scale: smooth((t - ending.end - 0.3) / 0.3),
-  });
-}
-
-function drawFilm(ctx: Canvas2D, { filmFrame }: Assets, t: number) {
-  const frame = filmFrame(t);
-  if (frame) {
-    ctx.drawImage(frame, 0, 0, STAGE.width, STAGE.height);
-    return;
-  }
-  ctx.fillStyle = `rgb(${NIGHT})`;
-  ctx.fillRect(0, 0, STAGE.width, STAGE.height);
-}
-
-function drawPlace(ctx: Canvas2D, kit: Kit, place: Place, t: number) {
-  const drift = 1.04 + 0.008 * Math.sin(t * 0.7);
-  at(ctx, { x: 540, y: 960, scale: drift }, () =>
-    put(ctx, kit, placePiece(place), { x: -540, y: -960 }),
-  );
-}
-
-function drawFront(ctx: Canvas2D, kit: Kit, t: number, garland = true) {
-  put(ctx, kit, "apron", { x: 540, y: FLOOR + 14 });
-  // The front row: always there, never quite still.
-  put(ctx, kit, "crowd", {
-    x: 540,
-    y: 1935 + 7 * Math.sin(t * 2.1),
-    rotate: 0.35 * Math.sin(t * 1.4),
-  });
-  if (garland)
-    put(ctx, kit, "toran", { x: 540, y: -14, rotate: 0.5 * Math.sin(t * 1.3) });
-}
-
-function string(ctx: Canvas2D, x: number, y: number) {
-  ctx.beginPath();
-  ctx.moveTo(x, -40);
-  ctx.lineTo(x, y);
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = PAPER;
-  ctx.stroke();
+  drawFarewell(ctx, assets, t - ending.end);
 }
 
 function hangOnString(
@@ -349,25 +278,6 @@ function hangOnString(
       ctx.translate(0, 40);
       string(ctx, 0, drop);
       put(ctx, kit, name, { x: 0, y: drop, scale });
-    },
-  );
-}
-
-function drawSign(ctx: Canvas2D, assets: Assets, text: string, since: number) {
-  at(
-    ctx,
-    { x: 540, y: lerp(-360, 150, snap(since / 0.35)), rotate: swing(since, 4) },
-    () => {
-      for (const x of [-320, 320]) string(ctx, x, 30);
-      put(ctx, assets.kit, "sign", { x: 0, y: 0 });
-      write(ctx, text, {
-        x: 0,
-        y: 112,
-        size: 88,
-        font: assets.fonts.sign,
-        color: INK,
-        width: 740,
-      });
     },
   );
 }
@@ -417,65 +327,4 @@ function wrapTitle(title: string) {
   if (words.length < 2) return [title];
   const half = Math.ceil(words.length / 2);
   return [words.slice(0, half).join(" "), words.slice(half).join(" ")];
-}
-
-function drawCaption(
-  ctx: Canvas2D,
-  assets: Assets,
-  lines: Line[],
-  t: number,
-  fade = 0,
-) {
-  const caption = lines
-    .flatMap((line) => line.captions)
-    .find(({ from, to }) => t >= from - 0.04 && t < to);
-  if (!caption || fade > 0.5) return;
-  write(ctx, caption.text, {
-    x: 540,
-    y: CAPTION_Y,
-    size: 80,
-    font: assets.fonts.caption,
-    color: PAPER,
-    width: 940,
-    scale: lerp(0.86, 1, snap((t - caption.from + 0.08) / 0.16)),
-  });
-}
-
-function dim(ctx: Canvas2D, amount: number) {
-  if (amount <= 0) return;
-  ctx.save();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = `rgba(${NIGHT}, ${clamp(amount)})`;
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  ctx.restore();
-}
-
-interface Writing {
-  x: number;
-  y: number;
-  size: number;
-  font: Font;
-  color: string;
-  /** Text wider than this is made smaller until it fits. */
-  width?: number;
-  scale?: number;
-}
-
-function write(
-  ctx: Canvas2D,
-  text: string,
-  { x, y, size, font, color, width, scale = 1 }: Writing,
-) {
-  at(ctx, { x, y, scale }, () => {
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = color;
-    const css = (px: number) => `${font.weight} ${px}px ${font.family}`;
-    ctx.font = css(size);
-    if (width) {
-      const wide = ctx.measureText(text).width;
-      if (wide > width) ctx.font = css(Math.floor((size * width) / wide));
-    }
-    ctx.fillText(text, 0, 0);
-  });
 }

@@ -10,14 +10,18 @@ export interface Film {
   pauseAt: number;
 }
 
-export interface Line {
-  part: Part;
+/** One recording, set to be heard at a certain moment. */
+export interface Speech {
   /** When the recording starts, in reel time. */
   start: number;
   end: number;
   voice: Voice;
   /** In reel time. */
   captions: Caption[];
+}
+
+export interface Line extends Speech {
+  part: Part;
 }
 
 interface Span {
@@ -54,11 +58,10 @@ const WALK_IN = 0.35;
 const LAST_LOOK = 2;
 
 /** Sets a line so that its first sound, not its silence, falls on `at`. */
-function say(part: Part, text: string, voice: Voice, at: number): Line {
+export function say(text: string, voice: Voice, at: number): Speech {
   const [first, last] = spokenRange(voice);
   const start = Math.max(0, at - first);
   return {
-    part,
     start,
     end: start + last,
     voice,
@@ -75,28 +78,22 @@ export function buildTimeline(
   voices: Record<Part, Voice>,
   film: Pick<Film, "duration" | "pauseAt">,
 ): Timeline {
-  const day = say("day", lines.day.join(" "), voices.day, BEFORE_FIRST_WORD);
-  const bridge = say(
-    "bridge",
-    lines.bridge,
-    voices.bridge,
-    day.end + BEFORE_BRIDGE,
-  );
+  const line = (part: Part, at: number): Line => ({
+    part,
+    ...say([lines[part]].flat().join(" "), voices[part], at),
+  });
+  const day = line("day", BEFORE_FIRST_WORD);
+  const bridge = line("bridge", day.end + BEFORE_BRIDGE);
   const opening = { start: 0, end: bridge.end + INTO_THE_BOOK };
   const frozenAt = film.pauseAt - BEFORE_NEXT_SHOT;
   const before = { start: opening.end, end: opening.end + frozenAt };
-  const aside = say("aside", lines.aside, voices.aside, before.end + POP_UP);
+  const aside = line("aside", before.end + POP_UP);
   const stop = { start: before.end, end: aside.end + DUCK_DOWN };
   const after = {
     start: stop.end,
     end: stop.end + film.duration - film.pauseAt,
   };
-  const ending = say(
-    "ending",
-    lines.ending,
-    voices.ending,
-    after.end + WALK_IN,
-  );
+  const ending = line("ending", after.end + WALK_IN);
   const close = { start: after.end, end: ending.end + LAST_LOOK };
 
   return {

@@ -29,6 +29,13 @@ export async function decode(bytes: ArrayBuffer) {
   return sound.getChannelData(0);
 }
 
+/** Fetches a recording from this site and decodes it. */
+export async function fetchSound(src: string) {
+  const response = await fetch(src);
+  if (!response.ok) throw new Error(`${response.status} for ${src}`);
+  return decode(await response.arrayBuffer());
+}
+
 export const fromBase64 = (text: string) =>
   Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0)).buffer;
 

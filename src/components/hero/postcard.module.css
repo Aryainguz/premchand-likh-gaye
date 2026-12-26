@@ -6,11 +6,10 @@
     8px 14px 0 3px rgb(18 14 60 / 0.15),
     10px 22px 38px rgb(18 14 60 / 0.35);
   display: grid;
-  gap: 0 clamp(1.2rem, 3vw, 2.2rem);
-  grid-template: "letter address" 1fr "note post" auto / 1fr 14.5rem;
-  margin: clamp(1.6rem, 4vh, 2.6rem) auto 0;
-  max-width: 50rem;
-  padding: 1.3rem 1.5rem 1.4rem 1.8rem;
+  gap: 0 clamp(1rem, 2vw, 1.6rem);
+  grid-template: "letter address" 1fr "foot foot" auto / 1fr 11.5rem;
+  max-width: 44rem;
+  padding: 1rem 1.4rem 1.3rem 1.6rem;
   position: relative;
   transform: rotate(-1.2deg);
   transition: transform 0.7s var(--glide);
@@ -41,7 +40,7 @@
 }
 
 .lines {
-  --line: 2.6rem;
+  --line: 2.4rem;
   background: repeating-linear-gradient(
     transparent 0 calc(var(--line) - 2px),
     rgb(43 42 134 / 0.25) calc(var(--line) - 2px) var(--line)
@@ -81,7 +80,7 @@
   align-self: stretch;
   font-family: var(--font-hand), cursive;
   font-size: 1.22rem;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .to span {
@@ -89,25 +88,45 @@
   display: block;
 }
 
+.foot {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  grid-area: foot;
+  margin-top: 0.8rem;
+}
+
 .note {
-  align-self: center;
+  flex: 1;
   font-size: var(--step--1);
   font-weight: 600;
-  grid-area: note;
   line-height: 1.35;
+}
+
+.post,
+.reel {
+  border-radius: 0.7rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0.75rem 1.2rem 0.6rem;
+  white-space: nowrap;
+}
+
+.reel {
+  background: var(--white);
+  box-shadow: 0 5px 0 rgb(43 42 134 / 0.28);
+  color: var(--neel);
+}
+
+.reel:disabled {
+  opacity: 0.72;
 }
 
 .post {
   background: var(--rani);
-  border-radius: 0.7rem;
   box-shadow: 0 5px 0 #9d1c50;
   color: var(--white);
-  font-size: 1.35rem;
-  font-weight: 700;
-  grid-area: post;
-  line-height: 1.3;
-  margin-top: 1rem;
-  padding: 0.75rem 1rem 0.6rem;
   transition:
     transform 0.12s,
     box-shadow 0.12s,
@@ -131,7 +150,7 @@
 @media (max-width: 44rem) {
   .card {
     gap: 0;
-    grid-template: "address" auto "letter" auto "note" auto "post" auto / 1fr;
+    grid-template: "address" auto "letter" auto "foot" auto / 1fr;
     padding: 1rem 1.1rem 1.2rem;
   }
 
@@ -154,6 +173,21 @@
 
   .lines {
     height: calc(var(--line) * 2);
+  }
+
+  .foot {
+    flex-wrap: wrap;
+  }
+
+  .note {
+    flex-basis: 100%;
+  }
+
+  .post,
+  .reel {
+    flex: 1;
+    font-size: 1.1rem;
+    padding-inline: 0.6rem;
   }
 
   .note:empty {

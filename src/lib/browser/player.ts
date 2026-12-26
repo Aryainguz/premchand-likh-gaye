@@ -1,6 +1,5 @@
 import type { Canvas2D } from "@/lib/reel/draw";
-import { drawReel, STAGE } from "@/lib/reel/stage";
-import { sceneAt } from "@/lib/reel/timeline";
+import { STAGE } from "@/lib/reel/set";
 import { wakeAudio } from "./audio";
 import type { Reel } from "./open-reel";
 
@@ -46,7 +45,7 @@ export class ReelPlayer {
     this.film.muted = true;
     this.film.playsInline = true;
     this.film.preload = "auto";
-    this.film.src = reel.film.src;
+    if (reel.film) this.film.src = reel.film.src;
     this.film.addEventListener("seeked", () => {
       this.still = null;
       if (!this.source) this.draw();
@@ -56,7 +55,7 @@ export class ReelPlayer {
 
   play() {
     if (this.source) return;
-    if (this.position >= this.reel.timeline.duration) this.position = 0;
+    if (this.position >= this.reel.duration) this.position = 0;
     void this.audio.resume();
     const source = this.audio.createBufferSource();
     source.buffer = this.reel.sound;
@@ -82,7 +81,7 @@ export class ReelPlayer {
   seek(progress: number) {
     const wasPlaying = this.state === "playing";
     this.hold();
-    this.position = progress * this.reel.timeline.duration;
+    this.position = progress * this.reel.duration;
     this.draw();
     if (wasPlaying) this.play();
     else this.enter("paused");
@@ -118,7 +117,7 @@ export class ReelPlayer {
   }
 
   private readonly tick = () => {
-    const { duration } = this.reel.timeline;
+    const { duration } = this.reel;
     if (this.now() >= duration) {
       this.hold();
       this.position = duration;
@@ -134,20 +133,19 @@ export class ReelPlayer {
   /** Keeps the film's picture with the sound. False if it has not loaded that far. */
   private syncFilm() {
     const now = this.now();
-    const scene = sceneAt(this.reel.timeline, now);
-    if (scene.kind === "aside") {
-      this.freezeFilm(scene.frozenAt);
-      return true;
-    }
-    if (scene.kind !== "film") {
+    const wanted = this.reel.film?.momentAt(now);
+    if (!wanted) {
       this.film.pause();
       return true;
     }
+    if (wanted.frozen) {
+      this.freezeFilm(wanted.at);
+      return true;
+    }
     this.still = null;
-    const wanted = scene.from + now - scene.start;
     if (this.film.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return false;
-    if (Math.abs(this.film.currentTime - wanted) > DRIFT)
-      this.film.currentTime = wanted;
+    if (Math.abs(this.film.currentTime - wanted.at) > DRIFT)
+      this.film.currentTime = wanted.at;
     if (this.film.paused) void this.film.play().catch(() => {});
     return true;
   }
@@ -176,17 +174,11 @@ export class ReelPlayer {
   }
 
   private draw() {
-    const { assets, script, timeline } = this.reel;
+    const { film, reel } = this;
     const now = this.now();
-    const { film } = this;
-    const filmFrame = () => {
-      if (this.still) return this.still;
-      return film.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
-        ? film
-        : null;
-    };
-    drawReel(this.ctx, { ...assets, filmFrame }, script, timeline, now);
-    this.events.onProgress(Math.min(1, now / timeline.duration));
+    const loaded = film.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
+    reel.draw(this.ctx, now, this.still ?? (loaded ? film : null));
+    this.events.onProgress(Math.min(1, now / reel.duration));
   }
 }
 

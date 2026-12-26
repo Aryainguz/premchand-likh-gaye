@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Say } from "@/components/language/say";
-import { type Language, useLanguage } from "@/components/language/use-language";
+import { useLanguage } from "@/components/language/use-language";
 import type { Reel } from "@/lib/browser/open-reel";
+import { captionFor } from "./caption";
 import styles from "./screen.module.css";
 
 type Saving =
@@ -25,17 +26,9 @@ function download(file: File) {
   setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 }
 
-const MESSAGE: Record<Language, string> = {
-  hi: "आज जो मेरे साथ हुआ, प्रेमचंद पहले ही लिख गए।",
-  en: "What happened to me today, Premchand already wrote it.",
-};
-
-async function handOver(file: File, message: string) {
+async function handOver(file: File, text: string) {
   try {
-    await navigator.share({
-      files: [file],
-      text: `${message} ${window.location.origin}`,
-    });
+    await navigator.share({ files: [file], text });
   } catch (error) {
     // Closing the share sheet is not a problem; anything else falls back to a file.
     if (!(error instanceof DOMException && error.name === "AbortError"))
@@ -60,8 +53,7 @@ export function SaveButton({ reel, onStart }: SaveButtonProps) {
     const { signal } = abort.current;
     setSaving({ step: "drawing", percent: 0 });
     try {
-      const { canSave, saveReel } = await import("@/lib/browser/save-reel");
-      if (!(await canSave())) throw new Error("No video encoder here");
+      const { saveReel } = await import("@/lib/browser/save-reel");
       const file = await saveReel(
         reel,
         (progress) =>
@@ -95,7 +87,7 @@ export function SaveButton({ reel, onStart }: SaveButtonProps) {
         <button
           type="button"
           className={styles.save}
-          onClick={() => handOver(saving.file, MESSAGE[language])}
+          onClick={() => handOver(saving.file, captionFor(reel, language))}
         >
           <Say hi="तैयार है, भेजिए" en="Ready, share it" />
         </button>

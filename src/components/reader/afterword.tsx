@@ -14,16 +14,25 @@ const VOLUME: Partial<Record<StoryId, number>> = {
   panch: 7,
   kaki: 8,
   daroga: 8,
+  pariksha: 8,
 };
-const hindikosh = (volume: number) =>
-  `https://archive.org/details/MansarovarPart${volume}-Hindi-MunshiPremchand`;
-const WIKISOURCE = "https://hi.wikisource.org/wiki/विषयसूची:मानसरोवर_१.pdf";
+/** The rest come from the pages of Hindi Wikisource. */
+const PAGE: Partial<Record<StoryId, string>> = {
+  bhai: "विषयसूची:मानसरोवर_१.pdf",
+  shatranj: "प्रेम-द्वादशी/१०_शतरंज_के_खिलाड़ी",
+  gehun: "प्रेमचंद_की_सर्वश्रेष्ठ_कहानियां/सवा_सेर_गेहूँ",
+  beti: "प्रेम-द्वादशी/५_बड़े_घर_की_बेटी",
+  gulli: "प्रेमचंद_की_सर्वश्रेष्ठ_कहानियां/गुल्ली-डण्डा",
+  mantra: "पाँच_फूल/⁠मंत्र",
+};
 
 /** What to do with a finished story: write to Premchand, or open the next one. */
 export function Afterword({ id }: { id: StoryId }) {
   const next = STORY_IDS[(STORY_IDS.indexOf(id) + 1) % STORY_IDS.length];
   const volume = VOLUME[id];
-  const source = volume ? hindikosh(volume) : WIKISOURCE;
+  const source = volume
+    ? `https://archive.org/details/MansarovarPart${volume}-Hindi-MunshiPremchand`
+    : `https://hi.wikisource.org/wiki/${PAGE[id]}`;
   return (
     <aside className={styles.after}>
       <h2>

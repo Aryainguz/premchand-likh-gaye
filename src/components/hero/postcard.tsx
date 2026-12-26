@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Say } from "@/components/language/say";
 import { type Language, useLanguage } from "@/components/language/use-language";
 import { askSaaras } from "@/lib/browser/ask";
-import { wakeAudio } from "@/lib/browser/audio";
 import {
   LONGEST_RECORDING,
   type Recording,
@@ -12,6 +11,7 @@ import {
   whyNoMicrophone,
 } from "@/lib/browser/microphone";
 import { DAY_LIMIT } from "@/lib/day";
+import { WORDS_LIMIT } from "@/lib/munshi/script";
 import styles from "./postcard.module.css";
 import { Stamp } from "./stamp";
 
@@ -61,17 +61,24 @@ const NOTES = {
 } as const;
 
 interface PostcardProps {
-  busy: boolean;
-  onSend: (day: string) => void;
-  onWriting: (writing: boolean) => void;
-  /** Gives the cast something to listen to, and undefined when it is over. */
+  /** A letter has just left for the theatre. */
+  sent: boolean;
+  thinking: boolean;
+  /** Resolves to true once he has answered, and the card can be wiped clean. */
+  onAsk: (words: string) => Promise<boolean>;
+  onDay: (day: string) => void;
+  /** Gives Munshi ji something to listen to, and undefined when it is over. */
   onListening: (level?: () => number) => void;
 }
 
+/** The Mac app sends people here with their day already written in the address. */
+const FROM_THE_MAC = "#din=";
+
 export function Postcard({
-  busy,
-  onSend,
-  onWriting,
+  sent,
+  thinking,
+  onAsk,
+  onDay,
   onListening,
 }: PostcardProps) {
   const field = useId();
@@ -83,7 +90,8 @@ export function Postcard({
   const [note, setNote] = useState<keyof typeof NOTES>();
   const recording = useRef<Recording>(null);
   const text = useRef<HTMLTextAreaElement>(null);
-  const ready = day.trim().length >= DAY_LIMIT.min;
+  const written = day.trim().length;
+  const free = !sent && !thinking && mic === "off";
 
   useEffect(() => {
     const change = setInterval(() => setExample((shown) => shown + 1), 3600);
@@ -91,6 +99,26 @@ export function Postcard({
   }, []);
 
   useEffect(() => () => recording.current?.cancel(), []);
+
+  useEffect(() => {
+    const { hash } = window.location;
+    if (!hash.startsWith(FROM_THE_MAC)) return;
+    // The browser keeps the part after "#" to itself: no server sees these words.
+    window.history.replaceState(null, "", window.location.pathname);
+    try {
+      const words = decodeURIComponent(hash.slice(FROM_THE_MAC.length));
+      setDay(words.slice(0, DAY_LIMIT.max));
+    } catch {
+      return;
+    }
+    text.current?.focus();
+  }, []);
+
+  async function ask() {
+    if (written < WORDS_LIMIT.min || !free) return;
+    const words = day.trim();
+    if (await onAsk(words)) setDay((now) => (now.trim() === words ? "" : now));
+  }
 
   async function startListening() {
     setNote(undefined);
@@ -127,12 +155,10 @@ export function Postcard({
   return (
     <form
       className={styles.card}
-      data-sent={busy}
+      data-sent={sent}
       onSubmit={(event) => {
         event.preventDefault();
-        if (!ready || busy) return;
-        wakeAudio();
-        onSend(day);
+        void ask();
       }}
     >
       <div className={styles.letter}>
@@ -152,8 +178,6 @@ export function Postcard({
               : examples[example % examples.length]
           }
           onChange={(event) => setDay(event.target.value)}
-          onFocus={() => onWriting(true)}
-          onBlur={() => onWriting(false)}
           onKeyDown={(event) => {
             if (event.key !== "Enter" || event.shiftKey) return;
             event.preventDefault();
@@ -167,7 +191,7 @@ export function Postcard({
           state={mic}
           level={() => recording.current?.level() ?? 0}
           longest={LONGEST_RECORDING}
-          disabled={busy}
+          disabled={sent || thinking}
           onPress={mic === "on" ? stopListening : startListening}
         />
         <p className={styles.to} lang="hi">
@@ -177,14 +201,24 @@ export function Postcard({
         </p>
       </div>
 
-      <output className={styles.note}>{note && NOTES[note][language]}</output>
-      <button
-        type="submit"
-        className={styles.post}
-        disabled={!ready || busy || mic !== "off"}
-      >
-        <Say hi="चिट्ठी डालिए" en="Post the letter" />
-      </button>
+      <div className={styles.foot}>
+        <output className={styles.note}>{note && NOTES[note][language]}</output>
+        <button
+          type="button"
+          className={styles.reel}
+          disabled={written < DAY_LIMIT.min || !free}
+          onClick={() => onDay(day.trim())}
+        >
+          <Say hi="मेरी रील बनाइए" en="Make my reel" />
+        </button>
+        <button
+          type="submit"
+          className={styles.post}
+          disabled={written < WORDS_LIMIT.min || !free}
+        >
+          <Say hi="मुंशी जी से कहिए" en="Ask Munshi ji" />
+        </button>
+      </div>
     </form>
   );
 }
