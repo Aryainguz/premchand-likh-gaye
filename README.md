@@ -71,6 +71,9 @@ sequenceDiagram
 - **He cannot spoil an ending.** When he tells a story, the writer is only given its first half.
 - **He says why.** Every story carries one hand-written reason to think of it. If he starts one without
   naming it and linking it to your day, he is asked again.
+- **He gives heart before he gives a story.** Every story has one hand-written sentence for a heavy
+  day ("one interview cannot decide how capable you are"). Somebody who asks for courage hears what a
+  person in the story actually did, and only those of Premchand's lines that lift.
 - **He says what he is.** A paper puppet, whose answers are written by an AI. He never claims to be
   Premchand.
 - **He follows any of eleven languages.** A message in Kannada or Bengali is first put into Hindi by
