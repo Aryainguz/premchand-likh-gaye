@@ -1,16 +1,18 @@
 import "server-only";
 
 /**
- * Every reel spends Sarvam credits, so each visitor and the whole site have a cap.
- * The Vercel Firewall also limits each IP address before a request gets this far.
+ * Every reel and every answer spends Sarvam credits, so each visitor and the whole
+ * site have a cap. A visitor is an IP address, and an office shares one: the caps
+ * leave room for a few people trying it together, and none for a script.
  * With Upstash Redis the counts are shared by all server instances; without it they
  * live in this instance's memory.
  */
 const TEN_MINUTES = 600;
 const DAY = 86_400;
 const LIMITS = {
-  reel: { burst: 10, visitorEachDay: 40, siteEachDay: 300 },
-  listen: { burst: 15, visitorEachDay: 60, siteEachDay: 450 },
+  reel: { burst: 8, visitorEachDay: 30, siteEachDay: 200 },
+  talk: { burst: 20, visitorEachDay: 120, siteEachDay: 600 },
+  listen: { burst: 15, visitorEachDay: 60, siteEachDay: 500 },
 } as const;
 
 type Action = keyof typeof LIMITS;

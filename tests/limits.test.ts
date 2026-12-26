@@ -20,8 +20,8 @@ async function uses(ip: (i: number) => string, tries: number) {
   return allowed;
 }
 
-it("stops one address after ten reels, and nobody else", async () => {
-  expect(await uses(() => "203.0.113.7", 50)).toBe(10);
+it("stops one address after eight reels, and nobody else", async () => {
+  expect(await uses(() => "203.0.113.7", 50)).toBe(8);
   expect(await uses(() => "203.0.113.8", 1)).toBe(1);
 });
 
@@ -33,11 +33,11 @@ it("stops one address for the day, however patient it is", async () => {
     vi.advanceTimersByTime(601_000);
   }
   vi.useRealTimers();
-  expect(allowed).toBe(40);
+  expect(allowed).toBe(30);
 });
 
 it("caps the whole site for the day", async () => {
-  expect(await uses((i) => `10.0.${i >> 8}.${i & 255}`, 400)).toBe(300);
+  expect(await uses((i) => `10.0.${i >> 8}.${i & 255}`, 400)).toBe(200);
 });
 
 it("sees one IPv6 connection as one visitor", () => {

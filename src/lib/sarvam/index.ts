@@ -63,10 +63,15 @@ export async function decide<Q extends Record<string, Question>>(
   ) as { [K in keyof Q]: Answer<Q[K]> };
 }
 
+export interface Message {
+  role: "system" | "user" | "assistant";
+  content: string;
+}
+
 /** Sarvam 105B, in its conversational form: short, spoken Hindi, very quickly. */
-export async function write(
-  system: string,
-  user: string,
+export async function chat(
+  messages: Message[],
+  max_tokens: number,
   signal?: AbortSignal,
 ) {
   const { choices } = await callSarvam<{
@@ -76,16 +81,24 @@ export async function write(
     timeoutMs: 10_000,
     body: {
       model: "sarvam-105b-conversations",
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-      temperature: 0.8,
-      max_tokens: 200,
+      messages,
+      temperature: 0.6,
+      max_tokens,
     },
   });
   return choices[0]?.message.content ?? "";
 }
+
+/** One instruction and one letter to 105B. */
+export const write = (system: string, user: string, signal?: AbortSignal) =>
+  chat(
+    [
+      { role: "system", content: system },
+      { role: "user", content: user },
+    ],
+    200,
+    signal,
+  );
 
 export interface Voice {
   speaker: string;
