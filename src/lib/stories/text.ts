@@ -31,6 +31,12 @@ export const STOPS: Record<StoryId, string> = {
   bail: "अब तो नहीं सहा जाता, हीरा",
   nasha: "एक दिन सचमुच यही बात हो गई",
   panch: "अलगू ने फैसला सुनाया",
+  shatranj: "होगा, यह लीजिये शह",
+  gehun: "कब गेहूँ लिये थे",
+  pariksha: "मदद माँगने का साहस न हुआ",
+  beti: "या तो वही घर में रहेगा",
+  gulli: "न लगी होगी",
+  mantra: "आज चैन की नींद सोऊँगा",
 };
 
 const WORDS_A_MINUTE = 190;

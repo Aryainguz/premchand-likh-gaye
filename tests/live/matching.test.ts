@@ -27,6 +27,30 @@ const DAYS: [day: string, story: StoryId][] = [
   ["मेरा कुत्ता आज खो गया", "bail"],
   ["maine 40000 ka phone EMI pe le liya sirf insta reels ke liye", "nasha"],
   ["best friend ne mere paise wapas nahi kiye aur naya joota le liya", "panch"],
+  [
+    "pubg khelte khelte raat ke 4 baj gaye, client ka kaam reh gaya",
+    "shatranj",
+  ],
+  [
+    "loan ki kisht bharte bharte 6 saal ho gaye, byaaj khatam hi nahi hota",
+    "gehun",
+  ],
+  [
+    "sadak par ek uncle ki gaadi kharab thi, sirf maine ruk kar dhakka lagaya",
+    "pariksha",
+  ],
+  [
+    "devar se khaane ko lekar jhagda ho gaya, phir maine hi baat sambhali",
+    "beti",
+  ],
+  [
+    "bachpan ka dost mila, ab main manager hoon aur wo mujhe sir bolta hai",
+    "gulli",
+  ],
+  [
+    "doctor ne lunch break ka bolkar mere papa ko dekhne se mana kar diya",
+    "mantra",
+  ],
 ];
 
 it.each(DAYS)("%s", { timeout: 20_000 }, async (day, story) => {

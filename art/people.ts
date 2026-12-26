@@ -249,6 +249,108 @@ export const PEOPLE = {
   },
 } satisfies Record<string, Look>;
 
+/**
+ * Who joined later. They are cut after everybody else, so that the paper of the
+ * older pieces keeps the edges it has.
+ */
+export const LATECOMERS = {
+  mirza: {
+    skin: "wheat",
+    face: "long",
+    hair: HAIR,
+    style: "crop",
+    hat: { kind: "topi", color: "#c0392f", trim: "#ffc23a" },
+    moustache: "grand",
+    top: { kind: "kurta", color: "#2f6f8f", trim: "#ffc23a" },
+    bottom: { kind: "salwar", color: "#fff6e2" },
+    shoes: "#c0392f",
+  },
+  mir: {
+    skin: "brown",
+    face: "round",
+    hair: HAIR,
+    style: "crop",
+    hat: { kind: "topi", color: "#fff6e2", trim: "#7b3fb5" },
+    beard: true,
+    top: { kind: "kurta", color: "#d8a13a", trim: "#7b3fb5" },
+    bottom: { kind: "salwar", color: "#f8f3e6" },
+    shoes: "#7b3fb5",
+  },
+  shankar: {
+    skin: "deep",
+    face: "long",
+    hair: HAIR,
+    style: "crop",
+    hat: { kind: "pagdi", color: "#fff1cf", trim: "#d98a3a" },
+    moustache: "neat",
+    top: { kind: "vest", color: "#d98a3a", trim: "#fff1cf" },
+    bottom: { kind: "dhoti", color: "#f3e8cf" },
+    shoes: "#87553a",
+  },
+  jankinath: {
+    skin: "brown",
+    face: "long",
+    hair: HAIR,
+    style: "quiff",
+    top: { kind: "shirt", color: "#fff6e2", trim: "#1f8a70" },
+    bottom: { kind: "trousers", color: "#3f6b52" },
+    shoes: "#6b4327",
+  },
+  anandi: {
+    skin: "wheat",
+    face: "round",
+    hair: HAIR,
+    style: "bun",
+    bindi: true,
+    veil: { color: "#c9284f", trim: "#ffc23a" },
+    top: { kind: "sari", color: "#c9284f", trim: "#ffc23a" },
+    bottom: { kind: "skirt", color: "#c9284f" },
+    shoes: "#7c2450",
+  },
+  lalbihari: {
+    skin: "brown",
+    face: "round",
+    hair: HAIR,
+    style: "curly",
+    moustache: "neat",
+    top: { kind: "vest", color: "#7a4fb0", trim: "#fff6e2" },
+    bottom: { kind: "dhoti", color: "#fff6e2" },
+    shoes: "#6b4327",
+  },
+  champion: {
+    skin: "deep",
+    face: "long",
+    hair: HAIR,
+    style: "curly",
+    top: { kind: "vest", color: "#e5532f", trim: "#ffd76a" },
+    bottom: { kind: "dhoti", color: "#efe2c4" },
+    shoes: "#87553a",
+  },
+  bhagat: {
+    skin: "deep",
+    face: "long",
+    hair: GREY,
+    style: "sides",
+    hat: { kind: "pagdi", color: "#8f9bb8", trim: "#e8e4da" },
+    moustache: "grand",
+    wrinkles: true,
+    top: { kind: "kurta", color: "#6f7d9c", trim: "#e8e4da" },
+    bottom: { kind: "dhoti", color: "#e8e4da" },
+    shoes: "#6b4327",
+  },
+  chaddha: {
+    skin: "wheat",
+    face: "round",
+    hair: "#57505c",
+    style: "sides",
+    glasses: true,
+    moustache: "neat",
+    top: { kind: "blazer", color: "#f4efe6", trim: "#2f6f8f" },
+    bottom: { kind: "trousers", color: "#f4efe6" },
+    shoes: "#6b4327",
+  },
+} satisfies Record<string, Look>;
+
 /** The oxen share the puppets' face position, so they blink and talk the same way. */
 export function ox(coat: string, shade: string, bell: string) {
   const muzzle = "#f0d2b4";

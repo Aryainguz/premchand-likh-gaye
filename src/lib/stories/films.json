@@ -30,5 +30,29 @@
   "panch": {
     "duration": 46.917,
     "pauseAt": 24.083
+  },
+  "shatranj": {
+    "duration": 38.583,
+    "pauseAt": 22.5
+  },
+  "gehun": {
+    "duration": 43.25,
+    "pauseAt": 27.583
+  },
+  "pariksha": {
+    "duration": 40.5,
+    "pauseAt": 22
+  },
+  "beti": {
+    "duration": 34.667,
+    "pauseAt": 20.75
+  },
+  "gulli": {
+    "duration": 42.25,
+    "pauseAt": 25.833
+  },
+  "mantra": {
+    "duration": 42,
+    "pauseAt": 24.167
   }
 }

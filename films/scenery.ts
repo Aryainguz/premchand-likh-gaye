@@ -254,6 +254,137 @@ export const FILM_PLACES = {
     tree(90, 1080, 1.25, "#2f8f5b"),
     ground(1070, "#d9a04e", 5),
   ],
+  ruins: [
+    sky("#e8895f"),
+    oval(820, 420, 110, 110, "#ffd76a"),
+    ground(840, "#8a5f8f", 13, 50),
+    arch(-60, 470, 330, 640, "#a8644a") +
+      arch(0, 580, 210, 530, "#5b3a52") +
+      arch(800, 540, 330, 570, "#a8644a") +
+      arch(860, 640, 210, 470, "#5b3a52"),
+    path(
+      "M270 640 L340 610 L372 660 L430 640 L452 720 L430 1110 H270 Z",
+      "#c07a55",
+    ) +
+      path("M650 780 L700 740 L752 770 L800 730 V1110 H640 Z", "#c07a55") +
+      repeat(5, (i) => line(`M290 ${740 + i * 74} h110`, "#00000022", 8)) +
+      repeat(4, (i) => line(`M676 ${830 + i * 70} h96`, "#00000022", 8)),
+    ground(1070, "#b98a4a", 5) +
+      rect(60, 1070, 90, 48, "#a8644a", 10) +
+      rect(160, 1092, 54, 32, "#8f5240", 8) +
+      rect(930, 1080, 80, 44, "#a8644a", 10),
+    path("M170 1150 H910 L980 1330 H100 Z", "#8f2f45") +
+      line("M196 1172 H884 L936 1306 H144 Z", GOLD, 9),
+  ],
+  ford: [
+    sky("#f0a86a"),
+    oval(240, 460, 104, 104, "#ff7a1a"),
+    ground(830, "#8f8be0", 13, 50),
+    ground(920, "#7fae5a", 18, 40),
+    tree(960, 1010, 1.1, "#2f8f5b") + tree(90, 1000, 0.8, "#3fa56b"),
+    path(
+      "M-20 1010 C200 960 320 1080 540 1080 C760 1080 900 960 1100 1000 V1920 H-20 Z",
+      "#a8743f",
+    ),
+    path(
+      "M-20 1120 C260 1080 380 1150 560 1140 C760 1130 880 1090 1100 1120 V1920 H-20 Z",
+      "#6d4a34",
+    ) +
+      repeat(9, (i) =>
+        line(
+          `M${(i * 263) % 980} ${1168 + (i % 4) * 34} q46 -14 92 0`,
+          "#a8805a",
+          8,
+        ),
+      ),
+  ],
+  kitchen: [
+    sky("#d98a55"),
+    rect(640, 330, 260, 270, "#7c3f2a", 10) +
+      rect(664, 354, 212, 222, "#ffd48a") +
+      line("M770 354 V576 M664 464 H876", "#7c3f2a", 12),
+    rect(70, 560, 440, 26, WOOD, 6) +
+      repeat(4, (i) =>
+        path(
+          `M${104 + i * 104} 480 h64 c26 30 18 80 -6 80 h-52 c-24 0 -32 -50 -6 -80 Z`,
+          ["#ffc23a", "#c9d0d8", "#c0562f", "#ffb02e"][i],
+        ),
+      ) +
+      repeat(3, (i) =>
+        line(
+          `M${130 + i * 120} 640 v70 m-26 44 a26 26 0 1 0 52 0 a26 26 0 1 0 -52 0`,
+          "#7c3f2a",
+          9,
+        ),
+      ),
+    ground(1080, "#b5653a", 5),
+    path("M700 1130 V960 H1010 V1130 Z", "#9a4a30") +
+      path("M760 1130 V1040 a50 50 0 0 1 100 0 V1130 Z", "#3a1f26") +
+      path(
+        "M770 1130 C760 1080 800 1080 806 1040 C826 1070 856 1090 848 1130 Z",
+        "#ff8a2a",
+      ) +
+      path("M730 900 H950 C976 930 960 968 930 968 H750 Z", DARK) +
+      rect(716, 890, 248, 20, "#4a4470", 8),
+  ],
+  bungalow: [
+    sky("#9fd0f5"),
+    oval(180, 380, 84, 84, "#ffb02e"),
+    tree(80, 1010, 1.3, "#2f8f5b") + tree(1030, 1000, 1.2, "#3fa56b"),
+    path("M170 520 L540 360 L910 520 Z", "#c0562f") +
+      rect(200, 510, 680, 580, "#fff6e2") +
+      repeat(2, (i) => rect(278 + i * 410, 640, 114, 180, "#4f8f7f", 6)) +
+      repeat(8, (i) =>
+        line(
+          `M${290 + (i % 2) * 410} ${670 + Math.floor(i / 2) * 38} h90`,
+          "#00000022",
+          6,
+        ),
+      ),
+    rect(460, 700, 160, 390, "#6b3f29", 6) +
+      rect(480, 720, 56, 350, WOOD) +
+      rect(544, 720, 56, 350, WOOD),
+    repeat(4, (i) => rect(206 + i * 206, 540, 46, 560, "#fffdf4", 8)) +
+      rect(180, 510, 720, 50, "#fffdf4", 6) +
+      rect(150, 1070, 780, 40, "#e6d8bc", 6),
+    ground(1090, "#6fae52", 5),
+  ],
+  jhopdi: [
+    sky("#4a3048"),
+    rect(660, 400, 220, 240, "#262a78", 8) +
+      moon(770, 510, 46) +
+      line("M770 400 V640", WOOD, 14),
+    repeat(6, (i) =>
+      line(`M${-20 + i * 220} 230 L${90 + i * 220} 330`, "#8a5a34", 30),
+    ) + rect(0, 300, 1080, 46, "#6d4426"),
+    rect(110, 800, 200, 22, WOOD, 6) +
+      oval(210, 770, 46, 24, "#c0562f") +
+      oval(210, 706, 70, 70, "#ffc23a33") +
+      path(
+        "M210 762 C178 724 206 700 210 660 C216 700 244 724 210 762 Z",
+        GOLD,
+      ),
+    ground(1080, "#7a5446", 5),
+    rect(520, 1000, 500, 34, "#a8683a", 14) +
+      rect(536, 1020, 26, 130, "#8a5a34") +
+      rect(976, 1020, 26, 130, "#8a5a34") +
+      repeat(8, (i) => line(`M${560 + i * 56} 1004 l30 26`, "#fff0d288", 6)),
+  ],
+  nightroad: [
+    sky("#1d2168"),
+    stars(17, 38, 700),
+    moon(250, 400, 84),
+    ground(880, "#2c3187", 9, 60),
+    rect(800, 800, 180, 130, "#4b4f9e") +
+      path("M770 806 L890 716 L1010 806 Z", "#3a3f8a") +
+      rect(866, 846, 48, 50, GOLD, 4),
+    tree(110, 1070, 1.5, "#23406a", "#1a2450"),
+    ground(1010, "#35407f", 14, 40),
+    path(
+      "M430 1010 C520 1100 300 1200 180 1920 H900 C860 1300 620 1100 520 1010 Z",
+      "#6b6aa8",
+    ),
+  ],
 } satisfies Record<string, string[]>;
 
 export type FilmPlace = keyof typeof FILM_PLACES;
@@ -324,6 +455,121 @@ export const FILM_PEOPLE = {
     moustache: "neat",
     top: { kind: "kurta", color: "#fff6e2", trim: "#e0367a" },
     bottom: { kind: "dhoti", color: "#fff6e2" },
+    shoes: "#6b4327",
+  },
+  begum: {
+    skin: "wheat",
+    face: "round",
+    hair: HAIR,
+    style: "long",
+    veil: { color: "#7b3fb5", trim: "#ffc23a" },
+    top: { kind: "kurta", color: "#a83f8f", trim: "#ffc23a" },
+    bottom: { kind: "salwar", color: "#ffc23a" },
+    shoes: "#7c2450",
+  },
+  nawab: {
+    skin: "wheat",
+    face: "round",
+    hair: HAIR,
+    style: "crop",
+    hat: { kind: "topi", color: "#ffc23a", trim: "#e0367a" },
+    moustache: "grand",
+    top: { kind: "kurta", color: "#f8f3e6", trim: "#ffc23a" },
+    bottom: { kind: "salwar", color: "#e0367a" },
+    shoes: "#b98a2a",
+  },
+  gora: {
+    skin: "wheat",
+    face: "long",
+    hair: "#a8743f",
+    style: "crop",
+    hat: { kind: "helmet", color: "#fffaf0", trim: "#c9284f" },
+    top: { kind: "jacket", color: "#c9284f", trim: "#fffaf0" },
+    bottom: { kind: "trousers", color: "#fffaf0" },
+    shoes: "#241826",
+  },
+  sadhu: {
+    skin: "brown",
+    face: "long",
+    hair: "#4a3a34",
+    style: "bun",
+    beard: true,
+    glasses: true,
+    top: { kind: "vest", color: "#ff9d2a", trim: "#ffd76a" },
+    bottom: { kind: "dhoti", color: "#ff9d2a" },
+    shoes: "#8a5a34",
+  },
+  vipra: {
+    skin: "wheat",
+    face: "round",
+    hair: HAIR,
+    style: "sides",
+    moustache: "neat",
+    top: { kind: "kurta", color: "#fff6e2", trim: "#c9284f" },
+    bottom: { kind: "dhoti", color: "#ffe2a0" },
+    shoes: "#8a5a34",
+  },
+  beta: {
+    skin: "deep",
+    face: "round",
+    hair: HAIR,
+    style: "crop",
+    top: { kind: "vest", color: "#8a9a4a", trim: "#f3e8cf" },
+    bottom: { kind: "dhoti", color: "#f3e8cf" },
+    shoes: "#87553a",
+  },
+  sujan: {
+    skin: "brown",
+    face: "long",
+    hair: "#e8e4da",
+    style: "sides",
+    hat: { kind: "pagdi", color: "#c9284f", trim: "#ffc23a" },
+    moustache: "grand",
+    wrinkles: true,
+    top: { kind: "kurta", color: "#2f4f8f", trim: "#ffc23a" },
+    bottom: { kind: "salwar", color: "#fff6e2" },
+    shoes: "#6b4327",
+  },
+  kisan: {
+    skin: "brown",
+    face: "long",
+    hair: "#e8e4da",
+    style: "sides",
+    hat: { kind: "pagdi", color: "#c9b79c", trim: "#8a7a62" },
+    moustache: "grand",
+    wrinkles: true,
+    top: { kind: "vest", color: "#8a7a62", trim: "#e8dcc0" },
+    bottom: { kind: "dhoti", color: "#e8dcc0" },
+    shoes: "#6b4327",
+  },
+  dandy: {
+    skin: "wheat",
+    face: "long",
+    hair: HAIR,
+    style: "quiff",
+    glasses: true,
+    top: { kind: "blazer", color: "#7b3fb5", trim: "#ffd76a" },
+    bottom: { kind: "trousers", color: "#efe2c4" },
+    shoes: "#241826",
+  },
+  shrikanth: {
+    skin: "wheat",
+    face: "long",
+    hair: HAIR,
+    style: "crop",
+    glasses: true,
+    moustache: "neat",
+    top: { kind: "kurta", color: "#3f7f6f", trim: "#ffd76a" },
+    bottom: { kind: "dhoti", color: "#fff6e2" },
+    shoes: "#6b4327",
+  },
+  kailash: {
+    skin: "wheat",
+    face: "long",
+    hair: HAIR,
+    style: "quiff",
+    top: { kind: "shirt", color: "#8fc3f5", trim: "#fff6e2" },
+    bottom: { kind: "trousers", color: "#efe2c4" },
     shoes: "#6b4327",
   },
 } satisfies Record<string, Look>;
@@ -430,6 +676,179 @@ export const FILM_THINGS = {
       path("M46 20 H94 L84 62 H56 Z", "#c0562f") +
       line("M80 130 C130 120 140 170 130 210", DARK, 8),
   ),
+  chessboard: {
+    width: 460,
+    height: 250,
+    pin: [230, 240],
+    body:
+      path("M70 110 H390 L450 236 H10 Z", "#6d4426") +
+      repeat(4, (row) =>
+        repeat(8, (i) => {
+          const [near, far] = [row + 1, row].map((r) => ({
+            y: 118 + r * 27,
+            left: 74 - r * 13,
+            step: (312 + r * 26) / 8,
+          }));
+          return path(
+            `M${far.left + i * far.step} ${far.y} h${far.step} L${near.left + (i + 1) * near.step} ${near.y} h${-near.step} Z`,
+            (row + i) % 2 ? "#8a3a2a" : "#ffe2a0",
+          );
+        }),
+      ) +
+      repeat(5, (i) => {
+        const [x, y] = [
+          [120, 150],
+          [190, 128],
+          [250, 176],
+          [318, 134],
+          [350, 190],
+        ][i];
+        const color = i % 2 ? "#fff6e2" : "#e0367a";
+        return (
+          path(
+            `M${x - 20} ${y} L${x - 9} ${y - 46} H${x + 9} L${x + 20} ${y} Z`,
+            color,
+          ) + oval(x, y - 58, 15, 15, color)
+        );
+      }),
+  },
+  vazir: {
+    width: 150,
+    height: 270,
+    pin: [75, 262],
+    body:
+      path(
+        "M12 262 C16 220 44 216 50 190 L58 110 H92 L100 190 C106 216 134 220 138 262 Z",
+        "#e0367a",
+      ) +
+      rect(40, 96, 70, 22, "#ffd76a", 8) +
+      path("M38 98 L26 36 L54 62 L75 22 L96 62 L124 36 L112 98 Z", "#e0367a") +
+      oval(75, 20, 13, 13, "#ffd76a") +
+      rect(20, 236, 110, 18, "#ffd76a", 8),
+  },
+  sword: {
+    width: 90,
+    height: 430,
+    pin: [45, 400],
+    body:
+      path("M34 310 C28 200 30 90 66 10 C76 100 70 210 58 310 Z", "#dfe6f2") +
+      line("M46 300 C42 200 46 110 64 40", "#9fb0c9", 6) +
+      rect(8, 304, 76, 20, GOLD, 9) +
+      rect(34, 322, 24, 74, "#8a3a2a", 8) +
+      oval(46, 402, 18, 18, GOLD),
+  },
+  wheat: {
+    width: 250,
+    height: 230,
+    pin: [125, 222],
+    body:
+      sack(125, 222, 1.5, "#e6cfa2") +
+      oval(125, 34, 52, 20, HAY) +
+      repeat(5, (i) => oval(92 + i * 17, 28 + (i % 2) * 8, 7, 10, "#c98f2c")),
+  },
+  ledger: hang(
+    300,
+    220,
+    rect(10, 14, 280, 196, "#a81f2a", 12) +
+      rect(24, 30, 252, 164, "#fff0d2", 6) +
+      line("M150 30 V194", "#a81f2a55", 5) +
+      repeat(5, (i) =>
+        line(`M42 ${56 + i * 27} h84 M168 ${56 + i * 27} h84`, "#2b235066", 6),
+      ) +
+      line("M10 112 H290", "#ffd76a", 8),
+  ),
+  notice: hang(
+    320,
+    400,
+    path("M8 12 L314 6 L308 392 L14 396 Z", "#fff6e2") +
+      rect(36, 40, 246, 52, DARK, 4) +
+      line("M58 66 H258", "#fff6e2", 12) +
+      rect(36, 112, 110, 120, "#c9b79c", 4) +
+      oval(91, 160, 26, 30, "#8a7a62") +
+      path("M50 232 C54 190 128 190 132 232 Z", "#8a7a62") +
+      repeat(4, (i) => line(`M168 ${126 + i * 32} h110`, "#2b235077", 8)) +
+      repeat(4, (i) =>
+        line(`M40 ${266 + i * 32} h${i === 3 ? 140 : 238}`, "#2b235077", 8),
+      ),
+  ),
+  ghee: hang(
+    230,
+    230,
+    path(
+      "M40 70 H190 C240 120 226 222 160 222 H70 C4 222 -10 120 40 70 Z",
+      "#c0562f",
+    ) +
+      oval(115, 66, 82, 26, "#8f3a20") +
+      oval(115, 70, 62, 17, "#ffe08a") +
+      rect(30, 126, 170, 14, "#ffd76a", 6),
+  ),
+  khadau: {
+    width: 230,
+    height: 120,
+    pin: [115, 60],
+    body:
+      path(
+        "M14 44 C30 16 90 34 130 28 C180 20 222 26 220 48 C216 70 170 62 130 66 C80 72 22 74 14 44 Z",
+        "#a8683a",
+      ) +
+      rect(52, 62, 26, 38, "#7c4a2a", 5) +
+      rect(156, 58, 26, 38, "#7c4a2a", 5) +
+      rect(170, 4, 12, 30, "#7c4a2a", 5) +
+      oval(176, 8, 15, 11, GOLD),
+  },
+  danda: {
+    width: 70,
+    height: 380,
+    pin: [35, 340],
+    body:
+      path("M20 14 C24 4 48 4 50 14 L46 366 H26 Z", "#c98348") +
+      line("M30 40 V340", "#ffffff44", 6) +
+      repeat(4, (i) => line(`M27 ${290 + i * 18} H46`, "#e0367a", 8)),
+  },
+  gulli: {
+    width: 170,
+    height: 70,
+    pin: [85, 35],
+    body:
+      path("M6 35 L44 12 H126 L164 35 L126 58 H44 Z", "#ffc23a") +
+      line("M48 26 H122", "#ffffff77", 7),
+  },
+  snake: {
+    width: 330,
+    height: 330,
+    pin: [165, 318],
+    body:
+      line(
+        "M40 292 C120 330 280 320 288 270 C292 226 90 262 92 210 C94 164 190 190 186 120",
+        "#24513a",
+        36,
+      ) +
+      line(
+        "M40 292 C120 330 280 320 288 270 C292 226 90 262 92 210 C94 164 190 190 186 120",
+        "#7ab648",
+        12,
+      ) +
+      path(
+        "M186 10 C250 20 262 90 208 142 H164 C110 90 122 20 186 10 Z",
+        "#2f7a4f",
+      ) +
+      oval(164, 62, 10, 13, GOLD) +
+      oval(208, 62, 10, 13, GOLD) +
+      line("M186 96 V126 l-12 18 M186 126 l12 18", "#ff4b3a", 6),
+  },
+  coat: {
+    width: 260,
+    height: 300,
+    pin: [130, 20],
+    body:
+      path(
+        "M90 14 H170 L250 70 L226 170 L198 150 L204 290 H56 L62 150 L34 170 L10 70 Z",
+        "#3f6b52",
+      ) +
+      path("M100 14 L130 110 L160 14 Z", "#fff6e2") +
+      line("M130 110 V284", "#00000033", 6) +
+      repeat(3, (i) => oval(146, 150 + i * 44, 7, 7, GOLD)),
+  },
 } satisfies Record<string, Cutout>;
 
 export type FilmThing = keyof typeof FILM_THINGS;

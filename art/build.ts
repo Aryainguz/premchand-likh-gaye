@@ -7,8 +7,9 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import sharp from "sharp";
+import { dressed, MUNSHI } from "./munshi";
 import { grainTile, paper, SCALE, stack } from "./paper";
-import { arm, body, head, type Look, ox, PEOPLE } from "./people";
+import { arm, body, head, LATECOMERS, type Look, ox, PEOPLE } from "./people";
 import { APRON, COVER, CROWD, PLACE_ART, SIGN, TORAN } from "./places";
 import { PROP_ART } from "./props";
 import { CURTAIN_ART, SITE_ART } from "./site";
@@ -31,11 +32,12 @@ const cutouts: Record<string, Cutout> = {
   crowd: CROWD,
   sign: SIGN,
 };
-for (const [who, look] of Object.entries<Look>(PEOPLE)) {
+const cast = (who: string, look: Look) => {
   cutouts[`${who}-head`] = head(look);
   cutouts[`${who}-body`] = body(look);
   cutouts[`${who}-arm`] = arm(look);
-}
+};
+for (const [who, look] of Object.entries<Look>(PEOPLE)) cast(who, look);
 const oxen = {
   heera: ox("#f0e6d6", "#c9b79c", "#e5432f"),
   moti: ox("#b5744a", "#8a5433", "#4a5fd0"),
@@ -45,6 +47,9 @@ for (const [name, art] of Object.entries(oxen)) {
   cutouts[`${name}-body`] = art.body;
 }
 for (const [id, cut] of Object.entries(PROP_ART)) cutouts[`prop-${id}`] = cut;
+for (const [who, look] of Object.entries<Look>(LATECOMERS)) cast(who, look);
+cast("munshi", MUNSHI);
+cutouts["munshi-body"] = dressed(cutouts["munshi-body"]);
 
 const kit: Record<string, Entry> = {};
 

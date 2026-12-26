@@ -98,117 +98,67 @@ async function save(
   );
 }
 
-/** The first letter anyone sees: a postcard with a microphone for a stamp. */
-function postcard(ctx: Canvas2D) {
-  const [w, h] = [580, 286];
-  at(ctx, { x: W / 2, y: 448, rotate: -2 }, () => {
-    ctx.translate(-w / 2, -h / 2);
-    ctx.save();
-    ctx.shadowColor = "#120e3c66";
-    ctx.shadowBlur = 26;
-    ctx.shadowOffsetY = 12;
-    ctx.fillStyle = "#fff6dd";
-    ctx.beginPath();
-    ctx.roundRect(-4, -4, w + 8, h + 8, 12);
-    ctx.fill();
-    ctx.restore();
-    ctx.beginPath();
-    ctx.roundRect(0, 0, w, h, 9);
-    ctx.fillStyle = "#ffe3a3";
-    ctx.fill();
-    texture(ctx, w, h);
-
-    ctx.strokeStyle = "#2b2a8655";
-    ctx.lineWidth = 2;
-    for (const y of [122, 176, 230]) {
-      ctx.beginPath();
-      ctx.moveTo(30, y);
-      ctx.lineTo(396, y);
-      ctx.stroke();
-    }
-    const hand = "400 34px Kalam";
-    const blue = "#2b2a86";
-    write(ctx, "Dear Munshi ji,", {
-      x: 30,
-      y: 56,
-      font: hand,
-      color: "#a3174f",
-    });
-    write(ctx, "Salary came today,", {
-      x: 30,
-      y: 112,
-      font: hand,
-      color: blue,
-    });
-    write(ctx, "gone by evening.", {
-      x: 30,
-      y: 166,
-      font: hand,
-      color: blue,
-    });
-
-    at(ctx, { x: 488, y: 84, rotate: 4 }, () => {
-      ctx.fillStyle = WHITE;
-      ctx.fillRect(-58, -64, 116, 128);
-      ctx.fillStyle = "#ff7a1a";
-      ctx.fillRect(-48, -54, 96, 108);
-      ctx.fillStyle = GOLD;
-      ctx.beginPath();
-      ctx.arc(0, 0, 39, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = INK;
-      ctx.beginPath();
-      ctx.roundRect(-10, -27, 20, 34, 10);
-      ctx.fill();
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 4;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.arc(0, -4, 18, 0.1 * Math.PI, 0.9 * Math.PI);
-      ctx.moveTo(0, 14);
-      ctx.lineTo(0, 24);
-      ctx.stroke();
-    });
-    ctx.fillStyle = "#e0367a";
-    ctx.beginPath();
-    ctx.roundRect(420, 212, 136, 48, 9);
-    ctx.fill();
-    ctx.textAlign = "center";
-    write(ctx, "Post the letter", {
-      x: 488,
-      y: 244,
-      font: "700 19px Anek",
-      color: WHITE,
-    });
-  });
-}
-
+/** Munshi ji in front of the sun, and a letter for him. */
 const home = (ctx: Canvas2D) => {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
   sky.addColorStop(0.4, "#b7c1ff");
   sky.addColorStop(0.9, "#ffd9b0");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
-  ctx.drawImage(sun, W / 2 - 430, 215, 860, 860);
-  ctx.drawImage(disc, W / 2 - 300, 345, 600, 600);
+  ctx.drawImage(sun, 480, 120, 860, 860);
+  ctx.drawImage(disc, 610, 250, 600, 600);
   ctx.drawImage(hills, 0, 520, W, W * (372 / 2452));
   garland(ctx, 54);
-  stand(ctx, 618, [
-    { who: "woman", x: 92, scale: 0.4 },
-    { who: "halku", x: 236, scale: 0.4 },
-    { who: "kaki", x: 964, scale: 0.4, mood: "calm" },
-    { who: "hamid", x: 1112, scale: 0.35 },
+  stand(ctx, 626, [{ who: "munshi", x: 850, scale: 0.62 }]);
+  stand(ctx, 624, [
+    { who: "halku", x: 1012, scale: 0.42, mood: "calm" },
+    { who: "hamid", x: 1128, scale: 0.36 },
   ]);
-  postcard(ctx);
-  ctx.textAlign = "center";
-  const font = "400 72px Rozha";
-  write(ctx, "आज जो आपके साथ हुआ,", { x: W / 2, y: 132, font, color: INK });
-  write(ctx, "प्रेमचंद पहले ही लिख गए।", { x: W / 2, y: 216, font, color: INK });
-  write(ctx, "Whatever happened to you today, Premchand already wrote it.", {
-    x: W / 2,
-    y: 262,
-    font: "600 26px Anek",
+
+  const x = 60;
+  const font = "400 66px Rozha";
+  write(ctx, "मुंशी जी से कहिए।", { x, y: 160, font, color: INK });
+  write(ctx, "वो पहले ही लिख गए।", { x, y: 242, font, color: INK });
+  write(ctx, "Tell Munshi ji about your day.", {
+    x,
+    y: 300,
+    font: "700 33px Anek",
     color: INK,
+  });
+  write(ctx, "Premchand already wrote it.", {
+    x,
+    y: 342,
+    font: "700 33px Anek",
+    color: INK,
+  });
+
+  // X writes the page's title over the bottom left corner, so that stays empty.
+  at(ctx, { x, y: 386, rotate: -1.5 }, () => {
+    ctx.save();
+    ctx.shadowColor = "#120e3c55";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 9;
+    ctx.fillStyle = "#ffe3a3";
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 500, 124, 10);
+    ctx.fill();
+    ctx.restore();
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 500, 124, 10);
+    texture(ctx, 500, 124);
+    const hand = "400 31px Kalam";
+    write(ctx, "Dear Munshi ji,", {
+      x: 26,
+      y: 50,
+      font: hand,
+      color: "#a3174f",
+    });
+    write(ctx, "my salary came, and it is gone.", {
+      x: 26,
+      y: 96,
+      font: hand,
+      color: "#2b2a86",
+    });
   });
 };
 
@@ -274,6 +224,45 @@ const CARDS: Record<
       { who: "algu", scale: 0.6, mood: "calm" },
       { who: "jumman", scale: 0.6, mood: "calm" },
     ],
+  },
+  shatranj: {
+    wall: "#7c2f38",
+    letters: WHITE,
+    people: [
+      { who: "mirza", scale: 0.6, mood: "angry" },
+      { who: "mir", scale: 0.6, mood: "proud" },
+    ],
+  },
+  gehun: {
+    wall: "#e9b44c",
+    letters: INK,
+    people: [{ who: "shankar", scale: 0.66, mood: "sad" }],
+  },
+  pariksha: {
+    wall: "#2f4f8f",
+    letters: WHITE,
+    people: [{ who: "jankinath", scale: 0.66 }],
+  },
+  beti: {
+    wall: "#b3213f",
+    letters: WHITE,
+    people: [
+      { who: "anandi", scale: 0.6, mood: "calm" },
+      { who: "lalbihari", scale: 0.6, mood: "sad" },
+    ],
+  },
+  gulli: {
+    wall: "#8fc06a",
+    letters: INK,
+    people: [
+      { who: "babu", scale: 0.56, mood: "worried" },
+      { who: "champion", scale: 0.62 },
+    ],
+  },
+  mantra: {
+    wall: "#28406b",
+    letters: WHITE,
+    people: [{ who: "bhagat", scale: 0.66, mood: "calm" }],
   },
 };
 

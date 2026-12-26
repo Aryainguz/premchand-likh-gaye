@@ -29,6 +29,21 @@
     "height": 301,
     "pin": [127.3, 250.7]
   },
+  "anandi-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "anandi-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "anandi-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
   "apron": {
     "width": 955,
     "height": 501,
@@ -45,6 +60,21 @@
     "pin": [137.3, 377.3]
   },
   "babu-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "bhagat-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "bhagat-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "bhagat-head": {
     "width": 255,
     "height": 301,
     "pin": [127.3, 250.7]
@@ -75,6 +105,36 @@
     "pin": [137.3, 377.3]
   },
   "boss-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "chaddha-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "chaddha-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "chaddha-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "champion-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "champion-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "champion-head": {
     "width": 255,
     "height": 301,
     "pin": [127.3, 250.7]
@@ -189,6 +249,21 @@
     "height": 301,
     "pin": [127.3, 250.7]
   },
+  "jankinath-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "jankinath-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "jankinath-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
   "jhuri-arm": {
     "width": 95,
     "height": 201,
@@ -249,6 +324,21 @@
     "height": 301,
     "pin": [127.3, 250.7]
   },
+  "lalbihari-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "lalbihari-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "lalbihari-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
   "man-arm": {
     "width": 95,
     "height": 201,
@@ -260,6 +350,36 @@
     "pin": [137.3, 377.3]
   },
   "man-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "mir-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "mir-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "mir-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "mirza-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "mirza-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "mirza-head": {
     "width": 255,
     "height": 301,
     "pin": [127.3, 250.7]
@@ -285,6 +405,21 @@
     "pin": [137.3, 377.3]
   },
   "moti-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "munshi-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "munshi-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "munshi-head": {
     "width": 255,
     "height": 301,
     "pin": [127.3, 250.7]
@@ -455,6 +590,21 @@
     "pin": [137.3, 377.3]
   },
   "rider-head": {
+    "width": 255,
+    "height": 301,
+    "pin": [127.3, 250.7]
+  },
+  "shankar-arm": {
+    "width": 95,
+    "height": 201,
+    "pin": [47.3, 32]
+  },
+  "shankar-body": {
+    "width": 275,
+    "height": 408,
+    "pin": [137.3, 377.3]
+  },
+  "shankar-head": {
     "width": 255,
     "height": 301,
     "pin": [127.3, 250.7]

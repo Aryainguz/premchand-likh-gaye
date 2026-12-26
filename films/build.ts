@@ -21,10 +21,16 @@ import { gather } from "./company";
 import { drawFilm, type Take } from "./projector";
 import type { Recipe } from "./recipe";
 import { badeBhaiSahab } from "./recipes/bade-bhai-sahab";
+import { badeGharKiBeti } from "./recipes/bade-ghar-ki-beti";
 import { doBailonKiKatha } from "./recipes/do-bailon-ki-katha";
+import { gulliDanda } from "./recipes/gulli-danda";
+import { mantra } from "./recipes/mantra";
 import { namakKaDaroga } from "./recipes/namak-ka-daroga";
 import { nasha } from "./recipes/nasha";
 import { panchParmeshwar } from "./recipes/panch-parmeshwar";
+import { pariksha } from "./recipes/pariksha";
+import { sawaSerGehun } from "./recipes/sawa-ser-gehun";
+import { shatranjKeKhiladi } from "./recipes/shatranj-ke-khiladi";
 
 const RECIPES = [
   badeBhaiSahab,
@@ -32,6 +38,12 @@ const RECIPES = [
   doBailonKiKatha,
   nasha,
   panchParmeshwar,
+  shatranjKeKhiladi,
+  sawaSerGehun,
+  pariksha,
+  badeGharKiBeti,
+  gulliDanda,
+  mantra,
 ];
 const RATE = 44_100;
 const SIZE = { width: 720, height: 1280 };

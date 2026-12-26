@@ -16,9 +16,19 @@ export type StoryRole =
   | "jumman"
   | "jhuri"
   | "heera"
-  | "moti";
+  | "moti"
+  | "mirza"
+  | "mir"
+  | "shankar"
+  | "jankinath"
+  | "anandi"
+  | "lalbihari"
+  | "champion"
+  | "bhagat"
+  | "chaddha";
 
-export type Puppet = Role | StoryRole;
+/** `munshi` is Premchand himself, who answers the letters. */
+export type Puppet = Role | StoryRole | "munshi";
 export type PieceName = keyof typeof manifest;
 
 /** Pieces are saved at two thirds of their size on the 1080x1920 stage. */
