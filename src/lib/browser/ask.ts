@@ -73,7 +73,12 @@ async function* post<Event extends { type: string }>(
  * his voice, as base64 MP3, comes a moment later.
  */
 export async function askMunshi(
-  message: { words: string; past: Turn[]; heard: StoryId[] },
+  message: {
+    words: string;
+    past: Turn[];
+    heard: StoryId[];
+    asking?: StoryId;
+  },
   signal: AbortSignal,
   onAnswer: (answer: Answer) => void,
 ) {

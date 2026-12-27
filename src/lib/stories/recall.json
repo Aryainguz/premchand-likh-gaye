@@ -1,0 +1,100 @@
+{
+  "poos": {
+    "hi": "हल्कू याद है, \"पूस की रात\" वाला? सुबह सारा खेत चौपट पड़ा था, फिर भी वह ख़ुश था। बताइए, क्यों?",
+    "en": "Remember Halku, from “Poos Ki Raat”? In the morning his whole field lay ruined, and still he was glad. Tell me, why?",
+    "truth": "अब उसे ठंडी रात में खेत पर सोना नहीं पड़ेगा",
+    "hint": "सोचिए, अगली पूस की रात को उसे अब क्या नहीं करना पड़ेगा।",
+    "thought": "कभी-कभी आदमी इतना थक जाता है कि नुक़सान भी आराम जैसा लगता है। ऐसे में डाँट नहीं, थोड़ा सहारा चाहिए।"
+  },
+  "idgah": {
+    "hi": "\"ईदगाह\" का हामिद याद है? मेले में सबने खिलौने लिए, और उसने चिमटा। बताइए, चिमटा ही क्यों?",
+    "en": "Remember Hamid, from “Idgah”? At the fair everybody bought toys, and he bought a pair of tongs. Tell me, why tongs?",
+    "truth": "रोटी सेंकते समय उसकी दादी की उँगलियाँ जल जाती थीं",
+    "hint": "सोचिए, घर पर दादी रोज़ रोटी कैसे सेंकती थीं।",
+    "thought": "जो अपनी ख़ुशी के बीच किसी और की तकलीफ़ याद रखे, वही सच में बड़ा है।"
+  },
+  "kaki": {
+    "hi": "\"बूढ़ी काकी\" याद हैं? पूरी दावत में उन्हें किसी ने नहीं पूछा। फिर रात को उनके लिए पूरियाँ छिपाकर कौन लाया?",
+    "en": "Remember “Boodhi Kaki”, the old aunt? At the whole feast nobody asked after her. Then who hid some puris and brought them to her that night?",
+    "truth": "घर की छोटी बच्ची लाड़ली, अपने हिस्से की पूरियाँ लेकर",
+    "hint": "वह उसी घर की सबसे छोटी सदस्य थी, और उसने अपना हिस्सा नहीं खाया था।",
+    "thought": "कोई एक इंसान भी याद रख ले, तो अकेलापन आधा हो जाता है।"
+  },
+  "bhai": {
+    "hi": "\"बड़े भाई साहब\" याद हैं, जो खेलने पर लंबा भाषण देते थे? आख़िर में कटी पतंग देखकर उन्होंने ख़ुद क्या किया?",
+    "en": "Remember “Bade Bhai Sahab”, who gave long lectures against playing? When a loose kite came by at the end, what did he do himself?",
+    "truth": "उछलकर पतंग की डोर पकड़ ली और ख़ुद हॉस्टल की तरफ़ दौड़ पड़े",
+    "hint": "भाषण अपनी जगह, पर उनके अंदर भी एक बच्चा था, और वे लंबे भी थे।",
+    "thought": "सबसे सख़्त दिखने वाले के अंदर भी एक बच्चा रहता है।"
+  },
+  "daroga": {
+    "hi": "\"नमक का दारोग़ा\" के वंशीधर याद हैं? ईमानदारी में नौकरी चली गई। फिर एक दिन अलोपीदीन उनके घर आए। बताइए, क्यों?",
+    "en": "Remember Vanshidhar, from “Namak Ka Daroga”? Honesty cost him his job. Then one day Alopidin came to his house. Tell me, why?",
+    "truth": "उन्हें नौकरी देने, अपनी सारी जायदाद का मैनेजर बनाने, क्योंकि ऐसा ही ईमानदार आदमी चाहिए था",
+    "hint": "इस बार वे रिश्वत लेकर नहीं आए थे, एक काग़ज़ लेकर आए थे।",
+    "thought": "जिस ईमानदारी से आज नुक़सान होता है, उसी पर लोग कल भरोसा करते हैं।"
+  },
+  "bail": {
+    "hi": "\"दो बैलों की कथा\" के हीरा और मोती याद हैं? मोती अकेला भाग सकता था, फिर भी रुक गया। बताइए, क्यों?",
+    "en": "Remember Heera and Moti, from “Do Bailon Ki Katha”? Moti could have run away alone, and still he stayed. Tell me, why?",
+    "truth": "वह अपने दोस्त हीरा को छोड़कर नहीं जाना चाहता था",
+    "hint": "मोती के रुकने की वजह रस्सी नहीं थी, हीरा था।",
+    "thought": "मुश्किल में जो साथ रुक जाए, वही दोस्त है।"
+  },
+  "nasha": {
+    "hi": "\"नशा\" याद है? एक ग़रीब क्लर्क का बेटा दो दिन रईस बना रहा। बताइए, उसका नशा कहाँ और कैसे उतरा?",
+    "en": "Remember “Nasha”? A poor clerk’s son played the rich man for two days. Tell me, where and how did he come down to earth?",
+    "truth": "भीड़ भरी रेल में उसने एक ग़रीब मुसाफ़िर को तमाचा मारा और सबने उसे डाँटा",
+    "hint": "वह घर लौट रहा था, डिब्बे में बहुत भीड़ थी, और एक मुसाफ़िर की गठरी उससे टकराई।",
+    "thought": "दूसरों की शान उधार लेकर पहनो, तो अपना ही चेहरा छिप जाता है।"
+  },
+  "panch": {
+    "hi": "\"पंच परमेश्वर\" का जुम्मन याद है? अलगू से बदला लेने का मौक़ा उसके हाथ में था। पंच बनकर उसने क्या किया?",
+    "en": "Remember Jumman, from “Panch Parmeshwar”? He had his chance to take revenge on Algu. What did he do once he was the judge?",
+    "truth": "बदला भूलकर सच का साथ दिया और अलगू के हक़ में फ़ैसला सुनाया",
+    "hint": "पंच की कुर्सी पर बैठते ही उसके मन से बदले की बात उतर गई।",
+    "thought": "ज़िम्मेदारी हाथ में आए, तो ग़ुस्सा छोटा और सच बड़ा हो जाता है।"
+  },
+  "shatranj": {
+    "hi": "\"शतरंज के खिलाड़ी\" याद हैं? नवाब के लिए दोनों ने तलवार नहीं उठाई। फिर उनकी तलवारें किस बात पर निकलीं?",
+    "en": "Remember “Shatranj Ke Khiladi”, the two chess players? They did not draw a sword for their king. Then what did they draw their swords over?",
+    "truth": "शतरंज की एक चाल के झगड़े पर",
+    "hint": "वजह कोई सल्तनत नहीं थी, वह तो उनके बीच बिछी बिसात पर थी।",
+    "thought": "ज़रूरी बात छूट जाए और छोटी बात पर लड़ाई हो, यह हम सबके साथ होता है।"
+  },
+  "gehun": {
+    "hi": "\"सवा सेर गेहूँ\" का शंकर याद है? बीस साल की ग़ुलामी में भी क़र्ज़ नहीं उतरा। उसके बाद वह क़र्ज़ किसके सिर आया?",
+    "en": "Remember Shankar, from “Sawa Ser Gehun”? Twenty years of bonded work did not clear his debt. Who had to carry it after him?",
+    "truth": "उसके बेटे के सिर",
+    "hint": "ऐसा क़र्ज़ आदमी के साथ नहीं जाता, उसके घर में ही रह जाता है।",
+    "thought": "छोटा सा क़र्ज़ भी, हिसाब साफ़ न हो, तो घर भर की ज़िंदगी खा जाता है।"
+  },
+  "pariksha": {
+    "hi": "\"परीक्षा\" याद है? सैकड़ों उम्मीदवार थे, और चुना गया जानकीनाथ। उसने ऐसा क्या किया था जो बाक़ी किसी ने नहीं किया?",
+    "en": "Remember “Pariksha”? There were hundreds of candidates, and Jankinath was chosen. What had he done that nobody else did?",
+    "truth": "कीचड़ में उतरकर एक किसान की फँसी हुई गाड़ी निकाली",
+    "hint": "नाले के पास एक किसान खड़ा था, और सब देखकर आगे निकल गए थे।",
+    "thought": "असली इम्तिहान वही है जो तब हो, जब आपको पता भी न हो कि कोई देख रहा है।"
+  },
+  "beti": {
+    "hi": "\"बड़े घर की बेटी\" की आनंदी याद है? जिस देवर ने उसे मारा था, वह घर छोड़कर जाने लगा। तब आनंदी ने क्या किया?",
+    "en": "Remember Anandi, from “Bade Ghar Ki Beti”? The brother-in-law who had hit her was leaving home. What did Anandi do then?",
+    "truth": "उसका हाथ पकड़कर रोक लिया और घर को टूटने से बचा लिया",
+    "hint": "वह दरवाज़े तक जा चुका था, और आनंदी उसके पीछे आई।",
+    "thought": "झगड़ा जीतने से बड़ा काम है, घर को जोड़े रखना।"
+  },
+  "gulli": {
+    "hi": "\"गुल्ली-डंडा\" का गया याद है? साहब बेईमानी करते रहे और वह चुप रहा। अगले दिन साहब को क्या समझ आया?",
+    "en": "Remember Gaya, from “Gulli Danda”? The sahib kept cheating, and he said nothing. What did the sahib understand the next day?",
+    "truth": "गया असल में खेल नहीं रहा था, दया करके उन्हें खेला रहा था और जीतने दे रहा था",
+    "hint": "अगले दिन उन्होंने गया को दूसरों के साथ, पूरे दम से खेलते देखा।",
+    "thought": "ओहदा बीच में आ जाए, तो दोस्त भी अदब करने लगता है, और दोस्ती चुप हो जाती है।"
+  },
+  "mantra": {
+    "hi": "\"मंत्र\" के भगत याद हैं? जिस डॉक्टर ने उनके बीमार बेटे को नहीं देखा, उसी के बेटे को साँप ने काट लिया। भगत ने क्या किया?",
+    "en": "Remember Bhagat, from “Mantra”? The doctor who would not see his sick son had a son of his own, bitten by a snake. What did Bhagat do?",
+    "truth": "आधी रात को पैदल गए, मंत्र पढ़कर लड़के को बचाया और कुछ लिए बिना लौट गए",
+    "hint": "पहले भगत ने मना कर दिया, पर उस रात उन्हें नींद नहीं आई।",
+    "thought": "जिसने दुख दिया, उसका भी भला कर देना कमज़ोरी नहीं, सबसे बड़ी ताक़त है।"
+  }
+}

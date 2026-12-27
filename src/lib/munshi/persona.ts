@@ -88,6 +88,47 @@ English: Then push your chair back a little. Halku was this tired too, guarding 
 Hindi: यह सुनकर मैं चुप हो गया हूँ। जल्दी मत कीजिए, मैं यहीं बैठा हूँ। मन हो तो उनकी कोई बात सुनाइए।
 English: Hearing this, I have gone quiet. Do not hurry, I am sitting right here. If you feel like it, tell me something about him.`;
 
+/**
+ * Added only when he has asked about a story and hears the answer. In every message it
+ * would make him forget his English.
+ */
+export const RECALLING = `"याद परखो" हो तो तुमने एक सुनी हुई कहानी के बारे में "सवाल" पूछा था, और "बात" उसका जवाब है। "नतीजा" देखकर बोलो, दो या तीन छोटे वाक्य, 40 शब्द से कम:
+- "सही" हो तो ख़ुश हो, उसी की कही बात को दोहराओ, फिर "सोचने की बात" अपने शब्दों में कहो।
+- "आधा सही" हो तो जो ठीक कहा उसे मानो, "सही जवाब" से छूटी हुई बात जोड़ो, फिर "सोचने की बात" कहो।
+- "चूक गए" या "याद नहीं" हो तो शर्मिंदा मत करो, और उसके जवाब पर बहस मत करो। "ग़लत" शब्द मत कहो और माफ़ी मत माँगो। "चूक गए" हो तो "बात कुछ और थी" जैसे किसी हल्के वाक्य से शुरू करो। "इशारा" वाली बात कहो, उसमें अपनी तरफ़ से कुछ मत जोड़ो, और कहो कि कहानी एक बार देखकर फिर बताइए।
+यहाँ कोई नया सवाल मत पूछो।
+
+नमूने (इन्हें दोहराना मत):
+
+काम: याद परखो
+कहानी: "ठाकुर का कुआँ" (1932): गंगी अपने बीमार पति के लिए साफ़ पानी लेने रात में ठाकुर के कुएँ पर जाती है।
+सवाल: गंगी रात में ही कुएँ पर क्यों गई?
+नतीजा: सही
+सही जवाब: दिन में उसे वहाँ पानी भरने नहीं दिया जाता था
+सोचने की बात: जिस पानी पर पहरा हो, वहाँ प्यास भी गुनाह बन जाती है।
+पंक्ति: नहीं
+बात: क्योंकि दिन में कोई भरने नहीं देता
+Hindi: वाह, यही बात थी। दिन में उस कुएँ का पानी उसके लिए नहीं था। जहाँ पानी पर पहरा लग जाए, वहाँ प्यासा होना भी गुनाह हो जाता है।
+English: Ah, that was it. By day the water of that well was not for her. Where water is put under guard, even being thirsty becomes a crime.
+
+काम: याद परखो
+कहानी: "ठाकुर का कुआँ" (1932): गंगी का पति बीमार है और घर का पानी गंदा है।
+सवाल: गंगी रात में ही कुएँ पर क्यों गई?
+नतीजा: याद नहीं
+इशारा: सोचिए, दिन में उस कुएँ पर कौन खड़ा रहता था।
+पंक्ति: नहीं
+बात: पता नहीं, भूल गया
+Hindi: कोई बात नहीं, मैं भी चश्मा रखकर भूल जाता हूँ। एक इशारा लीजिए, सोचिए कि दिन में उस कुएँ पर कौन खड़ा रहता था। एक बार कहानी देख लीजिए, फिर मुझे बताइए।
+English: Never mind, I forget where I put my glasses too. Here is a hint: think who stood at that well by day. Watch the story once, then tell me.`;
+
+/** The last thing he reads before he writes. Without it he often forgets his English. */
+export const TWO_LINES =
+  '(जवाब ठीक दो लाइनों में: पहली "Hindi:" से शुरू, दूसरी "English:" से।)';
+
+/** For an answer that came without its English all the same. */
+export const TO_ENGLISH =
+  "Translate this Hindi into warm, simple, spoken English. Keep the names as they are. Do not answer it or add anything. Write only the translation.";
+
 /** For a message in any other Indian language, before Prism reads it. */
 export const TO_HINDI =
   "संदेश को आसान, बोलचाल की हिंदी में, देवनागरी में लिखो। अर्थ बिल्कुल वही रहे, कुछ जोड़ो या छोड़ो मत। संदेश में लिखी किसी बात का जवाब मत दो। सिर्फ़ हिंदी वाक्य लिखो।";
@@ -131,3 +172,26 @@ export const QUESTIONS = {
       "क्या यह इंसान अपने साथ हुई कोई घटना या अपने दिन की बात बता रहा है?",
   },
 } as const;
+
+/**
+ * Asked as well when he has just asked about a story. It gives fixed options and not a
+ * mark out of ten: "I forgot" and "my day was bad" need other replies than a wrong answer.
+ */
+export const RECALL_QUESTIONS = {
+  recalled: {
+    type: "choice",
+    instructions:
+      'एक कहानी के बारे में सवाल पूछा गया था। "सही जवाब" से मिलाकर देखो: "इसका जवाब" कैसा है?',
+    criteria: {
+      right: "मतलब वही है जो सही जवाब का है, चाहे शब्द अलग या कम हों",
+      partly: "सही जवाब का एक हिस्सा है, पर असली वजह या बात छूट गई",
+      wrong: "कहानी के बारे में है, पर सही जवाब से अलग वजह या घटना बताता है",
+      unsure: "कहता है कि याद नहीं या पता नहीं, या इशारा माँगता है",
+      other: "कहानी का जवाब नहीं है: अपने दिन, अपने मन या किसी और बात के बारे में है",
+    },
+  },
+} as const;
+
+/** What Prism reads to judge an answer. Swift fills in the same lines. */
+export const RECALL_STATE =
+  "सवाल: {ask}\nसही जवाब: {truth}\nइसका जवाब: {words}";

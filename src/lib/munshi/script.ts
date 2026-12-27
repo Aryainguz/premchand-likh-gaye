@@ -1,5 +1,6 @@
 import { STORY_IDS, type StoryId } from "@/lib/stories/catalog";
 import type { Line } from "@/lib/stories/lines";
+import type { Verdict } from "./memory";
 
 /** The shortest and the longest thing one can say to him. */
 export const WORDS_LIMIT = { min: 2, max: 400 } as const;
@@ -23,6 +24,10 @@ export interface Answer {
   line?: Line;
   /** The visitor told him about their day, so a reel can be made of it. */
   happened: boolean;
+  /** He told the story, and did not only mention it. He will ask about it tomorrow. */
+  told: boolean;
+  /** The visitor had just answered his question about the story. */
+  verdict?: Verdict;
 }
 
 /** Why he does not answer. `danger` shows a helpline instead. */
@@ -43,7 +48,7 @@ const tidy = (text: unknown) =>
 /** A message from a request body, or null if there is nothing to answer. */
 export function cleanMessage(body: unknown) {
   if (typeof body !== "object" || body === null) return null;
-  const { words, past, heard } = body as Record<string, unknown>;
+  const { words, past, heard, asking } = body as Record<string, unknown>;
   const said = tidy(words);
   if (said.length < WORDS_LIMIT.min || said.length > WORDS_LIMIT.max)
     return null;
@@ -57,5 +62,10 @@ export function cleanMessage(body: unknown) {
   const stories = (Array.isArray(heard) ? heard : []).filter((id) =>
     KNOWN.has(id),
   ) as StoryId[];
-  return { words: said, past: turns, heard: stories };
+  return {
+    words: said,
+    past: turns,
+    heard: stories,
+    asking: KNOWN.has(asking) ? (asking as StoryId) : undefined,
+  };
 }

@@ -16,14 +16,15 @@ export async function* talk(
   past: Turn[],
   heard: StoryId[],
   signal?: AbortSignal,
+  asking?: StoryId,
 ): AsyncGenerator<TalkEvent> {
   const hindi = await inHindi(words, signal);
-  const hint = await readMessage(hindi, heard, signal);
+  const hint = await readMessage(hindi, heard, signal, asking);
   if (!hint) {
     yield { type: "stop", reason: "danger" };
     return;
   }
-  const { story, line, happened } = hint;
+  const { task, story, line, happened, verdict } = hint;
   const said = await writeAnswer(hindi, hint, past, signal);
   yield {
     type: "answer",
@@ -32,6 +33,8 @@ export async function* talk(
       story,
       line: quotes(said.hindi, line) ? line : undefined,
       happened,
+      told: task === "story" || task === "courage",
+      verdict,
     },
   };
   const audio = await sayAloud(said.hindi, signal);

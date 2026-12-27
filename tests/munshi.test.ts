@@ -105,6 +105,18 @@ describe("what he decides to do", () => {
     expect(hintFrom(odds({ story: 1 }), [...STORY_IDS], 0)?.story).toBeTruthy();
   });
 
+  it("picks any story when none in particular was asked for", () => {
+    // What Prism says to "Tell me a story": a little of everything.
+    const flat = { ...NOWHERE, gulli: 0.15, idgah: 0.12, bail: 0.11 };
+    const told = [0, 0.5, 0.9].map(
+      (chance) =>
+        hintFrom(odds({ story: 1 }, { story: flat }), [], chance)?.story,
+    );
+    expect(new Set(told)).toEqual(new Set(["gulli", "idgah", "bail"]));
+    const friends = { story: { ...NOWHERE, bail: 0.41, gulli: 0.13 } };
+    expect(hintFrom(odds({ story: 1 }, friends), [], 0.99)?.story).toBe("bail");
+  });
+
   it("brings nothing up that does not fit", () => {
     const loose = {
       story: { ...NOWHERE, poos: 0.2 },

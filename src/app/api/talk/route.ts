@@ -8,10 +8,10 @@ export async function POST(request: Request) {
   const message = cleanMessage(await request.json().catch(() => null));
   if (!message) return Response.json({ error: "bad-words" }, { status: 400 });
 
-  const { words, past, heard } = message;
+  const { words, past, heard, asking } = message;
   const allowed = await allow("talk", request);
   return streamEvents(
     request,
-    allowed ? talk(words, past, heard, request.signal) : busy(),
+    allowed ? talk(words, past, heard, request.signal, asking) : busy(),
   );
 }
