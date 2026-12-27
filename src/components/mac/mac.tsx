@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Say } from "@/components/language/say";
 import { SITE_URL } from "@/lib/site";
+import { Book } from "./book";
 import { CopyLine } from "./copy-line";
 import { Desktop } from "./desktop";
 import styles from "./mac.module.css";
@@ -38,64 +39,67 @@ const STEPS: { hi: ReactNode; en: ReactNode }[] = [
 /** Munshi ji as an app: he moves out of the page and onto the visitor's own desktop. */
 export function Mac() {
   return (
-    <section className={styles.mac} id="mac">
-      <div className={styles.words}>
-        <h2>
-          <Say hi="मुंशी जी को घर ले जाइए" en="Take Munshi ji home" />
-        </h2>
-        <p className={styles.lead}>
-          <Say
-            hi="Mac के लिए छोटा सा ऐप। वे आपके Dock पर रहते हैं, आपकी खिड़कियों पर चढ़ते हैं, थके हुए दिन में कुछ अच्छा सुना देते हैं, और अगले दिन लौटकर पूछते हैं कि कहानी याद है या नहीं।"
-            en="A small app for your Mac. He lives on your Dock, climbs onto your windows, says something good on a tired day, and comes back the next day to ask if you remember the story."
-          />
-        </p>
-        <ol className={styles.steps}>
-          {STEPS.map(({ hi, en }, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list
-            <li key={i}>
-              <Say hi={hi} en={en} />
-              {i === 0 && (
-                <CopyLine line={`curl -fsSL ${SITE_URL}/munshi.sh | sh`} />
-              )}
-            </li>
-          ))}
-        </ol>
-        <p className={styles.small}>
-          <a href={GUIDE}>
+    <section id="mac">
+      <Book />
+      <div className={styles.mac}>
+        <div className={styles.words}>
+          <h2>
+            <Say hi="मुंशी जी को घर ले जाइए" en="Take Munshi ji home" />
+          </h2>
+          <p className={styles.lead}>
             <Say
-              hi="अटक गए? पूरा तरीक़ा यहाँ है"
-              en="Stuck? Every step is explained here"
+              hi="Mac के लिए छोटा सा ऐप। वे आपके Dock पर रहते हैं, आपकी खिड़कियों पर चढ़ते हैं, थके हुए दिन में कुछ अच्छा सुना देते हैं, और कहिए तो किताब खोलकर बैठ जाते हैं।"
+              en="A small app for your Mac. He lives on your Dock, climbs onto your windows, says something good on a tired day, and sits down with a book whenever you ask."
             />
-          </a>
-        </p>
-        <p className={styles.small}>
-          <Say
-            hi={
-              <>
-                macOS 14 या नया चाहिए। Terminal पसंद नहीं?{" "}
-                <a href="/download/Munshi-Ji.zip" download>
-                  ऐप डाउनलोड कीजिए
-                </a>
-                , फिर पहली बार System Settings, Privacy & Security में जाकर “Open
-                Anyway” दबाइए। हमारे पास Apple का पैसों वाला खाता नहीं है, इसलिए Mac
-                एक बार पूछता है।
-              </>
-            }
-            en={
-              <>
-                Needs macOS 14 or newer. Not a Terminal person?{" "}
-                <a href="/download/Munshi-Ji.zip" download>
-                  Download the app
-                </a>
-                , then the first time go to System Settings, Privacy & Security
-                and press “Open Anyway”. We have no paid Apple account, so your
-                Mac asks once.
-              </>
-            }
-          />
-        </p>
+          </p>
+          <ol className={styles.steps}>
+            {STEPS.map(({ hi, en }, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list
+              <li key={i}>
+                <Say hi={hi} en={en} />
+                {i === 0 && (
+                  <CopyLine line={`curl -fsSL ${SITE_URL}/munshi.sh | sh`} />
+                )}
+              </li>
+            ))}
+          </ol>
+          <p className={styles.small}>
+            <a href={GUIDE}>
+              <Say
+                hi="अटक गए? पूरा तरीक़ा यहाँ है"
+                en="Stuck? Every step is explained here"
+              />
+            </a>
+          </p>
+          <p className={styles.small}>
+            <Say
+              hi={
+                <>
+                  macOS 14 या नया चाहिए। Terminal पसंद नहीं?{" "}
+                  <a href="/download/Munshi-Ji.zip" download>
+                    ऐप डाउनलोड कीजिए
+                  </a>
+                  , फिर पहली बार System Settings, Privacy & Security में जाकर
+                  “Open Anyway” दबाइए। हमारे पास Apple का पैसों वाला खाता नहीं है,
+                  इसलिए Mac एक बार पूछता है।
+                </>
+              }
+              en={
+                <>
+                  Needs macOS 14 or newer. Not a Terminal person?{" "}
+                  <a href="/download/Munshi-Ji.zip" download>
+                    Download the app
+                  </a>
+                  , then the first time go to System Settings, Privacy &
+                  Security and press “Open Anyway”. We have no paid Apple
+                  account, so your Mac asks once.
+                </>
+              }
+            />
+          </p>
+        </div>
+        <Desktop />
       </div>
-      <Desktop />
     </section>
   );
 }

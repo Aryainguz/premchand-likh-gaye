@@ -1,0 +1,133 @@
+.book {
+  align-items: center;
+  background: url("/site/grain.webp"), var(--mango);
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  padding: clamp(4rem, 10vh, 7rem) var(--edge);
+}
+
+.words h2 {
+  font-size: var(--step-3);
+}
+
+.lead {
+  font-size: clamp(1.15rem, 1rem + 0.55vw, 1.5rem);
+  line-height: 1.45;
+  margin-top: 0.8rem;
+}
+
+.moments {
+  border: 0;
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+  min-width: 0;
+  padding: 0;
+}
+
+.moments legend {
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+  padding: 0;
+}
+
+.moments label {
+  cursor: pointer;
+  display: grid;
+  justify-items: start;
+}
+
+.moments input {
+  height: 1px;
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+}
+
+/* What the visitor says: a speech bubble with its tail towards him. */
+.said {
+  background: var(--white);
+  border-radius: 1.1rem 1.1rem 0.2rem;
+  line-height: 1.4;
+  padding: 0.7rem 1.1rem 0.6rem;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.3s var(--snap);
+}
+
+.moments label:hover .said {
+  transform: translateX(0.3rem);
+}
+
+.moments input:checked + .said {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.moments input:focus-visible + .said {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.then {
+  display: none;
+  line-height: 1.45;
+  padding: 0.55rem 0 0.4rem;
+}
+
+.moments input:checked ~ .then {
+  display: block;
+}
+
+.tomorrow {
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 1.4rem;
+}
+
+.pages {
+  display: grid;
+}
+
+.pages img {
+  grid-area: 1 / 1;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.25s;
+  visibility: hidden;
+  width: 100%;
+}
+
+.book:not(:has(input:checked)) img:first-child,
+.book:has(input[value="opening"]:checked) img[data-moment="opening"],
+.book:has(input[value="english"]:checked) img[data-moment="english"],
+.book:has(input[value="tamil"]:checked) img[data-moment="tamil"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 62rem) {
+  .book {
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The book goes above what he is told, so that a tap changes something in sight. */
+  .words {
+    display: contents;
+  }
+
+  .moments,
+  .tomorrow {
+    order: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .said,
+  .pages img {
+    transition: none;
+  }
+}

@@ -30,8 +30,8 @@ const QUESTIONS: Question[] = [
       "Where do my voice and my letter go?",
     ],
     answer: [
-      "Sarvam AI के पास, ताकि आवाज़ लिखी जा सके और जवाब बन सके। मुंशी जी को बातें बस इसी टैब में याद रहती हैं। कौन सी कहानियाँ सुनीं, सिर्फ़ यह आपके अपने ब्राउज़र में लिखा रहता है, ताकि वे अगले दिन पूछ सकें। हम अपने पास न चिट्ठी रखते हैं, न आवाज़। वीडियो भी आपके ही फ़ोन में बनता है, इसलिए रील सिर्फ़ आपके पास होती है।",
-      "To Sarvam AI, to turn your voice into words and to answer you. Munshi ji remembers the conversation only while this tab is open. Your own browser keeps the names of the stories you heard, so that he can ask about them another day. We keep neither the letter nor the voice. The video is made on your own phone, so the reel exists only with you.",
+      "Sarvam AI के पास, ताकि आवाज़ लिखी जा सके और जवाब बन सके। मुंशी जी को बातें बस इसी टैब में याद रहती हैं। कौन सी कहानियाँ सुनीं, सिर्फ़ यह आपके अपने ब्राउज़र में लिखा रहता है, ताकि वे अगले दिन पूछ सकें। हम अपने पास न चिट्ठी रखते हैं, न आवाज़। वीडियो भी आपके ही फ़ोन में बनता है, इसलिए रील सिर्फ़ आपके पास होती है। Mac ऐप आवाज़ और सवाल सीधे Sarvam को भेजता है। हमारे पास सिर्फ़ एक छोटी लाइन आती है, जैसे “कल इंटरव्यू है, डर लग रहा है”, ताकि सही पन्ना मिल सके। जो बातें वे याद रखते हैं और जहाँ आप रुके थे, वह आपके Mac पर ही रहता है।",
+      "To Sarvam AI, to turn your voice into words and to answer you. Munshi ji remembers the conversation only while this tab is open. Your own browser keeps the names of the stories you heard, so that he can ask about them another day. We keep neither the letter nor the voice. The video is made on your own phone, so the reel exists only with you. The Mac app sends your voice and questions straight to Sarvam. We only get one short line, such as “interview tomorrow, afraid”, to look up the right page. What he remembers about you, and where you stopped reading, stays on your Mac.",
     ],
   },
   {
@@ -40,8 +40,8 @@ const QUESTIONS: Question[] = [
       "Can I write in another language?",
     ],
     answer: [
-      "हाँ। हिंदी, বাংলা, தமிழ், తెలుగు, मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, اردو या English। मुंशी जी सब पढ़ लेते हैं, पर जवाब हिंदी में देते हैं।",
-      "Yes. हिंदी, বাংলা, தமிழ், తెలుగు, मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, اردو or English. Munshi ji reads them all, but he replies in Hindi.",
+      "हाँ। हिंदी, বাংলা, தமிழ், తెలుగు, मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, اردو या English। यहाँ मुंशी जी सब पढ़ लेते हैं और जवाब हिंदी में देते हैं। Mac पर किताब पढ़ते हुए टोकेंगे, तो वे उसी भाषा में बोलकर समझाते हैं (बस اردو अभी नहीं)।",
+      "Yes. हिंदी, বাংলা, தமிழ், తెలుగు, मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, اردو or English. Here Munshi ji reads them all and replies in Hindi. On your Mac, when you stop him while he reads the book, he explains it aloud in the language you asked in (all of these except اردو).",
     ],
   },
   {

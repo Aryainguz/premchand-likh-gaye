@@ -1,22 +1,27 @@
 # प्रेमचंद पहले ही लिख गए
 
-**Munshi ji is an AI companion made of paper. Tell him about your day: Premchand already wrote it.**
+**Tell Munshi ji about your day. He finds the page Premchand wrote about it, opens the book from your
+Mac's Dock, and reads it with you. Stop him whenever you have a doubt. Tomorrow he remembers where you
+left off.**
 
-**Talk to him: [premchand-likh-gaye.vercel.app](https://premchand-likh-gaye.vercel.app)**
+**Meet him: [premchand-likh-gaye.vercel.app](https://premchand-likh-gaye.vercel.app)**, or
+[set him up on your Mac](#set-him-up-step-by-step)
 
-He knows fourteen Premchand stories by heart. Speak or write to him in any of eleven Indian
-languages, or English, and he answers aloud in Hindi: with a story, a little courage on a tired day,
-or a line that Premchand really wrote. Then he makes a reel of it, ready for Instagram.
+![Munshi ji stands on an open book. Somebody told him about an interview tomorrow; he has opened the page about a man who is afraid of his boss, and will ask tomorrow how it went](https://premchand-likh-gaye.vercel.app/readme/book.jpg)
 
-![Munshi ji in front of the sun, answering a letter about a salary that is already gone](https://premchand-likh-gaye.vercel.app/readme/home.jpg)
+Premchand (1880 to 1936) is the writer most Indians meet at school and then never open again. He wrote
+about debt, bad bosses, proud families and cold nights. Munshi ji, a paper puppet, starts from your
+day and not from a list of titles, so that the first page you read is already about you.
 
-- **Talk.** He listens, picks the story that fits, and brings someone from it along.
-- **Remember.** The next day he comes back and asks about the story he left unfinished. Get it right
+- **Read with him** (Mac). 77 complete stories, 313,000 words. He reads aloud and every sentence lights
+  up as he says it. Interrupt him, by voice or in writing, and he explains the page in the language you
+  asked in, then goes on from the same line.
+- **Talk** (Mac and web). He listens, picks the story that fits, and brings someone from it along.
+- **Remember.** Said that you have an interview tomorrow? He asks how it went. He also asks about the story he left unfinished. Get it right
   and he asks again after three days, then seven. Forget, and he gives you a hint.
 - **Make reels.** Your own day with you as a puppet, any answer of his, or any of the fourteen
   story films. Each is a 1080×1920 MP4, made in your browser.
-- **Take him home.** A small Mac app: he lives on your Dock. [Set him up, step by step](#set-him-up-step-by-step).
-- **Read.** Every story in full, with old words explained on a tap.
+- **Read on the web.** Fourteen of the stories in full, with old words explained on a tap.
 
 ![Four frames: a visitor's day, the farmer Halku who had the same night, an answer of Munshi ji's, and the film of Mantra](https://premchand-likh-gaye.vercel.app/readme/reels.jpg)
 
@@ -27,14 +32,14 @@ or a line that Premchand really wrote. Then he makes a reel of it, ready for Ins
 3. Answer aloud or in writing, in your own language. Or press **I forgot, show me** to watch the film.
 4. Scroll to the washing line: a story you remember has a stamp on it.
 
-Built for the Sarvam Year-End Hackathon with four [Sarvam](https://www.sarvam.ai) models, Next.js
-and no video model at all.
+Built for the Sarvam Year-End Hackathon (track: Read More Books) with [Sarvam](https://www.sarvam.ai)'s
+models, Next.js, Swift, and no video model at all.
 
 ## Munshi ji on your Mac
 
 He walks along the Dock, climbs on to the window in front, and now and then says a line from one of the
-stories, word for word. Click him and he listens. Once he has told you a story, he comes back the next
-day to ask about it.
+stories, word for word. Click him and he listens. When a page fits what you told him, the book rises
+from the Dock and he stands on it and reads.
 
 ![Munshi ji on the desktop: a line from a story, the box for a Sarvam key, and an answer about a salary](https://premchand-likh-gaye.vercel.app/readme/mac.jpg)
 
@@ -61,8 +66,23 @@ checked once, stays in your Mac's Keychain and goes only to Sarvam.
 
 **4. Allow the microphone** when your Mac asks. If you would rather not, you can type to him.
 
-**5. Talk.** Click him and tell him about your day, or say "Tell me a story". Afterwards, click his face in
-the menu bar and choose **Skip to tomorrow** to see him come back with a question.
+**5. Talk.** Click him and say "My interview is tomorrow and I am so scared". He opens a page and reads.
+Press Space, or click the microphone, and ask "Why is he so scared?". Then close the book, click his
+face in the menu bar and choose **Skip to tomorrow**: he asks how it went.
+
+| While he reads | |
+| --- | --- |
+| Space | Stop him and ask aloud. He goes on by himself after the answer |
+| Click a sentence | He reads on from there |
+| Microphone, or type | Ask about a word, a person, anything on the page |
+| **Explain this page** | He tells you what is going on, in the language chosen beside it |
+| Escape | Close the book. He keeps your place |
+
+All 77 stories are under **Bookshelf** in his menu. **What he remembers** shows every note he has made,
+and **Forget everything** deletes them.
+
+What it costs on your own key, at the list prices of December 2026: a page read aloud is about ₹3, a
+whole story about ₹30. A sentence he has read once is kept on your Mac and is free from then on.
 
 ### If something does not work
 
@@ -89,7 +109,60 @@ does is in [mac/install.sh](mac/install.sh). To build him yourself, with Xcode 1
 ./mac/build.sh && open "mac/dist/Munshi Ji.app"
 ```
 
-## What happens when you talk to him
+## How he finds your page
+
+```mermaid
+sequenceDiagram
+    participant M as Munshi ji on your Mac
+    participant S as Sarvam
+    participant N as /api/page
+    participant C as ClickHouse
+    M->>S: Saaras v4: your voice, to words
+    M->>S: Prism: is anything wrong? does something lie ahead?
+    M->>S: 105B with tools: open a page, remember, or just talk?
+    S-->>M: open_page("कल इंटरव्यू है, डर लग रहा है", up to 3 stories)<br/>remember("How did the interview go?", tomorrow)
+    M->>N: only that line and the story names
+    N->>S: EmbeddingGemma: the line, to numbers
+    N->>C: 4,019 passages: nearest by text, by note, and in the named stories
+    N->>S: Prism: which of these 40 is truly about this?
+    N-->>M: one passage
+    M->>S: 105B: two sentences on why this page
+    M->>S: Bulbul v4: the page, one breath at a time, the next while this one plays
+```
+
+Asking and reading are separate steps, each with the model that is best at it:
+
+- **105B chooses what to do.** It gets tools, not a script. "My interview is tomorrow" makes it open a
+  page and make a note. "Hello" makes it just talk. That takes 0.2 to 0.5 seconds.
+- **Every passage was read in advance.** People tell their day in other words than a book does. So 105B
+  wrote one plain line on each of the 4,019 passages ("someone waits to be scolded by his boss"), and
+  the search compares your day with the text and with that line.
+- **ClickHouse ranks, Prism judges.** One SQL query makes three rankings and merges them. Prism then
+  reads the best forty and picks the one that fits. If none does, no book opens. The search takes 0.2 to
+  0.5 seconds.
+- **It also works without ClickHouse.** The same passages ship with the site, and in a comparison the copy
+  gave the same forty results. A database that is down never stops a story.
+
+### When you stop him
+
+- **Nothing is given away.** The model only sees the pages up to the line being read. If Prism finds that
+  a question is about what comes later, he says that you will find out together.
+- **Three drafts, one judge.** 105B sometimes mixed up who did what in a story. Now it writes three
+  explanations at once, with a who's-who of the story beside it, and Prism, which has the same pages,
+  picks the truest. All of it takes about a second.
+- **Eleven languages, one voice.** English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada,
+  Malayalam, Punjabi and Odia. The book itself stays in Premchand's Hindi: he explains it and never
+  replaces it.
+- **Only when you ask.** The microphone is off until you press Space or click it.
+
+### Where the pages come from
+
+The stories are the printed editions on [Hindi Wikisource](https://hi.wikisource.org), with their page
+numbers. Scans have reading mistakes, so two models of Sarvam's Token Factory proofread them, and a word
+was changed only where both agreed. Each change is in [library/corrections.json](library/corrections.json),
+and one badly scanned story was corrected by hand. No sentence was written by a model.
+
+## What happens when you talk to him on the web
 
 ```mermaid
 sequenceDiagram
@@ -158,12 +231,14 @@ run, with real timings, under "Backstage".
 | Model | Its job here |
 | --- | --- |
 | **Saaras v4** | Listens in any language it knows, and writes down what was said |
-| **Prism** | Decides: what the visitor needs, the story, the line, the staging, and which joke |
-| **Sarvam 105B** | Writes Munshi ji's answers, and two short lines about the visitor's day |
+| **Prism** | Decides: what the visitor needs, the story, the page, the truest explanation, the staging, and which joke |
+| **Sarvam 105B** | Picks the tool, writes Munshi ji's answers and explanations, and two short lines about the visitor's day |
 | **Bulbul v4 Flash** | Speaks: Munshi ji, the visitor's puppet and the storyteller |
+| **EmbeddingGemma** | Turns a day, and every passage of the library, into numbers that can be compared |
+| **Token Factory** | Two open models that proofread the scanned books |
 
-105B also proofread the story texts: it pointed at likely typing slips, and every change was
-reviewed before it was made.
+105B also proofread the fourteen stories on the site: it pointed at likely typing slips, and every
+change was reviewed before it was made.
 
 ### Letters in eleven Indian languages
 
@@ -187,9 +262,11 @@ covers, the reels and the stories stay in Hindi in both.
 - **Video without a video server.** The reel is drawn on a canvas at twelve poses a second, like
   stop motion. The browser encodes it to a 1080×1920 MP4 itself, so the server only ever sends
   text and a few seconds of speech, which is why plain serverless functions are enough.
-- **Nothing is kept.** There is no database. Letters and recordings pass through to Sarvam and are
-  not stored by this app. The names of the stories you have heard are kept in your own browser, or on
-  your own Mac. They go along with a message so that he does not repeat himself, and are not stored.
+- **Your day stays yours.** The only database holds Premchand's passages, and nothing about readers.
+  On the web, letters and recordings pass through to Sarvam and are not stored by this app. The Mac app
+  talks to Sarvam itself, and sends our server one short line to look up a page, which is not stored
+  either. His notes, your bookmarks and the stories you have heard are kept on your own Mac or in your
+  own browser.
 
 ## The stories
 
@@ -218,13 +295,19 @@ pnpm dev
 | `pnpm cards` | Draws the share pictures and the icons |
 | `pnpm backstage` | Records a new real run for the home page |
 | `pnpm lines` | Records Munshi ji reading the 37 lines and his 14 questions, so that hearing one costs nothing |
+| `python3 library/build.py <dump>` | Makes the 77 stories from a dump of Hindi Wikisource |
+| `pnpm library` | Notes and numbers for every passage, and ClickHouse if it is set up |
+| `pnpm people` | The who's-who of each story |
 | `pnpm mascot` | Draws Munshi ji's poses for the Mac app, and copies his character into it |
 | `swift test` in `mac` | Tests the Mac app. With a key in `SARVAM_API_KEY`, also against the real models |
 
-To deploy, import the repository in Vercel and set `SARVAM_API_KEY` as a sensitive variable.
+To deploy, import the repository in Vercel and set `SARVAM_API_KEY` as a sensitive variable. For
+ClickHouse, also set `CLICKHOUSE_URL`, `CLICKHOUSE_USER` and `CLICKHOUSE_PASSWORD`, and run
+`pnpm library` once to fill it. Without them the site searches its own copy.
 
 Answers and reels cost credits, so there are limits, in `src/lib/limits.ts`. Each address gets 20
-messages and 8 reels in ten minutes, and 120 and 30 a day; the whole site gets 600 and 200 a day. An
+messages, 8 reels and 25 page searches in ten minutes, and 120, 30 and 120 a day; the whole site gets
+600, 200 and 1,500 a day. An
 office shares one address, so this leaves room for several people trying it together. Reels of an
 answer, a line or a story film are drawn in the browser and cost nothing. Add the two Upstash variables
 from `.env.example` to share the counts between server instances; without them each instance counts on
@@ -233,15 +316,17 @@ its own.
 ## Where things are
 
 ```
-src/app            the pages and three API routes: /api/listen, /api/talk and /api/reel
+src/app            the pages and four API routes: /api/page, /api/listen, /api/talk and /api/reel
 src/components     the page, the theatre and the story reader
 src/lib/munshi     who Munshi ji is, how he answers, and when he asks again
+src/lib/library    the page that fits a day: ClickHouse, its copy, and Prism as judge
 src/lib/director   a day in, a script and four voices out
 src/lib/sarvam     the only code that talks to Sarvam
 src/lib/stories    the shelf: fourteen stories, 58 turning points, 37 lines, a glossary
 src/lib/reel       the puppet theatre: poses, faces, captions, music, timelines
 src/lib/browser    microphone, voice, player, MP4 export
-content/stories    the full text of each story
+content/stories    the full text of the fourteen stories on the site
+library            how the 77 books were made, and the passages that are searched
 art                the paper: every cut-out is SVG drawn in code, then textured
 films              the story films, written as shot lists
 mac                Munshi ji for the desktop, in Swift
@@ -252,7 +337,9 @@ story films and the share cards are all drawn by the same code.
 
 ## Credits
 
-- Stories by Munshi Premchand (1880 to 1936), in the public domain in India. The page of each story
+- Stories by Munshi Premchand (1880 to 1936), in the public domain in India. The 77 books in the Mac app
+  are transcribed by the volunteers of [Hindi Wikisource](https://hi.wikisource.org), whose work is
+  shared under CC BY-SA 4.0. On the site, the page of each story
   names its source: Hindi Wikisource, or
   [Hindikosh's Mansarovar](https://archive.org/details/MansarovarPart1-Hindi-MunshiPremchand) on the
   Internet Archive.
