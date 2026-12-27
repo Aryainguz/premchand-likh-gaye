@@ -81,8 +81,21 @@ export function Hero() {
         </h1>
         <p className={styles.lead}>
           <Say
-            hi="काग़ज़ का एक साथी, जिसे प्रेमचंद की चौदह कहानियाँ याद हैं। कहानी सुनिए, थोड़ी हिम्मत लीजिए, या अपने दिन की रील बनवाइए।"
-            en="An AI companion made of paper, who knows fourteen Premchand stories by heart. Ask for a story, a little courage, or a reel with you in it."
+            hi={
+              <>
+                काग़ज़ का एक साथी, जिसे प्रेमचंद याद हैं। यहाँ उनसे कहानी सुनिए या थोड़ी
+                हिम्मत लीजिए। <a href="#mac">आपके Mac पर</a> वे किताब खोलकर आपके साथ
+                पढ़ते हैं।
+              </>
+            }
+            en={
+              <>
+                An AI companion made of paper, who knows his Premchand by heart.
+                Ask him here for a story or a little courage.{" "}
+                <a href="#mac">On your Mac</a> he opens the book and reads it
+                with you.
+              </>
+            }
           />
         </p>
       </div>

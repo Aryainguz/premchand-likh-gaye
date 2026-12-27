@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Munshi ji is an AI companion made of paper who knows Premchand’s stories by heart. Tell him about your day and he answers aloud in Hindi, with a story, some courage, or a reel with you in it.",
+    "Tell Munshi ji about your day. He finds the page Premchand wrote about it, opens the book on your Mac and reads it with you, and explains it in eleven languages. On the web he answers aloud, with a story or some courage.",
   applicationName: SITE_NAME,
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
