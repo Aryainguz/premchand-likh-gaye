@@ -15,7 +15,7 @@ or a line that Premchand really wrote. Then he makes a reel of it, ready for Ins
   and he asks again after three days, then seven. Forget, and he gives you a hint.
 - **Make reels.** Your own day with you as a puppet, any answer of his, or any of the fourteen
   story films. Each is a 1080×1920 MP4, made in your browser.
-- **Take him home.** A small Mac app: he lives on your Dock.
+- **Take him home.** A small Mac app: he lives on your Dock. [Set him up, step by step](#set-him-up-step-by-step).
 - **Read.** Every story in full, with old words explained on a tap.
 
 ![Four frames: a visitor's day, the farmer Halku who had the same night, an answer of Munshi ji's, and the film of Mantra](https://premchand-likh-gaye.vercel.app/readme/reels.jpg)
@@ -32,24 +32,58 @@ and no video model at all.
 
 ## Munshi ji on your Mac
 
+He walks along the Dock, climbs on to the window in front, and now and then says a line from one of the
+stories, word for word. Click him and he listens. Once he has told you a story, he comes back the next
+day to ask about it.
+
+![Munshi ji on the desktop: a line from a story, the box for a Sarvam key, and an answer about a salary](https://premchand-likh-gaye.vercel.app/readme/mac.jpg)
+
+### Set him up, step by step
+
+You need a Mac with macOS 14 or newer. To see your version, open the Apple menu and choose About This Mac.
+
+**1. Install him.** Press `⌘ Space`, type `Terminal` and press Return. Paste this line and press Return:
+
 ```sh
 curl -fsSL https://premchand-likh-gaye.vercel.app/munshi.sh | sh
 ```
 
-That is the whole installation. He walks along the Dock, climbs on to the window in front, and now
-and then says a line from one of the stories, word for word. That needs no key. Once he has told you a
-story, he comes back the next day to ask about it. The menu bar has "Skip to tomorrow" for the impatient.
+It asks for no password. When it says "He is here", look at your Dock: he is walking on it. His face is
+also in the menu bar, at the top right of the screen. He already shares lines from the stories, and
+needs nothing more for that.
 
-To talk to him, click him and paste a key from the [Sarvam dashboard](https://dashboard.sarvam.ai).
-It is checked once, stays in the Mac's Keychain and goes only to Sarvam. At Sarvam's list prices of
-December 2026 one exchange costs about ₹0.40.
+**2. Get a Sarvam key, so that he can talk.** Sign in to the [Sarvam dashboard](https://dashboard.sarvam.ai),
+create an API key and copy it. New accounts get free credits, and one exchange costs about ₹0.40 at the
+list prices of December 2026.
 
-![Munshi ji on the desktop: a line from a story, the box for a Sarvam key, and an answer about a salary](https://premchand-likh-gaye.vercel.app/readme/mac.jpg)
+**3. Give him the key.** Click Munshi ji, paste the key with `⌘ V` and press **Start talking**. It is
+checked once, stays in your Mac's Keychain and goes only to Sarvam.
 
-He needs macOS 14. The app is not notarised, because that takes a paid Apple account. The line above
-opens it right away; [the zip](https://premchand-likh-gaye.vercel.app/download/Munshi-Ji.zip) has to be
-allowed once under System Settings, Privacy & Security, "Open Anyway". What the line does is in
-[mac/install.sh](mac/install.sh). To build him yourself, with Xcode 16:
+**4. Allow the microphone** when your Mac asks. If you would rather not, you can type to him.
+
+**5. Talk.** Click him and tell him about your day, or say "Tell me a story". Afterwards, click his face in
+the menu bar and choose **Skip to tomorrow** to see him come back with a question.
+
+### If something does not work
+
+| What you see | What to do |
+| --- | --- |
+| "Munshi ji needs macOS 14 or newer" | Update macOS, or talk to him on [the website](https://premchand-likh-gaye.vercel.app), which needs no installation and no key |
+| He is not on the Dock | Look for his face in the menu bar. If it is not there, open **Munshi Ji** from Applications |
+| He does not accept the key | Copy it again from the dashboard, the whole of it. To start over, choose **Remove Sarvam key…** in his menu |
+| "The microphone is off for me" | System Settings, Privacy & Security, Microphone: turn on **Munshi Ji** |
+| He walks about too much, or talks too often | In his menu, switch off **Walk around**, or set **Share lines** to Never |
+| You want to update him | Run the line from step 1 again |
+| You want to send him home | Choose **Quit** in his menu, then drag **Munshi Ji** from Applications to the Bin |
+
+### Without Terminal
+
+1. Download [Munshi-Ji.zip](https://premchand-likh-gaye.vercel.app/download/Munshi-Ji.zip), open it, and drag **Munshi Ji** to Applications.
+2. Open him. Your Mac says that it cannot check the app: press **Done**.
+3. Go to System Settings, Privacy & Security, scroll down and press **Open Anyway**. This is only needed once.
+
+Your Mac asks because the app is not notarised, which takes a paid Apple account. What the Terminal line
+does is in [mac/install.sh](mac/install.sh). To build him yourself, with Xcode 16:
 
 ```sh
 ./mac/build.sh && open "mac/dist/Munshi Ji.app"

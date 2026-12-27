@@ -36,4 +36,14 @@ rm -rf "$apps/Munshi Ji.app"
 ditto "$box/Munshi Ji.app" "$apps/Munshi Ji.app"
 open "$apps/Munshi Ji.app"
 
-echo "He is here. Look at your Dock, and click him to talk."
+cat <<EOF
+
+He is here. Look at your Dock.
+
+To talk to him:
+  1. Get a key from https://dashboard.sarvam.ai (new accounts get free credits).
+  2. Click Munshi ji, paste the key and press "Start talking".
+  3. Allow the microphone when your Mac asks, or type to him.
+
+Stuck? https://github.com/Aryainguz/premchand-likh-gaye#set-him-up-step-by-step
+EOF

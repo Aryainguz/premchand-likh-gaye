@@ -5,6 +5,9 @@ import { CopyLine } from "./copy-line";
 import { Desktop } from "./desktop";
 import styles from "./mac.module.css";
 
+const GUIDE =
+  "https://github.com/Aryainguz/premchand-likh-gaye#set-him-up-step-by-step";
+
 const STEPS: { hi: ReactNode; en: ReactNode }[] = [
   {
     hi: "Terminal खोलिए (⌘ और Space दबाकर “Terminal” लिखिए), यह लाइन डालिए और Return दबाइए।",
@@ -17,16 +20,16 @@ const STEPS: { hi: ReactNode; en: ReactNode }[] = [
   {
     hi: (
       <>
-        बात करनी हो तो उन पर क्लिक कीजिए और अपनी{" "}
-        <a href="https://dashboard.sarvam.ai">Sarvam की चाबी</a> डालिए। चाबी आपके
-        Mac के Keychain में रहती है।
+        बात करने के लिए <a href="https://dashboard.sarvam.ai">Sarvam की चाबी</a>{" "}
+        लीजिए (नए खाते में मुफ़्त क्रेडिट मिलते हैं), मुंशी जी पर क्लिक करके उसे डालिए, और माइक
+        की इजाज़त दीजिए। चाबी आपके Mac के Keychain में रहती है।
       </>
     ),
     en: (
       <>
-        To talk, click him and paste your own{" "}
-        <a href="https://dashboard.sarvam.ai">Sarvam key</a>. It stays in your
-        Mac’s Keychain, and there is no limit but yours.
+        To talk, get a <a href="https://dashboard.sarvam.ai">Sarvam key</a> (new
+        accounts have free credits), click him, paste it, and allow the
+        microphone. The key stays in your Mac’s Keychain.
       </>
     ),
   },
@@ -57,6 +60,14 @@ export function Mac() {
             </li>
           ))}
         </ol>
+        <p className={styles.small}>
+          <a href={GUIDE}>
+            <Say
+              hi="अटक गए? पूरा तरीक़ा यहाँ है"
+              en="Stuck? Every step is explained here"
+            />
+          </a>
+        </p>
         <p className={styles.small}>
           <Say
             hi={
