@@ -4,9 +4,16 @@
  * only has to turn the pages. It also copies out who he is, what he knows of the stories
  * and the lines he quotes, so that he is the same Munshi ji in both places.
  */
-import { copyFile, mkdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import sharp from "sharp";
+import {
+  AHEAD,
+  day,
+  EXPLAINING,
+  OPENING,
+  READER,
+} from "@/lib/munshi/companion";
 import {
   persona,
   QUESTIONS,
@@ -149,6 +156,9 @@ const book = (name: string, content: unknown) =>
     new URL(`${name}.json`, OUT),
     `${JSON.stringify(content, null, 2)}\n`,
   );
+const shelf: { title: string }[] = JSON.parse(
+  await readFile(new URL("books.json", OUT), "utf8"),
+);
 const size = { width: W, height: H, across: ACROSS };
 await Promise.all([
   book("acts", { ...size, posesPerSecond: POSES_PER_SECOND, acts }),
@@ -162,6 +172,11 @@ await Promise.all([
     questions: QUESTIONS,
     recallQuestions: RECALL_QUESTIONS,
     recallState: RECALL_STATE,
+    ahead: AHEAD,
+    day: day(shelf.map(({ title }) => title)),
+    reader: READER,
+    opening: OPENING,
+    explaining: EXPLAINING,
   }),
   book(
     "stories",
@@ -181,7 +196,9 @@ await Promise.all([
     }),
   ),
 ]);
-await copyFile(
-  new URL("../art/fonts/Kalam-Regular.ttf", import.meta.url),
-  new URL("Kalam-Regular.ttf", OUT),
-);
+for (const font of ["Kalam-Regular.ttf", "TiroDevanagariHindi-Regular.ttf"]) {
+  await copyFile(
+    new URL(`../art/fonts/${font}`, import.meta.url),
+    new URL(font, OUT),
+  );
+}

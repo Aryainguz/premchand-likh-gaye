@@ -1,5 +1,4 @@
 import AppKit
-import CoreText
 
 @main
 @MainActor
@@ -20,8 +19,7 @@ final class App: NSObject, NSApplicationDelegate {
   }
 
   func applicationDidFinishLaunching(_ notice: Notification) {
-    let font = Library.url("Kalam-Regular", "ttf") as CFURL
-    CTFontManagerRegisterFontsForURL(font, .process, nil)
+    Library.registerFonts()
     UserDefaults.standard.register(defaults: ["minutes": 20])
 
     munshi = Munshi()
@@ -52,9 +50,9 @@ final class App: NSObject, NSApplicationDelegate {
     if minutes > 0, due, munshi.isFree { comeBackOrQuote() }
   }
 
-  /// A story he told on another day comes before a line.
+  /// What he remembers about somebody comes before a line.
   private func comeBackOrQuote() {
-    if UserDefaults.standard.integer(forKey: "minutes") > 0, munshi.talk.askIfDue() {
+    if UserDefaults.standard.integer(forKey: "minutes") > 0, munshi.talk.comeBack() {
       quietSince = .now
     } else {
       quote()
@@ -79,10 +77,19 @@ final class App: NSObject, NSApplicationDelegate {
     quietSince = .now
     munshi.talk.quote()
   }
-  @objc private func askNow() {
+  @objc private func skipToTomorrow() {
     quietSince = .now
-    munshi.talk.askNow()
+    munshi.talk.skipToTomorrow()
   }
+  @objc private func open(_ chosen: NSMenuItem) {
+    guard let title = chosen.representedObject as? String, let book = Shelf.book(title) else {
+      return
+    }
+    // The bookmark, if there is one. A finished story begins anew.
+    let left = munshi.talk.diary.bookmarks.first { $0.title == title }
+    munshi.talk.open(book, from: left?.sentence ?? 0)
+  }
+  @objc private func forget() { munshi.talk.forgetEverything() }
   @objc private func talk() { munshi.talk.listen() }
   @objc private func stroll() { munshi.strolls.toggle() }
   @objc private func pace(_ chosen: NSMenuItem) {
@@ -105,11 +112,42 @@ extension App: NSMenuDelegate {
     }
     _ = add("Talk to Munshi ji", #selector(talk), to: menu)
     _ = add("Say a line", #selector(quote), to: menu)
-    let memory = munshi.talk.memory
-    if !memory.stories.isEmpty {
-      _ = add("Skip to tomorrow: ask me about a story", #selector(askNow), to: menu)
-      let kept = "You remember \(memory.remembered) of \(Library.stories.count) stories"
-      menu.addItem(withTitle: kept, action: nil, keyEquivalent: "").isEnabled = false
+    let (diary, memory) = (munshi.talk.diary, munshi.talk.memory)
+    menu.addItem(.separator())
+    if let left = diary.bookmarks.last, let book = Shelf.book(left.title) {
+      add("Read on in \(book.name)", #selector(open), to: menu).representedObject = book.title
+    }
+    let shelf = NSMenu()
+    for book in Shelf.books.sorted(using: KeyPathComparator(\.name)) {
+      let item = add("\(book.name): \(book.english)", #selector(open), to: shelf)
+      item.representedObject = book.title
+      item.state = diary.finished.contains(book.title) ? .on : .off
+    }
+    menu.addItem(withTitle: "Bookshelf, \(Shelf.books.count) stories", action: nil, keyEquivalent: "")
+      .submenu = shelf
+    if !diary.isEmpty || !memory.stories.isEmpty {
+      let kept = NSMenu()
+      let tell = { (words: String) in
+        kept.addItem(withTitle: words, action: nil, keyEquivalent: "").isEnabled = false
+      }
+      for note in diary.notes {
+        tell("To ask \(note.when): \(note.english.isEmpty ? note.question : note.english)")
+      }
+      for left in diary.bookmarks.reversed() {
+        if let book = Shelf.book(left.title) {
+          tell("\(book.name), page \(book.sentences[min(left.sentence, book.sentences.count - 1)].page)")
+        }
+      }
+      if !memory.stories.isEmpty {
+        tell("You remember \(memory.remembered) of \(Library.stories.count) stories")
+      }
+      kept.addItem(.separator())
+      tell("All of this stays on this Mac")
+      _ = add("Forget everything", #selector(forget), to: kept)
+      menu.addItem(withTitle: "What he remembers", action: nil, keyEquivalent: "").submenu = kept
+      if !diary.notes.isEmpty || !diary.bookmarks.isEmpty || !memory.stories.isEmpty {
+        _ = add("Skip to tomorrow", #selector(skipToTomorrow), to: menu)
+      }
     }
     menu.addItem(.separator())
     _ = add("Walk around", #selector(stroll), to: menu, on: munshi.strolls)

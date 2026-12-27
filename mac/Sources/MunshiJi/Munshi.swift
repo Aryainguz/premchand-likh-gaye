@@ -26,6 +26,7 @@ final class Munshi {
   private let window: NSPanel
   private let bubble: NSPanel
   private let paper: NSHostingView<Bubble>
+  private let table = BookPanel()
   private var ground = Surroundings.dock()
   private var doing = Doing.standing(until: 0)
   /// The point between his feet.
@@ -45,7 +46,9 @@ final class Munshi {
     bubble.contentView = paper
     book.onClick = { [unowned self] in talk.poke() }
     book.onCarry = { [unowned self] by in carry(by: by) }
-    book.onDrop = { [unowned self] in leap(to: Surroundings.dock()) }
+    book.onDrop = { [unowned self] in
+      leap(to: talk.reading == nil ? Surroundings.dock() : table.edge)
+    }
   }
 
   func arrive() {
@@ -63,7 +66,7 @@ final class Munshi {
 
   /// Is this a good moment for a line from a book?
   var isFree: Bool {
-    guard case .standing = doing, talk.page == nil else { return false }
+    guard case .standing = doing, talk.page == nil, talk.reading == nil else { return false }
     return idle < Self.bedtime
   }
 
@@ -76,10 +79,11 @@ final class Munshi {
 
   private func step() {
     tick += 1
+    if table.reading !== talk.reading { layBook() }
     if tick % 2 == 0 { keepFooting() }
     switch doing {
     case .standing(let until):
-      if talk.page == nil, strolls, now > until, idle < Self.bedtime { wander() }
+      if talk.page == nil, talk.reading == nil, strolls, now > until, idle < Self.bedtime { wander() }
     case .walking(let goal):
       let stride = Self.speed / Self.ticksPerSecond
       if talk.page != nil || !strolls {
@@ -105,13 +109,26 @@ final class Munshi {
     turnPage()
   }
 
+  /// He reads from the upper edge of the book, and jumps down when it is closed.
+  private func layBook() {
+    if case .carried = doing { return }
+    table.lay(talk.reading, above: Surroundings.dock().top, on: window.screen ?? NSScreen.main)
+    // The Dock he stands on may be under the book, so he comes to the front.
+    window.orderFrontRegardless()
+    leap(to: talk.reading == nil ? Surroundings.dock() : table.edge)
+  }
+
   /// Windows move and close, and the Dock comes and goes. He notices.
   private func keepFooting() {
     switch doing {
     case .leaping, .carried: return
     default: break
     }
-    if case .window = ground.kind {
+    if ground.kind == .book {
+      let edge = table.edge
+      feet = NSPoint(x: edge.nearest(to: feet.x + edge.left - ground.left), y: edge.top)
+      ground = edge
+    } else if case .window = ground.kind {
       guard let here = Surroundings.frontWindow(), here.kind == ground.kind else {
         return leap(to: Surroundings.dock())
       }
@@ -166,8 +183,16 @@ final class Munshi {
     case .walking: return .walk
     case .standing: break
     }
+    if let reading = talk.reading {
+      switch reading.state {
+      case .opening, .reading, .explaining: return .talk
+      case .listening: return .listen
+      case .thinking: return .think
+      case .paused, .offering, .finished: return .stand
+      }
+    }
     switch talk.page {
-    case .quote, .asking: return .quote
+    case .quote, .asking, .checking, .returning: return .quote
     case .listening: return .listen
     case .thinking: return .think
     case .answer: return .talk
@@ -185,7 +210,7 @@ final class Munshi {
     }
     let beat = Int(
       Double(tick - actBegan) / Self.ticksPerSecond * Double(Flipbook.acts.posesPerSecond))
-    book.show(act, beat: beat, facingLeft: isTurned, mouth: talk.mouth)
+    book.show(act, beat: beat, facingLeft: isTurned, mouth: talk.reading?.mouth ?? talk.mouth)
   }
 
   private func place() {
@@ -213,22 +238,26 @@ final class Munshi {
   }
 
   /// A see-through window that floats over the others and never takes over the Mac.
-  private static func pane(size: NSSize) -> NSPanel {
+  static func pane(size: NSSize) -> NSPanel {
     let pane = Pane(
       contentRect: NSRect(origin: .zero, size: size),
       styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-    pane.isOpaque = false
-    pane.backgroundColor = .clear
-    pane.hasShadow = false
-    pane.level = .statusBar
-    pane.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
-    pane.hidesOnDeactivate = false
-    pane.isReleasedWhenClosed = false
+    pane.float()
     return pane
   }
 }
 
 /// Windows without a frame refuse the keyboard, unless they are told otherwise.
-private final class Pane: NSPanel {
+class Pane: NSPanel {
   override var canBecomeKey: Bool { true }
+
+  func float() {
+    isOpaque = false
+    backgroundColor = .clear
+    hasShadow = false
+    level = .statusBar
+    collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
+    hidesOnDeactivate = false
+    isReleasedWhenClosed = false
+  }
 }

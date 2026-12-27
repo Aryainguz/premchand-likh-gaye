@@ -5,6 +5,8 @@ struct Ground: Equatable {
   enum Kind: Equatable {
     case dock
     case window(CGWindowID)
+    /// The upper edge of the book he reads from.
+    case book
   }
   let kind: Kind
   /// Where the middle of his feet may be.
@@ -17,7 +19,7 @@ struct Ground: Equatable {
 @MainActor
 enum Surroundings {
   /// How far his feet stay from an edge.
-  private static let margin = 34.0
+  static let margin = 34.0
 
   /// The screen with the Dock on it, or the main one if the Dock is hidden or at a side.
   private static var stage: NSScreen? {

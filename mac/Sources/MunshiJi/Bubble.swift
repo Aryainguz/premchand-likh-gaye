@@ -60,6 +60,18 @@ struct Bubble: View {
         words(story.recall.hi, story.recall.en)
         StoryLink(story: story, label: "I forgot. Show me \(story.name)")
         WriteBack(talk: talk, hint: "Click him to answer, or type")
+      case .checking(let note):
+        words(note.question, note.english)
+        WriteBack(talk: talk, hint: "Click him to answer, or type")
+      case .returning(let left, let book):
+        let page = book.sentences[min(left.sentence, book.sentences.count - 1)].page
+        words(
+          "\(book.title) में हम पृष्ठ \(page) पर रुके थे। आगे पढ़ें?",
+          "We stopped on page \(page) of \(book.name). Shall we read on?")
+        HStack {
+          Pill(label: "Read on", isMain: true) { talk.open(book, from: left.sentence) }
+          Pill(label: "Not today") { talk.close() }
+        }
       case .needsKey:
         KeyForm(talk: talk)
       case .listening:
@@ -69,8 +81,12 @@ struct Bubble: View {
       case .answer(let answer, let day, let hint):
         words(answer.hindi, answer.english)
         if let story = hint.story, hint.verdict?.knows == true { remembered(story) }
+        if let promise = talk.promise { Promise(note: promise) }
         if let story = hint.story {
-          StoryLink(story: story, label: "Watch and read \(story.name)")
+          if let book = Shelf.book(of: story) {
+            Pill(label: "Read \(story.name) with me", isMain: true) { talk.open(book) }
+          }
+          StoryLink(story: story, label: "Watch the reel")
         }
         if hint.happened { PaperLink(label: "Make a reel of my day", to: Library.reel(of: day)) }
         WriteBack(talk: talk, hint: "Click him to talk, or type")

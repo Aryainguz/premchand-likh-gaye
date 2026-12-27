@@ -52,6 +52,56 @@ struct Sarvam: Sendable {
     return answer.choices.first?.message.content ?? ""
   }
 
+  /// Something he may do, as 105B is told about it, and the rules for choosing it.
+  struct Tools: Decodable, Sendable {
+    let system: String
+    let tools: [JSON]
+  }
+
+  /// What he chose to do, and with what.
+  struct Call: Equatable, Sendable {
+    let name: String
+    var arguments: [String: JSON] = [:]
+
+    func text(_ field: String) -> String {
+      (arguments[field]?.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    func list(_ field: String) -> [String] {
+      guard case .list(let list) = arguments[field] else { return [] }
+      return list.compactMap(\.text)
+    }
+  }
+
+  /// Sarvam 105B as an agent: it is not told what to do, only what it could do.
+  func choose(from box: Tools, note: String = "", for words: String) async throws -> [Call] {
+    struct Ask: Encodable {
+      let model = "sarvam-105b-conversations"
+      let messages: [Line]
+      let tools: [JSON]
+      let tool_choice = "required"
+      let temperature = 0.2
+      let max_tokens = 400
+    }
+    struct Answer: Decodable {
+      struct Choice: Decodable { let message: Message }
+      struct Message: Decodable { let tool_calls: [Picked]? }
+      struct Picked: Decodable { let function: Function }
+      struct Function: Decodable { let name, arguments: String }
+      let choices: [Choice]
+    }
+    let lines = [
+      Line(role: "system", content: note.isEmpty ? box.system : "\(box.system)\n\(note)"),
+      Line(role: "user", content: words),
+    ]
+    let answer: Answer = try await post(
+      "v2/chat/completions", json: Ask(messages: lines, tools: box.tools))
+    return (answer.choices.first?.message.tool_calls ?? []).map { picked in
+      let given = try? JSONDecoder().decode(
+        [String: JSON].self, from: Data(picked.function.arguments.utf8))
+      return Call(name: picked.function.name, arguments: given ?? [:])
+    }
+  }
+
   /// One of several described options, or, as a "noul", a yes or no without any.
   struct Question: Codable, Sendable {
     let type, instructions: String
@@ -82,24 +132,27 @@ struct Sarvam: Sendable {
     }
   }
 
-  /// Bulbul: Hindi in, an MP3 out.
   /// He is telling a story, not reading the news: an empty line is a breath to Bulbul.
-  static func unhurried(_ hindi: String) -> String {
-    hindi.replacing(#/([।?!])\s+(?=\S)/#) { "\($0.output.1)\n\n" }
+  static func unhurried(_ words: String) -> String {
+    words.replacing(#/([।?!.])\s+(?=\S)/#) { "\($0.output.1)\n\n" }
   }
 
-  func speak(_ hindi: String) async throws -> Data {
+  /// Bulbul: words in, an MP3 out, in the same voice whatever the language.
+  func speak(_ words: String, in tongue: Tongue = .hindi) async throws -> Data {
     struct Ask: Encodable {
       let model = "bulbul:v4-flash"
-      let language_code = "hi-IN"
+      let language_code: String
       let text: String
       let speaker = "ratan_hi_latenight_warm"
-      let pace = 0.78
+      let pace: Double
       let speech_sample_rate = 24_000
       let output_audio_codec = "mp3"
     }
     struct Spoken: Decodable { let audios: [Data] }
-    let spoken: Spoken = try await post("text-to-speech", json: Ask(text: Self.unhurried(hindi)))
+    let ask = Ask(
+      language_code: tongue.rawValue, text: Self.unhurried(words),
+      pace: tongue == .hindi ? 0.78 : 0.88)
+    let spoken: Spoken = try await post("text-to-speech", json: ask)
     guard let sound = spoken.audios.first else { throw Trouble.refused(502) }
     return sound
   }
@@ -162,4 +215,50 @@ struct Sarvam: Sendable {
 
 extension Data {
   fileprivate mutating func append(_ text: String) { append(Data(text.utf8)) }
+}
+
+/// Anything that can be written as JSON: his tools travel from the website to 105B as
+/// they are, and what he fills in comes back the same way.
+enum JSON: Codable, Equatable, Sendable {
+  case text(String), number(Double), flag(Bool), list([JSON]), object([String: JSON]), nothing
+
+  init(from decoder: Decoder) throws {
+    let box = try decoder.singleValueContainer()
+    if box.decodeNil() {
+      self = .nothing
+    } else if let flag = try? box.decode(Bool.self) {
+      self = .flag(flag)
+    } else if let number = try? box.decode(Double.self) {
+      self = .number(number)
+    } else if let text = try? box.decode(String.self) {
+      self = .text(text)
+    } else if let list = try? box.decode([JSON].self) {
+      self = .list(list)
+    } else {
+      self = .object(try box.decode([String: JSON].self))
+    }
+  }
+
+  func encode(to encoder: Encoder) throws {
+    var box = encoder.singleValueContainer()
+    switch self {
+    case .text(let text): try box.encode(text)
+    case .number(let number): try box.encode(number)
+    case .flag(let flag): try box.encode(flag)
+    case .list(let list): try box.encode(list)
+    case .object(let object): try box.encode(object)
+    case .nothing: try box.encodeNil()
+    }
+  }
+
+  /// The name of a tool.
+  var name: String? {
+    guard case .object(let tool) = self, case .object(let function) = tool["function"] else {
+      return nil
+    }
+    return function["name"]?.text
+  }
+  var text: String? { if case .text(let text) = self { text } else { nil } }
+  /// 105B sometimes writes a number as a word.
+  var number: Double? { if case .number(let number) = self { number } else { text.flatMap(Double.init) } }
 }

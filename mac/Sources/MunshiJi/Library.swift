@@ -21,7 +21,9 @@ struct Quote: Decodable, Equatable, Sendable {
 }
 
 enum Library {
-  static let site = URL(string: "https://premchand-likh-gaye.vercel.app")!
+  /// SITE is for trying the app against a website that runs on this Mac.
+  static let site = URL(
+    string: ProcessInfo.processInfo.environment["SITE"] ?? "https://premchand-likh-gaye.vercel.app")!
   static let stories: [Story] = read("stories")
   static let quotes: [Quote] = read("quotes")
 
@@ -45,6 +47,13 @@ enum Library {
       fatalError("\(name).\(kind) is missing. Run `pnpm mascot`.")
     }
     return url
+  }
+
+  /// Kalam is his own hand. Tiro is the type his books are set in.
+  static func registerFonts() {
+    for name in ["Kalam-Regular", "TiroDevanagariHindi-Regular"] {
+      CTFontManagerRegisterFontsForURL(url(name, "ttf") as CFURL, .process, nil)
+    }
   }
 
   static func read<T: Decodable>(_ name: String) -> T {

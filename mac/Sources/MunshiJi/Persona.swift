@@ -5,7 +5,9 @@ enum Persona {
   /// The website and the app ask the same questions and give the same character:
   /// `pnpm mascot` copies both out of src/lib/munshi/persona.ts.
   private struct Book: Decodable {
-    let system, recalling, twoLines, toEnglish, toHindi, recallState: String
+    let system, recalling, twoLines, toEnglish, toHindi, recallState, opening, explaining: String
+    let day, reader: Sarvam.Tools
+    let ahead: Sarvam.Question
     let questions, recallQuestions: [String: Sarvam.Question]
   }
   private static let book: Book = Library.read("persona")
@@ -13,11 +15,34 @@ enum Persona {
   static func system(for hint: Hint) -> String {
     hint.verdict == nil ? book.system : "\(book.system)\n\n\(book.recalling)"
   }
+  /// What he can do for somebody who told him something, and for a reader who stops him.
+  static var day: Sarvam.Tools { book.day }
+  static var reader: Sarvam.Tools { book.reader }
+  /// Only for keeping something in mind, when 105B forgot to do that beside something else.
+  static let remembering = Sarvam.Tools(
+    system: book.day.system, tools: book.day.tools.filter { $0.name == "remember" })
+  /// Whether something lies ahead that a friend would ask about later.
+  static func isAhead(_ odds: Sarvam.Odds) -> Bool { odds["ahead"]?["noul"] ?? 0 > 0.6 }
+  /// Who he is when he explains a page. {language} stands for the reader's own.
+  static var explaining: String { book.explaining }
+
+  /// Asks for the words he says while the book opens at the page he found.
+  static func opening(_ page: Found, of name: String, for words: String) -> [Sarvam.Line] {
+    let letter = [
+      "काम: पन्ना खोलो", "कहानी: \(page.story) (in English: \(name))", "पन्ना: \(page.text)", "पंक्ति: नहीं", "बात: \(words)",
+      book.twoLines,
+    ]
+    return [
+      .init(role: "system", content: "\(book.system)\n\n\(book.opening)"),
+      .init(role: "user", content: letter.joined(separator: "\n")),
+    ]
+  }
+
   /// The instruction that turns a message in any other Indian language into Hindi.
   static var toHindi: String { book.toHindi }
   /// The instruction for an answer that came without its English.
   static var toEnglish: String { book.toEnglish }
-  static var questions: [String: Sarvam.Question] { book.questions }
+  static let questions = book.questions.merging(["ahead": book.ahead]) { $1 }
   /// Asked as well when he has just asked about a story.
   static var recallQuestions: [String: Sarvam.Question] { book.recallQuestions }
   /// What Prism reads then: his question, the right answer, and what the visitor said.
@@ -43,6 +68,8 @@ enum Persona {
     var line: Quote?
     /// The visitor told him about their day, so there is a reel in it.
     var happened = false
+    /// Something lies ahead of them that a friend would ask about later.
+    var isAhead = false
     /// How well the visitor remembered the story he had asked about.
     var verdict: Verdict?
   }

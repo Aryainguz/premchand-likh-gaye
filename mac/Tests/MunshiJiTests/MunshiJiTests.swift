@@ -235,6 +235,189 @@ import Testing
   }
 }
 
+@Suite struct Shelves {
+  @Test func everyBookCanBeRead() {
+    #expect(Shelf.books.count > 60)
+    for book in Shelf.books {
+      #expect(!book.sentences.isEmpty && !book.name.isEmpty && !book.english.isEmpty)
+      // Every breath follows the last one, and none is too long for Bulbul.
+      var next = 0
+      while let breath = book.breath(at: next) {
+        #expect(breath.lowerBound == next && book.text(breath).count < 2500)
+        next = breath.upperBound + 1
+      }
+      #expect(next == book.sentences.count)
+    }
+  }
+
+  @Test func knowsMostOfHisStoriesByHeart() {
+    let kept = Library.stories.filter { Shelf.book(of: $0) != nil }
+    #expect(kept.count >= 12)
+    for story in kept { #expect(Shelf.story(of: Shelf.book(of: story)!) == story) }
+  }
+
+  @MainActor @Test func setsEveryWordOnALeaf() throws {
+    Library.registerFonts()
+    let book = try #require(Shelf.book("पूस की रात"))
+    let type = Typesetting(book)
+    #expect(NSFont(name: "TiroDevaHindi-Regular", size: 16) != nil)
+    #expect(type.leaves.count > 10 && type.places.count == book.sentences.count)
+    #expect(type.leaf(of: 0) == 0)
+    #expect(type.leaf(of: book.sentences.count - 1) == type.leaves.count - 1)
+    #expect(type.printedPage(on: 0) == 143)
+    // Each leaf goes on where the last one stopped.
+    for (one, next) in zip(type.leaves, type.leaves.dropFirst()) {
+      #expect(NSMaxRange(one.range) == next.range.location)
+    }
+  }
+
+  /// Core Text gives up on this in long texts.
+  @MainActor @Test func joinsLettersInTheLongestStoryToo() throws {
+    Library.registerFonts()
+    let longest = try #require(Shelf.books.max { $0.words < $1.words })
+    let leaf = Typesetting(longest).leaves[3].frame
+    let lines = CTFrameGetLines(leaf) as! [CTLine]
+    let letters = lines.reduce(0) { $0 + CTLineGetStringRange($1).length }
+    let shapes = lines.reduce(0) { $0 + CTLineGetGlyphCount($1) }
+    #expect(Double(shapes) < Double(letters) * 0.97)
+  }
+
+  @MainActor @Test func hearsAClickOnASentence() throws {
+    Library.registerFonts()
+    let type = Typesetting(try #require(Shelf.book("पूस की रात")))
+    // The first line under the heading, and the air at the foot of the leaf.
+    let hit = stride(from: 80.0, to: 180, by: 4).lazy.compactMap {
+      type.sentence(at: CGPoint(x: 90, y: $0), on: 0)
+    }.first
+    #expect(hit == 0)
+    #expect(type.sentence(at: CGPoint(x: 90, y: -40), on: 0) == nil)
+  }
+
+  @MainActor @Test func givesNothingAwayThatComesLater() throws {
+    let book = try #require(Shelf.book("ईदगाह"))
+    let now = try #require(book.breath(at: 20))
+    let (system, letter) = Reading.letter("हामिद कौन है?", in: book, at: now, tongue: .tamil)
+    #expect(system.content.contains("Tamil") && !system.content.contains("{language}"))
+    #expect(letter.content.contains(book.sentences[now.upperBound].text))
+    #expect(!letter.content.contains(book.sentences[now.upperBound + 1].text))
+  }
+
+  @Test func namesARecordingTheSameWayEveryTime() {
+    #expect(Recordings.name(of: "नमस्ते") == Recordings.name(of: "नमस्ते"))
+    #expect(Recordings.name(of: "नमस्ते") != Recordings.name(of: "नमस्कार"))
+  }
+}
+
+@MainActor
+@Suite struct Tables {
+  @Test func laysTheBookWhereHeCanStandOnIt() async throws {
+    Library.registerFonts()
+    let screen = try #require(NSScreen.main).visibleFrame
+    let table = BookPanel()
+    let book = try #require(Shelf.book("ईदगाह"))
+    let shelf = UserDefaults(suiteName: "munshi-tables")!
+    let reading = Reading(book, sarvam: Sarvam(key: "none"), shelf: shelf)
+    table.lay(reading, above: screen.minY, on: .main)
+    #expect(table.reading === reading && table.isVisible)
+    try await Task.sleep(for: .milliseconds(700))
+    #expect(screen.minX <= table.frame.minX && table.frame.maxX <= screen.maxX)
+    #expect(table.edge.kind == .book && table.edge.left < table.edge.right)
+    #expect(table.edge.top + Flipbook.size.height * 0.9 <= screen.maxY)
+    table.lay(nil, above: screen.minY, on: .main)
+    try await Task.sleep(for: .milliseconds(500))
+    #expect(!table.isVisible)
+  }
+}
+
+@Suite struct Tongues {
+  @Test(arguments: [
+    ("Who is Hamid?", Tongue.english), ("हामिद कौन है?", .hindi), ("ஹமீத் யார்?", .tamil),
+    ("হামিদ কে?", .bengali), ("హమీద్ ఎవరు?", .telugu), ("હામિદ કોણ છે?", .gujarati),
+    ("ਹਾਮਿਦ ਕੌਣ ਹੈ?", .punjabi), ("ହମିଦ୍ କିଏ?", .odia), ("ಹಮೀದ್ ಯಾರು?", .kannada),
+    ("ഹമീദ് ആരാണ്?", .malayalam),
+  ]) func areKnownByTheirLetters(_ words: String, _ tongue: Tongue) {
+    #expect(Tongue.of(words, usual: .english) == tongue)
+  }
+
+  @Test func marathiStaysMarathi() {
+    #expect(Tongue.of("हामिद कोण आहे?", usual: .marathi) == .marathi)
+    #expect(Tongue.of("१२३ ?!", usual: .tamil) == .tamil)
+  }
+}
+
+@Suite struct Diaries {
+  private let india: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "Asia/Kolkata")!
+    return calendar
+  }()
+  private func moment(_ text: String) -> Date { try! Date(text, strategy: .iso8601) }
+
+  @Test func asksInTheEveningOfTheDay() {
+    let noon = moment("2026-12-28T12:00:00+05:30")
+    let ready = { Diary.ready(in: $0, from: noon, calendar: india) }
+    #expect(ready(0) == moment("2026-12-28T18:00:00+05:30"))
+    #expect(ready(1) == moment("2026-12-29T18:00:00+05:30"))
+    #expect(ready(-4) == ready(0) && ready(400) == ready(14))
+    // Told at five, he does not ask at six.
+    let late = moment("2026-12-28T17:00:00+05:30")
+    #expect(Diary.ready(in: 0, from: late, calendar: india) == late.addingTimeInterval(3 * 3600))
+  }
+
+  @Test func readsWhatHeChoseToRemember() throws {
+    let call = Sarvam.Call(
+      name: "remember",
+      arguments: [
+        "note": .text("इंटरव्यू"), "question": .text("इंटरव्यू कैसा रहा?"),
+        "question_english": .text("How did the interview go?"), "days": .text("1"),
+      ])
+    let note = try #require(Diary.Note(call))
+    #expect(note.english == "How did the interview go?" && note.ready > .now)
+    #expect(Diary.Note(.init(name: "remember")) == nil)
+    #expect(Diary.Note(.init(name: "open_page", arguments: call.arguments)) == nil)
+  }
+
+  @Test func offersTheBookOnAnotherDayAndOnce() {
+    var diary = Diary()
+    diary.leave("ईदगाह", at: 4, on: 10)
+    diary.leave("नशा", at: 9, on: 10)
+    diary.leave("ईदगाह", at: 30, on: 10)
+    #expect(diary.waiting(on: 10) == nil)
+    #expect(diary.waiting(on: 11)?.title == "ईदगाह" && diary.waiting(on: 11)?.sentence == 30)
+    diary.leave("ईदगाह", at: 30, on: 11)
+    #expect(diary.waiting(on: 11) == nil && diary.waiting(on: 12) != nil)
+    diary.finish("ईदगाह")
+    #expect(diary.waiting(on: 12)?.title == "नशा" && diary.finished == ["ईदगाह"])
+  }
+
+  @MainActor @Test func comesBackWithTheQuestionAndForgetsOnRequest() throws {
+    let name = "munshi-test-\(UUID().uuidString)"
+    let shelf = try #require(UserDefaults(suiteName: name))
+    defer { shelf.removePersistentDomain(forName: name) }
+    var diary = Diary()
+    let note = Diary.Note(
+      text: "इंटरव्यू", question: "कैसा रहा?", english: "How did it go?", ready: .now)
+    diary.write(note)
+    diary.leave("ईदगाह", at: 30, on: 0)
+    diary.save(to: shelf)
+
+    let talk = Conversation(key: { nil }, shelf: shelf)
+    #expect(talk.comeBack() && talk.page == .checking(note))
+    // Nobody answered: later, not now.
+    #expect(talk.diary.due() == nil && talk.diary.notes.count == 1)
+    talk.close()
+    #expect(talk.diary.notes.isEmpty)
+    #expect(talk.comeBack())
+    guard case .returning(let left, let book) = talk.page else {
+      Issue.record("No bookmark: \(String(describing: talk.page))")
+      return
+    }
+    #expect(left.sentence == 30 && book.title == "ईदगाह")
+    talk.forgetEverything()
+    #expect(Diary.load(from: shelf).isEmpty)
+  }
+}
+
 /// Real calls, a few paise each: `SARVAM_API_KEY=… swift test --filter Live`.
 private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
 
@@ -276,6 +459,18 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
     )
   }
 
+  @Test func picksWhatAFriendWouldDo() async throws {
+    let names = { (words: String) in
+      Set(try await sarvam.choose(from: Persona.day, note: "आज सोमवार है।", for: words).map(\.name))
+    }
+    #expect(try await names("कल मेरा इंटरव्यू है, डर लग रहा है").isSuperset(of: ["open_page"]))
+    #expect(try await names("नमस्ते मुंशी जी") == ["just_talk"])
+    let asked = try await sarvam.choose(from: Persona.reader, for: "महाजन का मतलब क्या है?")
+    #expect(asked.first?.name == "explain")
+    let enough = try await sarvam.choose(from: Persona.reader, for: "बस, आज इतना ही")
+    #expect(enough.first?.name == "close_book")
+  }
+
   @Test func judgesAnAnswer() async throws {
     let story = try #require(Library.story("idgah"))
     for (words, verdict) in [("दादी की उँगलियाँ जल जाती थीं", Verdict.right), ("I forgot", .unsure)] {
@@ -304,7 +499,37 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
 @MainActor
 @Suite(.serialized, .enabled(if: album != nil)) struct Pictures {
   init() {
-    CTFontManagerRegisterFontsForURL(Library.url("Kalam-Regular", "ttf") as CFURL, .process, nil)
+    Library.registerFonts()
+  }
+
+  @Test func anOpenBook() throws {
+    let book = try #require(Shelf.book("पूस की रात"))
+    let type = Typesetting(book)
+    let cold = try #require(book.sentences.firstIndex { $0.text.contains("विजय-गर्व") })
+    let draw = { (sentence: Int, state: Reading.State, name: String) in
+      let reading = Reading(
+        book, from: sentence, sarvam: Sarvam(key: "none"), shelf: Self.scratch, state: state)
+      try save(BookView(reading: reading, type: type), as: name)
+    }
+    try draw(0, .paused, "book-first")
+    try draw(cold, .reading, "book-page")
+    try draw(cold, .offering, "book-offer")
+    let reading = Reading(
+      book, from: cold, sarvam: Sarvam(key: "none"), shelf: Self.scratch, state: .reading)
+    try save(
+      VStack(alignment: .leading, spacing: 0) {
+        Puppet(act: .talk)
+          .frame(width: Flipbook.size.width, height: Flipbook.size.height)
+          .padding(.init(top: 0, leading: 150, bottom: -25, trailing: 0))
+          .zIndex(1)
+        BookView(reading: reading, type: type)
+      }, as: "book-with-him")
+    let long = try #require(Shelf.books.max { $0.words < $1.words })
+    let began = Date.now
+    let far = Typesetting(long)
+    print("\(long.name), \(long.words) words, set in \(Date.now.timeIntervalSince(began)) s")
+    let later = Reading(long, from: 400, sarvam: Sarvam(key: "none"), shelf: Self.scratch)
+    try save(BookView(reading: later, type: far), as: "book-long")
   }
 
   private func draw(_ talk: Conversation, _ act: Act, as name: String) throws {
@@ -315,7 +540,11 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
         .padding(.leading, 136 - Flipbook.size.width / 2)
         .padding(.top, -40)
     }
-    .background(Color(red: 0.718, green: 0.757, blue: 1))
+    try save(scene, as: name)
+  }
+
+  private func save(_ scene: some View, as name: String) throws {
+    let scene = scene.background(Color(red: 0.718, green: 0.757, blue: 1))
     let view = NSHostingView(rootView: scene)
     view.frame = NSRect(origin: .zero, size: view.fittingSize)
     let window = NSWindow(
@@ -387,6 +616,48 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
     #expect(talk.page == .helpline)
     try draw(talk, .listen, as: "help")
     talk.close()
+  }
+
+  /// Needs a website with the library: `SITE=http://localhost:3100` for the one on this Mac.
+  @Test(.enabled(if: key != nil)) func opensThePageAndExplainsIt() async throws {
+    let talk = Conversation(key: { key }, shelf: Self.scratch)
+    talk.forgetEverything()
+    talk.send("कल मेरा इंटरव्यू है और आज बॉस ने सबके सामने डाँट दिया")
+    let began = Date.now
+    while talk.page == .thinking { try await Task.sleep(for: .milliseconds(50)) }
+    let reading = try #require(talk.reading)
+    print("opened \(reading.book.name) after \(Date.now.timeIntervalSince(began)) s")
+    print(reading.opening?.hindi ?? "-", reading.opening?.english ?? "-", separator: "\n")
+    let note = try #require(talk.diary.notes.first)
+    print("will ask \(note.when): \(note.question) \(note.english)")
+    let type = Typesetting(reading.book)
+    let keep = { (name: String) in
+      try save(BookView(reading: reading, type: type), as: name)
+    }
+    #expect(reading.state == .opening && talk.page == nil)
+    try keep("live-opening")
+    while reading.state == .opening { try await Task.sleep(for: .milliseconds(50)) }
+    #expect(reading.state == .reading)
+    print("reads: \(reading.book.text(reading.now))")
+    try await Task.sleep(for: .seconds(1.5))
+    #expect(reading.mouth > 0)
+
+    for (question, tongue) in [("Why does he not answer back?", Tongue.english), ("இவர் ஏன் பயப்படுகிறார்?", .tamil)] {
+      let line = reading.now
+      reading.ask(question)
+      while [.thinking, .reading].contains(reading.state) {
+        try await Task.sleep(for: .milliseconds(50))
+      }
+      #expect(reading.state == .explaining && reading.tongue == tongue)
+      print("\(question)\n  \(reading.aside?.answer ?? "-")")
+      try keep("live-\(tongue.name.lowercased())")
+      while reading.state == .explaining { try await Task.sleep(for: .milliseconds(50)) }
+      #expect(reading.state == .reading && reading.now == line)
+    }
+    #expect(talk.diary.bookmarks.last?.title == reading.book.title)
+    reading.close()
+    #expect(talk.reading == nil)
+    talk.forgetEverything()
   }
 
   /// Never the shelf of somebody who has the app.

@@ -1,5 +1,12 @@
 import { expect, it } from "vitest";
 import {
+  AHEAD,
+  day,
+  EXPLAINING,
+  OPENING,
+  READER,
+} from "@/lib/munshi/companion";
+import {
   persona,
   QUESTIONS,
   RECALL_QUESTIONS,
@@ -12,6 +19,7 @@ import {
 import { STORY_IDS } from "@/lib/stories/catalog";
 import { LINES } from "@/lib/stories/lines";
 import { RECALL } from "@/lib/stories/recall";
+import books from "../mac/Sources/MunshiJi/Resources/books.json";
 import character from "../mac/Sources/MunshiJi/Resources/persona.json";
 import quotes from "../mac/Sources/MunshiJi/Resources/quotes.json";
 import stories from "../mac/Sources/MunshiJi/Resources/stories.json";
@@ -27,6 +35,11 @@ it("Munshi ji is the same on the Mac as on the website", () => {
     questions: QUESTIONS,
     recallQuestions: RECALL_QUESTIONS,
     recallState: RECALL_STATE,
+    ahead: AHEAD,
+    day: day(books.map(({ title }) => title)),
+    reader: READER,
+    opening: OPENING,
+    explaining: EXPLAINING,
   });
   expect(quotes).toEqual(LINES);
   expect(stories.map(({ id }) => id)).toEqual(STORY_IDS);
