@@ -30,8 +30,8 @@ const QUESTIONS: Question[] = [
       "Where do my voice and my letter go?",
     ],
     answer: [
-      "Sarvam AI के पास, ताकि आवाज़ लिखी जा सके और जवाब बन सके। मुंशी जी को बातें बस इसी टैब में याद रहती हैं। हम अपने पास न चिट्ठी रखते हैं, न आवाज़। वीडियो भी आपके ही फ़ोन में बनता है, इसलिए रील सिर्फ़ आपके पास होती है।",
-      "To Sarvam AI, to turn your voice into words and to answer you. Munshi ji remembers the conversation only while this tab is open. We keep neither the letter nor the voice. The video is made on your own phone, so the reel exists only with you.",
+      "Sarvam AI के पास, ताकि आवाज़ लिखी जा सके और जवाब बन सके। मुंशी जी को बातें बस इसी टैब में याद रहती हैं। कौन सी कहानियाँ सुनीं, सिर्फ़ यह आपके अपने ब्राउज़र में लिखा रहता है, ताकि वे अगले दिन पूछ सकें। हम अपने पास न चिट्ठी रखते हैं, न आवाज़। वीडियो भी आपके ही फ़ोन में बनता है, इसलिए रील सिर्फ़ आपके पास होती है।",
+      "To Sarvam AI, to turn your voice into words and to answer you. Munshi ji remembers the conversation only while this tab is open. Your own browser keeps the names of the stories you heard, so that he can ask about them another day. We keep neither the letter nor the voice. The video is made on your own phone, so the reel exists only with you.",
     ],
   },
   {
@@ -49,6 +49,13 @@ const QUESTIONS: Question[] = [
     answer: [
       "हाँ। बात करने और रील बनाने की एक छोटी सी हद है, ताकि सबकी बारी आए। ज़्यादा बात करनी हो तो Mac ऐप लीजिए, वह आपकी अपनी Sarvam चाबी से चलता है। चौदहों रील और सब कहानियाँ जितनी बार चाहें देखिए, पढ़िए।",
       "Yes. The site has a small limit on talking and making reels, so that everyone gets a turn. If you want to talk more, take the Mac app, which runs on your own Sarvam key. All fourteen reels and every story are yours as often as you like.",
+    ],
+  },
+  {
+    ask: ["कहानी याद कैसे रहेगी?", "How does he help me remember a story?"],
+    answer: [
+      "वे लौटकर पूछते हैं। कहानी सुनने के अगले दिन एक सवाल, सही बताया तो तीन दिन बाद फिर, और फिर सात दिन बाद। भूल गए तो डाँटते नहीं, एक इशारा देते हैं। जो कहानी याद रह जाए, उस पर मुहर लग जाती है।",
+      "He comes back and asks. One question the day after a story, another three days after you get it right, and the last one a week later. If you forgot, he gives you a hint, not a scolding. A story you remember gets a stamp on the washing line.",
     ],
   },
   {

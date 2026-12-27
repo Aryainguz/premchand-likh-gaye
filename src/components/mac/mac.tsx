@@ -42,8 +42,8 @@ export function Mac() {
         </h2>
         <p className={styles.lead}>
           <Say
-            hi="Mac के लिए छोटा सा ऐप। वे आपके Dock पर रहते हैं, आपकी खिड़कियों पर चढ़ते हैं, और थके हुए दिन में कुछ अच्छा सुना देते हैं।"
-            en="A small app for your Mac. He lives on your Dock, climbs onto your windows, and says something good on a tired day."
+            hi="Mac के लिए छोटा सा ऐप। वे आपके Dock पर रहते हैं, आपकी खिड़कियों पर चढ़ते हैं, थके हुए दिन में कुछ अच्छा सुना देते हैं, और अगले दिन लौटकर पूछते हैं कि कहानी याद है या नहीं।"
+            en="A small app for your Mac. He lives on your Dock, climbs onto your windows, says something good on a tired day, and comes back the next day to ask if you remember the story."
           />
         </p>
         <ol className={styles.steps}>

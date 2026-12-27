@@ -12,6 +12,7 @@ import { Bubble } from "./bubble";
 import styles from "./hero.module.css";
 import { Munshi } from "./munshi";
 import { Postcard } from "./postcard";
+import { rememberTelling } from "./use-memory";
 import { useMunshi } from "./use-munshi";
 
 /** What people ask him first, in the reader's language. */
@@ -101,8 +102,11 @@ export function Hero() {
           }}
           onFilm={({ story }) => {
             hush();
-            if (story) void play(() => openFilm(story));
+            if (!story) return;
+            rememberTelling(story);
+            void play(() => openFilm(story));
           }}
+          onTomorrow={munshi.comeBack}
         />
         <Munshi
           doing={doing}
@@ -116,6 +120,7 @@ export function Hero() {
         <Postcard
           sent={theatre.show.step !== "closed"}
           thinking={doing === "thinking"}
+          answering={said?.asking !== undefined}
           onAsk={munshi.ask}
           onDay={sendDay}
           onListening={(level) => {

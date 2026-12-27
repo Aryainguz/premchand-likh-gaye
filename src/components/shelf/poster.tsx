@@ -12,11 +12,13 @@ import styles from "./shelf.module.css";
 
 interface PosterProps {
   story: StoryId;
+  /** The visitor could answer his question about it. */
+  remembered: boolean;
   onWatch: () => void;
 }
 
 /** A still that starts to move, without sound, while it is pointed at. */
-export function Poster({ story, onWatch }: PosterProps) {
+export function Poster({ story, remembered, onWatch }: PosterProps) {
   const video = useRef<HTMLVideoElement>(null);
   const language = useLanguage();
   const { slug, title, year, hook } = STORIES[story];
@@ -62,6 +64,11 @@ export function Poster({ story, onWatch }: PosterProps) {
             <path d="M20 12 L52 32 L20 52 Z" />
           </svg>
         </button>
+        {remembered && (
+          <span className={styles.stamp}>
+            <Say hi="याद है" en="Remembered" />
+          </span>
+        )}
         <div className={styles.label}>
           <strong>
             <StoryTitle id={story} />, {year}

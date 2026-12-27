@@ -32,6 +32,10 @@ const EXAMPLES: Record<Language, string[]> = {
     "இன்று சம்பளம் வந்தது, மாலைக்குள் போய்விட்டது.",
   ],
 };
+const ANSWER: Record<Language, string> = {
+  en: "Because… (say it aloud, or write it)",
+  hi: "क्योंकि… (बोलकर या लिखकर बताइए)",
+};
 const LISTENING: Record<Language, string> = {
   en: "Listening…",
   hi: "सुन रहे हैं…",
@@ -64,6 +68,8 @@ interface PostcardProps {
   /** A letter has just left for the theatre. */
   sent: boolean;
   thinking: boolean;
+  /** He has just asked a question about a story. */
+  answering: boolean;
   /** Resolves to true once he has answered, and the card can be wiped clean. */
   onAsk: (words: string) => Promise<boolean>;
   onDay: (day: string) => void;
@@ -77,6 +83,7 @@ const FROM_THE_MAC = "#din=";
 export function Postcard({
   sent,
   thinking,
+  answering,
   onAsk,
   onDay,
   onListening,
@@ -175,7 +182,9 @@ export function Postcard({
           placeholder={
             mic === "on"
               ? LISTENING[language]
-              : examples[example % examples.length]
+              : answering
+                ? ANSWER[language]
+                : examples[example % examples.length]
           }
           onChange={(event) => setDay(event.target.value)}
           onKeyDown={(event) => {
