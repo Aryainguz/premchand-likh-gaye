@@ -1,10 +1,11 @@
 import { expect, it } from "vitest";
 import {
   AHEAD,
+  ASKED,
   CAREFULLY,
+  DICTIONARY,
   day,
   EXPLAINING,
-  LATER,
   OPENING,
   READER,
   TRUTH,
@@ -20,6 +21,7 @@ import {
   TWO_LINES,
 } from "@/lib/munshi/persona";
 import { STORY_IDS } from "@/lib/stories/catalog";
+import { HARD_WORDS, OLD_WORDS } from "@/lib/stories/hard-words";
 import { LINES } from "@/lib/stories/lines";
 import { RECALL } from "@/lib/stories/recall";
 import books from "../mac/Sources/MunshiJi/Resources/books.json";
@@ -44,7 +46,9 @@ it("Munshi ji is the same on the Mac as on the website", () => {
     opening: OPENING,
     explaining: EXPLAINING,
     carefully: CAREFULLY,
-    later: LATER,
+    dictionary: DICTIONARY,
+    oldWords: { everywhere: OLD_WORDS, ...HARD_WORDS },
+    asked: ASKED,
     truth: TRUTH,
   });
   expect(quotes).toEqual(LINES);

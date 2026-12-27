@@ -82,6 +82,9 @@ struct Bubble: View {
         words(answer.hindi, answer.english)
         if let story = hint.story, hint.verdict?.knows == true { remembered(story) }
         if let promise = talk.promise { Promise(note: promise) }
+        if let (left, book) = talk.left {
+          Pill(label: "Read on in \(book.name)", isMain: true) { talk.open(book, from: left.sentence) }
+        }
         if let story = hint.story {
           if let book = Shelf.book(of: story) {
             Pill(label: "Read \(story.name) with me", isMain: true) { talk.open(book) }

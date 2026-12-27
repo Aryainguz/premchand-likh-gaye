@@ -9,10 +9,11 @@ import { createCanvas, loadImage } from "@napi-rs/canvas";
 import sharp from "sharp";
 import {
   AHEAD,
+  ASKED,
   CAREFULLY,
+  DICTIONARY,
   day,
   EXPLAINING,
-  LATER,
   OPENING,
   READER,
   TRUTH,
@@ -33,6 +34,7 @@ import { POSES_PER_SECOND } from "@/lib/reel/motion";
 import { type Act, drawHead, drawPuppet } from "@/lib/reel/puppet";
 import type { Mood } from "@/lib/reel/vocabulary";
 import { romanTitle, STORIES, STORY_IDS } from "@/lib/stories/catalog";
+import { HARD_WORDS, OLD_WORDS } from "@/lib/stories/hard-words";
 import { LINES } from "@/lib/stories/lines";
 import { RECALL } from "@/lib/stories/recall";
 import { dressed, MUNSHI } from "../art/munshi";
@@ -181,7 +183,9 @@ await Promise.all([
     opening: OPENING,
     explaining: EXPLAINING,
     carefully: CAREFULLY,
-    later: LATER,
+    dictionary: DICTIONARY,
+    oldWords: { everywhere: OLD_WORDS, ...HARD_WORDS },
+    asked: ASKED,
     truth: TRUTH,
   }),
   book(

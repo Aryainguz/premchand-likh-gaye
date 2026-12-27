@@ -27,6 +27,8 @@ final class Conversation {
   private(set) var reading: Reading?
   /// What he has just promised to ask about, shown under his answer.
   private(set) var promise: Diary.Note?
+  /// The book they were in the middle of, offered again after a question from the diary.
+  private(set) var left: (Diary.Bookmark, Book)?
   private(set) var checkingKey = false
   private(set) var keyProblem: String?
   private(set) var level = 0.0
@@ -250,13 +252,16 @@ final class Conversation {
 
   private func answer(_ words: String, with sarvam: Sarvam) async throws {
     let message = try await inHindi(words, sarvam)
+    let isNews = asked != nil
     recallWhatHeAsked()
     async let choice = choose(from: Persona.day, for: message, sarvam)
-    guard let hint = try await read(message, sarvam) else {
+    guard var hint = try await read(message, sarvam) else {
       said = []
       question = nil
       return turn(to: .helpline)
     }
+    // Somebody who tells him how it went wants to be heard, not to be sent to a new story.
+    if isNews, hint.task != .story { (hint.story, hint.line) = (nil, nil) }
     // Whoever has lost somebody, or answers his question, needs him and not his tools.
     let calls = [.grief, .recall].contains(hint.task) ? [] : await choice
     let wish = hint.task == .story ? nil : calls.first { $0.name == "open_page" }
@@ -274,6 +279,7 @@ final class Conversation {
     // Whoever has forgotten may try again. Anything else closes the question.
     question = hint.verdict?.knows == false ? hint.story : nil
     asked = nil
+    left = isNews ? diary.bookmarks.last.flatMap { mark in Shelf.book(mark.title).map { (mark, $0) } } : nil
     page = .answer(answer, to: words, hint: hint)
 
     let lips = Task {
@@ -465,6 +471,7 @@ final class Conversation {
     leaving?.cancel()
     voice.hush()
     if next == nil { promise = nil }
+    left = nil
     page = next
     if case .trouble = next { leave(after: .seconds(12)) }
     if let time { leave(after: time) }

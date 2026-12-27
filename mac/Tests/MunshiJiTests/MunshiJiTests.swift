@@ -302,6 +302,18 @@ import Testing
     #expect(!letter.content.contains(book.sentences[now.upperBound + 1].text))
   }
 
+  @MainActor @Test func looksUpOldWords() throws {
+    let poos = try #require(Shelf.book("पूस की रात"))
+    let page = "हार में जबरा सोया था, जहाँ पछुआ चलती थी।"
+    let known = Persona.known(on: page, of: Shelf.story(of: poos))
+    #expect(Persona.known(on: "मिसलें लेकर चपरासी आया", of: nil).count == 2)
+    #expect(known.contains("हार = गाँव से दूर के खेत"))
+    // A lost game somewhere else is no field.
+    #expect(Persona.known(on: "हार गया", of: nil).isEmpty)
+    #expect(Reading.meaning(in: "मिसल = file\nANSWER: A file.\n\nPAGE: …") == "A file.")
+    #expect(Reading.meaning(in: "ANSWER:\nA file.") == "A file.")
+  }
+
   @Test func knowsWhoIsWhoAmongThoseWeHaveMet() throws {
     for (title, people) in Shelf.people {
       let book = try #require(Shelf.book(title))
@@ -493,14 +505,21 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
       print("\(question)\n  \(answer)")
       return answer
     }
-    async let scared = ask("पत्नी से पति", "कोई तलवार सिर पर लटक", "Why is he so scared of the sahib?", .english)
+    async let scared = ask("पत्नी से पति", "कोई तलवार सिर पर लटक", "Wait, why is he so scared of the sahib?", .english)
     async let money = ask("पूस की रात", "कम्मल", "Who wants the money, and what was it for?", .english)
     async let ending = ask("ईदगाह", "चिमटे", "Will his grandmother be angry?", .english)
-    async let word = ask("पत्नी से पति", "कोई तलवार सिर पर लटक", "चपरासी का मतलब क्या है?", .hindi)
+    async let word = ask("पत्नी से पति", "कोई तलवार सिर पर लटक", "मिसलें का मतलब?", .hindi)
+    async let tamil = ask("पत्नी से पति", "कोई तलवार सिर पर लटक", "முன்ஷி ஜி, சப்ராசி என்றால் என்ன?", .tamil)
+    async let field = ask("पूस की रात", "कम्मल", "What does haar mean here?", .english)
+    async let fever = ask("पत्नी से पति", "जूड़ी", "What is judi?", .english)
+    #expect(try await field.contains(/field|farm|land/))
+    #expect(try await fever.contains(/fever|malaria|shiver|chill/))
     #expect(try await scared.contains(/wife|Godavari/))
     #expect(try await money.contains(/Sahna|moneylender/))
-    #expect(try await ending.contains(/find out|read on|see/))
-    #expect(try await !word.isEmpty)
+    #expect(try await ending.contains(/find out|read|see|know yet/))
+    #expect(try await word.contains(/फ़ाइ|फाइ|काग|दस्तावे/))
+    #expect(try await tamil.contains(/உதவியாள|பணியாள|ஊழிய|பியூ/))
+    #expect(try await !tamil.contains(/குமாஸ்|எழுத்த/))
   }
 
   @Test func judgesAnAnswer() async throws {

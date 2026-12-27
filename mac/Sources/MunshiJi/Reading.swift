@@ -221,9 +221,12 @@ final class Reading {
     of question: String, in book: Book, at now: ClosedRange<Int>, tongue: Tongue, by sarvam: Sarvam
   ) async throws -> String {
     let read = pages(of: book, to: now)
-    let odds = try? await sarvam.decide("TEXT: \(read)\n\nQUESTION: \(question)", Persona.later)
-    let (system, letter) = letter(
-      question, in: book, at: now, tongue: tongue, isLater: Persona.isLater(odds ?? [:]))
+    let odds = try? await sarvam.decide("TEXT: \(read)\n\nQUESTION: \(question)", Persona.asked)
+    let asked = Persona.asked(from: odds ?? [:])
+    if asked == .word {
+      return meaning(in: try await sarvam.reply(to: lookUp(question, in: book, at: now, tongue: tongue), exact: true))
+    }
+    let (system, letter) = letter(question, in: book, at: now, tongue: tongue, asked: asked)
     let drafts: [(String, Double)] = await withTaskGroup(of: (String, Double)?.self) { group in
       for _ in 0..<3 {
         group.addTask {
@@ -252,7 +255,7 @@ final class Reading {
 
   static func letter(
     _ question: String, in book: Book, at now: ClosedRange<Int>, tongue: Tongue,
-    isLater: Bool = false
+    asked: Persona.Asked = .why
   ) -> (Sarvam.Line, Sarvam.Line) {
     let near = max(0, now.lowerBound - 3)...now.upperBound
     let content = """
@@ -261,7 +264,7 @@ final class Reading {
       THIS PAGE: \(book.text(near))
       PEOPLE: \(book.people(to: now.upperBound).joined(separator: "; "))
       QUESTION: \(question)
-      \(isLater ? Persona.notYet : Persona.carefully)
+      \(Persona.carefully(asked))
       """
     return (
       .init(
@@ -269,6 +272,28 @@ final class Reading {
         content: Persona.explaining.replacingOccurrences(of: "{language}", with: tongue.name)),
       .init(role: "user", content: content)
     )
+  }
+
+  /// Asks for the meaning of a word like in a dictionary, with the page but without the story.
+  /// Somebody who asks can see the whole page, also what he has not read yet.
+  static func lookUp(
+    _ question: String, in book: Book, at now: ClosedRange<Int>, tongue: Tongue
+  ) -> [Sarvam.Line] {
+    let page = book.text(max(0, now.lowerBound - 14)...now.upperBound + 8)
+    let known = Persona.known(on: page, of: Shelf.story(of: book)).joined(separator: "; ")
+    return [
+      .init(
+        role: "system",
+        content: Persona.dictionary.replacingOccurrences(of: "{language}", with: tongue.name)),
+      .init(role: "user", content: "PAGE: \(page)\nKNOWN: \(known)\nQUESTION: \(question)"),
+    ]
+  }
+
+  /// Only what is for the reader: the line after "ANSWER:", without what may follow it.
+  static func meaning(in reply: String) -> String {
+    let answer = reply.range(of: "ANSWER:").map { reply[$0.upperBound...] } ?? reply[...]
+    return answer.split(whereSeparator: \.isNewline)
+      .map { $0.trimmingCharacters(in: .whitespaces) }.first { !$0.isEmpty } ?? ""
   }
 
   private func say(_ sound: Data) async throws {
