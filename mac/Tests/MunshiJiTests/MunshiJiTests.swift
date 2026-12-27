@@ -516,14 +516,7 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
     try draw(cold, .offering, "book-offer")
     let reading = Reading(
       book, from: cold, sarvam: Sarvam(key: "none"), shelf: Self.scratch, state: .reading)
-    try save(
-      VStack(alignment: .leading, spacing: 0) {
-        Puppet(act: .talk)
-          .frame(width: Flipbook.size.width, height: Flipbook.size.height)
-          .padding(.init(top: 0, leading: 150, bottom: -25, trailing: 0))
-          .zIndex(1)
-        BookView(reading: reading, type: type)
-      }, as: "book-with-him")
+    try saveWithHim(reading, type, as: "book-with-him")
     let long = try #require(Shelf.books.max { $0.words < $1.words })
     let began = Date.now
     let far = Typesetting(long)
@@ -543,12 +536,28 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
     try save(scene, as: name)
   }
 
-  private func save(_ scene: some View, as name: String) throws {
-    let scene = scene.background(Color(red: 0.718, green: 0.757, blue: 1))
+  /// He stands on the book he reads from. Drawn on nothing, for the website.
+  private func saveWithHim(_ reading: Reading, _ type: Typesetting, as name: String) throws {
+    let scene = VStack(alignment: .leading, spacing: 0) {
+      Puppet(act: .talk)
+        .frame(width: Flipbook.size.width, height: Flipbook.size.height)
+        .padding(.init(top: 0, leading: 150, bottom: -25, trailing: 0))
+        .zIndex(1)
+      BookView(reading: reading, type: type)
+    }
+    try save(scene, as: name, on: .clear)
+  }
+
+  private func save(
+    _ scene: some View, as name: String, on table: Color = Color(red: 0.718, green: 0.757, blue: 1)
+  ) throws {
+    let scene = scene.background(table)
     let view = NSHostingView(rootView: scene)
     view.frame = NSRect(origin: .zero, size: view.fittingSize)
     let window = NSWindow(
       contentRect: view.frame, styleMask: .borderless, backing: .buffered, defer: false)
+    window.isOpaque = table != .clear
+    if table == .clear { window.backgroundColor = .clear }
     window.contentView = view
     view.layoutSubtreeIfNeeded()
     let picture = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
@@ -622,7 +631,7 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
   @Test(.enabled(if: key != nil)) func opensThePageAndExplainsIt() async throws {
     let talk = Conversation(key: { key }, shelf: Self.scratch)
     talk.forgetEverything()
-    talk.send("कल मेरा इंटरव्यू है और आज बॉस ने सबके सामने डाँट दिया")
+    talk.send("My interview is tomorrow and I am so scared")
     let began = Date.now
     while talk.page == .thinking { try await Task.sleep(for: .milliseconds(50)) }
     let reading = try #require(talk.reading)
@@ -631,9 +640,7 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
     let note = try #require(talk.diary.notes.first)
     print("will ask \(note.when): \(note.question) \(note.english)")
     let type = Typesetting(reading.book)
-    let keep = { (name: String) in
-      try save(BookView(reading: reading, type: type), as: name)
-    }
+    let keep = { (name: String) in try saveWithHim(reading, type, as: name) }
     #expect(reading.state == .opening && talk.page == nil)
     try keep("live-opening")
     while reading.state == .opening { try await Task.sleep(for: .milliseconds(50)) }
@@ -642,7 +649,7 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
     try await Task.sleep(for: .seconds(1.5))
     #expect(reading.mouth > 0)
 
-    for (question, tongue) in [("Why does he not answer back?", Tongue.english), ("இவர் ஏன் பயப்படுகிறார்?", .tamil)] {
+    for (question, tongue) in [("Why is he so scared of the sahib?", Tongue.english), ("இவர் ஏன் பயப்படுகிறார்?", .tamil)] {
       let line = reading.now
       reading.ask(question)
       while [.thinking, .reading].contains(reading.state) {

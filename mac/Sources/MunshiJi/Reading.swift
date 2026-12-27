@@ -162,6 +162,7 @@ final class Reading {
       now = breath
       onProgress?(breath.lowerBound)
       let words = try await recording.value
+      try Task.checkCancellation()
       state = .reading
       try await say(words)
       if let end = offerAfter, breath.upperBound >= end {
@@ -204,10 +205,11 @@ final class Reading {
   private func explain(_ question: String, as shown: String) async throws {
     aside = (shown, "")
     let (system, letter) = Self.letter(question, in: book, at: now, tongue: tongue)
-    let answer = try await sarvam.reply(to: [system, letter])
+    let answer = try await sarvam.reply(to: [system, letter], exact: true)
       .trimmingCharacters(in: .whitespacesAndNewlines)
     guard !answer.isEmpty else { throw Sarvam.Trouble.busy }
     let sound = try await sarvam.speak(answer, in: tongue)
+    try Task.checkCancellation()
     aside = (shown, answer)
     state = .explaining
     try await say(sound)

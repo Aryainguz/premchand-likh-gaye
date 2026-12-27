@@ -85,13 +85,16 @@ final class Mouth {
     min(1, max(0, Double(decibels + 38) / 26))
   }
 
-  /// Returns when the line is over, or at once if it is cut off.
+  /// Returns when the line is over. If somebody cuts him off it throws, so that whoever
+  /// asked for the line does not go on to the next one.
   func say(_ sound: Data) async throws {
+    try Task.checkCancellation()
     let player = try AVAudioPlayer(data: sound)
     player.isMeteringEnabled = true
     self.player = player
     player.play()
     while player.isPlaying { try await Task.sleep(for: .milliseconds(80)) }
+    try Task.checkCancellation()
   }
 
   func hush() {

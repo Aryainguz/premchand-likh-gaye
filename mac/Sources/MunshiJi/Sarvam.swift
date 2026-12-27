@@ -35,12 +35,12 @@ struct Sarvam: Sendable {
     return heard.transcript.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
-  /// Sarvam 105B, in its conversational form.
-  func reply(to lines: [Line]) async throws -> String {
+  /// Sarvam 105B, in its conversational form. Told to be exact, it keeps closer to the text.
+  func reply(to lines: [Line], exact: Bool = false) async throws -> String {
     struct Ask: Encodable {
       let model = "sarvam-105b-conversations"
       let messages: [Line]
-      let temperature = 0.6
+      let temperature: Double
       let max_tokens = 520
     }
     struct Answer: Decodable {
@@ -48,7 +48,7 @@ struct Sarvam: Sendable {
       struct Message: Decodable { let content: String? }
       let choices: [Choice]
     }
-    let answer: Answer = try await post("v2/chat/completions", json: Ask(messages: lines))
+    let answer: Answer = try await post("v2/chat/completions", json: Ask(messages: lines, temperature: exact ? 0.2 : 0.6))
     return answer.choices.first?.message.content ?? ""
   }
 
