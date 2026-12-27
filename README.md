@@ -17,8 +17,9 @@ day and not from a list of titles, so that the first page you read is already ab
   up as he says it. Interrupt him, by voice or in writing, and he explains the page in the language you
   asked in, then goes on from the same line.
 - **Talk** (Mac and web). He listens, picks the story that fits, and brings someone from it along.
-- **Remember.** Said that you have an interview tomorrow? He asks how it went. He also asks about the story he left unfinished. Get it right
-  and he asks again after three days, then seven. Forget, and he gives you a hint.
+- **Remember.** Said that you have an interview tomorrow? He asks how it went, and offers to read on
+  from the line where you stopped. He also asks about a story he left unfinished: get it right and he
+  asks again after three days, then seven. Forget, and he gives you a hint.
 - **Make reels.** Your own day with you as a puppet, any answer of his, or any of the fourteen
   story films. Each is a 1080×1920 MP4, made in your browser.
 - **Read on the web.** Fourteen of the stories in full, with old words explained on a tap.
@@ -109,6 +110,45 @@ does is in [mac/install.sh](mac/install.sh). To build him yourself, with Xcode 1
 ./mac/build.sh && open "mac/dist/Munshi Ji.app"
 ```
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    subgraph mac["Your Mac"]
+        app["<b>Munshi ji</b><br/>Swift, on the Dock"]
+        shelf[("77 books, his notes,<br/>your bookmarks")]
+        app --- shelf
+    end
+    subgraph web["Your browser"]
+        site["<b>The website</b><br/>puppets, stories, reels, MP4"]
+    end
+    subgraph vercel["Next.js on Vercel"]
+        page["/api/page<br/>which page fits?"]
+        talk["/api/listen, /api/talk<br/>Munshi ji on the web"]
+        reel["/api/reel<br/>your day as a reel"]
+    end
+    subgraph sarvam["Sarvam"]
+        direction TB
+        saaras["<b>Saaras v4</b> hears"]
+        prism["<b>Prism</b> decides"]
+        llm["<b>105B</b> picks the tool, writes"]
+        bulbul["<b>Bulbul v4</b> speaks"]
+        gemma["<b>EmbeddingGemma</b> compares"]
+    end
+    library[("4,019 passages<br/>ClickHouse, or the copy<br/>that ships with the site")]
+
+    app == "your voice, your own key" ==> sarvam
+    app -- "one line, never the talk" --> page
+    site --> talk & reel
+    page --> library
+    page --> gemma & prism
+    talk --> saaras & prism & llm & bulbul
+    reel --> prism & llm & bulbul
+```
+
+The Mac app talks to Sarvam directly, so what you say never passes through our server. The website uses
+our key, and has [limits](src/lib/limits.ts) for that reason.
+
 ## How he finds your page
 
 ```mermaid
@@ -145,11 +185,17 @@ Asking and reading are separate steps, each with the model that is best at it:
 
 ### When you stop him
 
-- **Nothing is given away.** The model only sees the pages up to the line being read. If Prism finds that
-  a question is about what comes later, he says that you will find out together.
-- **Three drafts, one judge.** 105B sometimes mixed up who did what in a story. Now it writes three
-  explanations at once, with a who's-who of the story beside it, and Prism, which has the same pages,
-  picks the truest. All of it takes about a second.
+Prism first says what kind of question it is, in about a tenth of a second. Each kind is answered in
+its own way:
+
+| You ask | What he does |
+| --- | --- |
+| "Why is he so scared?" | 105B writes three explanations at once, with a who's-who of the story beside it, because it sometimes mixed up who did what. Prism, which has the same pages, picks the truest |
+| "What does चपरासी mean?" | He turns into a dictionary: the page, a hand-made list of old words, and no story to guess from. You may say the word in any script |
+| "What is going on here?" | Who is on this page, what happens to them, how they feel |
+| "Will she be angry?" | He does not tell. The model only gets the pages up to this line, so he could not even if he wanted to |
+
+- **Then back to the line.** After the answer he goes on from the sentence where you stopped him.
 - **Eleven languages, one voice.** English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada,
   Malayalam, Punjabi and Odia. The book itself stays in Premchand's Hindi: he explains it and never
   replaces it.
