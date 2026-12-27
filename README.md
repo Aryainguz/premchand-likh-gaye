@@ -11,12 +11,21 @@ or a line that Premchand really wrote. Then he makes a reel of it, ready for Ins
 ![Munshi ji in front of the sun, answering a letter about a salary that is already gone](https://premchand-likh-gaye.vercel.app/readme/home.jpg)
 
 - **Talk.** He listens, picks the story that fits, and brings someone from it along.
+- **Remember.** The next day he comes back and asks about the story he left unfinished. Get it right
+  and he asks again after three days, then seven. Forget, and he gives you a hint.
 - **Make reels.** Your own day with you as a puppet, any answer of his, or any of the fourteen
   story films. Each is a 1080×1920 MP4, made in your browser.
 - **Take him home.** A small Mac app: he lives on your Dock.
 - **Read.** Every story in full, with old words explained on a tap.
 
 ![Four frames: a visitor's day, the farmer Halku who had the same night, an answer of Munshi ji's, and the film of Mantra](https://premchand-likh-gaye.vercel.app/readme/reels.jpg)
+
+### Try it in a minute
+
+1. On [the site](https://premchand-likh-gaye.vercel.app), press **Tell me a story**, or say how your day went.
+2. Press **Skip to tomorrow**. He is back, and asks about the part he had left open.
+3. Answer aloud or in writing, in your own language. Or press **I forgot, show me** to watch the film.
+4. Scroll to the washing line: a story you remember has a stamp on it.
 
 Built for the Sarvam Year-End Hackathon with four [Sarvam](https://www.sarvam.ai) models, Next.js
 and no video model at all.
@@ -28,7 +37,8 @@ curl -fsSL https://premchand-likh-gaye.vercel.app/munshi.sh | sh
 ```
 
 That is the whole installation. He walks along the Dock, climbs on to the window in front, and now
-and then says a line from one of the stories, word for word. That needs no key.
+and then says a line from one of the stories, word for word. That needs no key. Once he has told you a
+story, he comes back the next day to ask about it. The menu bar has "Skip to tomorrow" for the impatient.
 
 To talk to him, click him and paste a key from the [Sarvam dashboard](https://dashboard.sarvam.ai).
 It is checked once, stays in the Mac's Keychain and goes only to Sarvam. At Sarvam's list prices of
@@ -74,6 +84,12 @@ sequenceDiagram
 - **He gives heart before he gives a story.** Every story has one hand-written sentence for a heavy
   day ("one interview cannot decide how capable you are"). Somebody who asks for courage hears what a
   person in the story actually did, and only those of Premchand's lines that lift.
+- **He comes back.** "Read more" is half of it, and remembering is the other half. Each story has one
+  hand-written question about its ending, asked after one, three and seven days. Prism compares the
+  answer with the story: right, partly, wrong, forgotten, or not an answer at all. Only somebody who
+  knows hears the ending. Anybody else gets a hint, and the writer is not even told the answer.
+- **A bad day is never a wrong answer.** If you reply to his question with trouble at work or a death in
+  the family, he lets the story go. Danger comes before everything, however right an answer sounds.
 - **He says what he is.** A paper puppet, whose answers are written by an AI. He never claims to be
   Premchand.
 - **He follows any of eleven languages.** A message in Kannada or Bengali is first put into Hindi by
@@ -138,7 +154,8 @@ covers, the reels and the stories stay in Hindi in both.
   stop motion. The browser encodes it to a 1080×1920 MP4 itself, so the server only ever sends
   text and a few seconds of speech, which is why plain serverless functions are enough.
 - **Nothing is kept.** There is no database. Letters and recordings pass through to Sarvam and are
-  not stored by this app.
+  not stored by this app. The names of the stories you have heard are kept in your own browser, or on
+  your own Mac. They go along with a message so that he does not repeat himself, and are not stored.
 
 ## The stories
 
@@ -166,7 +183,7 @@ pnpm dev
 | `pnpm films [story…]` | Shoots the story films. Needs ffmpeg |
 | `pnpm cards` | Draws the share pictures and the icons |
 | `pnpm backstage` | Records a new real run for the home page |
-| `pnpm lines` | Records Munshi ji reading the 37 lines, so that hearing one costs nothing |
+| `pnpm lines` | Records Munshi ji reading the 37 lines and his 14 questions, so that hearing one costs nothing |
 | `pnpm mascot` | Draws Munshi ji's poses for the Mac app, and copies his character into it |
 | `swift test` in `mac` | Tests the Mac app. With a key in `SARVAM_API_KEY`, also against the real models |
 
@@ -184,7 +201,7 @@ its own.
 ```
 src/app            the pages and three API routes: /api/listen, /api/talk and /api/reel
 src/components     the page, the theatre and the story reader
-src/lib/munshi     who Munshi ji is, and how he answers
+src/lib/munshi     who Munshi ji is, how he answers, and when he asks again
 src/lib/director   a day in, a script and four voices out
 src/lib/sarvam     the only code that talks to Sarvam
 src/lib/stories    the shelf: fourteen stories, 58 turning points, 37 lines, a glossary
