@@ -1,0 +1,362 @@
+{
+  "शतरंज के खिलाड़ी": {
+    "name": "Shatranj Ke Khiladi",
+    "english": "The Chess Players"
+  },
+  "आत्माराम": {
+    "name": "Atmaram",
+    "english": "Atmaram"
+  },
+  "जुलूस": {
+    "name": "Juloos",
+    "english": "The Procession"
+  },
+  "बड़े घर की बेटी": {
+    "name": "Bade Ghar Ki Beti",
+    "english": "A Daughter of a Good House"
+  },
+  "पंच परमेश्वर": {
+    "name": "Panch Parmeshwar",
+    "english": "The Judge Is God"
+  },
+  "नशा": {
+    "name": "Nasha",
+    "english": "Intoxication"
+  },
+  "दो बैलों की कथा": {
+    "name": "Do Bailon Ki Katha",
+    "english": "The Story of Two Bullocks"
+  },
+  "ईदगाह": {
+    "name": "Idgah",
+    "english": "The Eid Fair"
+  },
+  "लॉटरी": {
+    "name": "Lottery",
+    "english": "The Lottery"
+  },
+  "क़ानूनी कुमार": {
+    "name": "Kanooni Kumar",
+    "english": "The Lawmaker"
+  },
+  "गुल्ली-डण्डा": {
+    "name": "Gulli-Danda",
+    "english": "Gulli-Danda"
+  },
+  "बड़े भाई साहब": {
+    "name": "Bade Bhai Sahab",
+    "english": "My Elder Brother"
+  },
+  "पत्नी से पति": {
+    "name": "Patni Se Pati",
+    "english": "From Wife to Husband"
+  },
+  "शराब की दूकान": {
+    "name": "Sharab Ki Dukaan",
+    "english": "The Liquor Shop"
+  },
+  "ठाकुर का कुआँ": {
+    "name": "Thakur Ka Kuan",
+    "english": "The Thakur's Well"
+  },
+  "मुक्ति-मार्ग": {
+    "name": "Mukti Marg",
+    "english": "The Road to Release"
+  },
+  "विद्रोही": {
+    "name": "Vidrohi",
+    "english": "The Rebel"
+  },
+  "रानी-सारन्धा": {
+    "name": "Rani Sarandha",
+    "english": "Queen Sarandha"
+  },
+  "गृह-नीति": {
+    "name": "Grih Neeti",
+    "english": "How to Run a Home"
+  },
+  "बालक": {
+    "name": "Balak",
+    "english": "The Child"
+  },
+  "प्रेरणा": {
+    "name": "Prerna",
+    "english": "Inspiration"
+  },
+  "लांछन": {
+    "name": "Lanchhan",
+    "english": "The Stain"
+  },
+  "कुसुम": {
+    "name": "Kusum",
+    "english": "Kusum"
+  },
+  "झाँकी": {
+    "name": "Jhanki",
+    "english": "A Glimpse"
+  },
+  "नया विवाह": {
+    "name": "Naya Vivah",
+    "english": "The New Marriage"
+  },
+  "सत्याग्रह": {
+    "name": "Satyagraha",
+    "english": "Satyagraha"
+  },
+  "सौत": {
+    "name": "Saut",
+    "english": "The Second Wife"
+  },
+  "मंत्र": {
+    "name": "Mantra",
+    "english": "The Spell"
+  },
+  "कुत्सा": {
+    "name": "Kutsa",
+    "english": "Slander"
+  },
+  "रियासत का दीवान": {
+    "name": "Riyasat Ka Deewan",
+    "english": "The Minister of the State"
+  },
+  "रामलीला": {
+    "name": "Ramlila",
+    "english": "Ramlila"
+  },
+  "बैंक का दिवाला": {
+    "name": "Bank Ka Diwala",
+    "english": "The Bank That Failed"
+  },
+  "कायर": {
+    "name": "Kayar",
+    "english": "The Coward"
+  },
+  "लाग-डाँट": {
+    "name": "Laag-Daant",
+    "english": "Rivals"
+  },
+  "डामुल का कैदी": {
+    "name": "Damul Ka Qaidi",
+    "english": "The Convict"
+  },
+  "सुभागी": {
+    "name": "Subhagi",
+    "english": "Subhagi"
+  },
+  "जेल": {
+    "name": "Jail",
+    "english": "Jail"
+  },
+  "खुदाई फौजदार": {
+    "name": "Khudai Faujdar",
+    "english": "God's Own Policeman"
+  },
+  "कप्तान-साहब": {
+    "name": "Kaptan Sahab",
+    "english": "The Captain"
+  },
+  "मोटर के छींटे": {
+    "name": "Motor Ke Chheente",
+    "english": "Splashed by a Motor Car"
+  },
+  "सज्जनता का दंड": {
+    "name": "Sajjanta Ka Dand",
+    "english": "The Price of Decency"
+  },
+  "जादू": {
+    "name": "Jadu",
+    "english": "Magic"
+  },
+  "चमत्कार": {
+    "name": "Chamatkar",
+    "english": "The Miracle"
+  },
+  "शांति": {
+    "name": "Shanti",
+    "english": "Peace"
+  },
+  "स्तीफ़ा": {
+    "name": "Isteefa",
+    "english": "The Resignation"
+  },
+  "शंखनाद": {
+    "name": "Shankhnaad",
+    "english": "The Call of the Conch"
+  },
+  "अनुभव": {
+    "name": "Anubhav",
+    "english": "Experience"
+  },
+  "पछतावा": {
+    "name": "Pachhtava",
+    "english": "Regret"
+  },
+  "मर्यादा की वेदी": {
+    "name": "Maryada Ki Vedi",
+    "english": "The Altar of Honour"
+  },
+  "वेश्या": {
+    "name": "Veshya",
+    "english": "The Courtesan"
+  },
+  "मुफ्त का यश": {
+    "name": "Muft Ka Yash",
+    "english": "Credit for Nothing"
+  },
+  "दुर्गा का मन्दिर": {
+    "name": "Durga Ka Mandir",
+    "english": "The Temple of Durga"
+  },
+  "मिस पद्मा": {
+    "name": "Miss Padma",
+    "english": "Miss Padma"
+  },
+  "शूद्रा": {
+    "name": "Shudra",
+    "english": "The Outcaste"
+  },
+  "धोखा": {
+    "name": "Dhokha",
+    "english": "The Deception"
+  },
+  "नेउर": {
+    "name": "Neur",
+    "english": "Neur"
+  },
+  "ज्योति": {
+    "name": "Jyoti",
+    "english": "The Light"
+  },
+  "डिक्री के रुपये": {
+    "name": "Decree Ke Rupaye",
+    "english": "The Money from the Decree"
+  },
+  "सवा सेर गेहूँ": {
+    "name": "Sawa Ser Gehun",
+    "english": "A Little Wheat"
+  },
+  "फ़ातिहा": {
+    "name": "Fatiha",
+    "english": "The Prayer for the Dead"
+  },
+  "स्वामिनी": {
+    "name": "Swamini",
+    "english": "The Mistress of the House"
+  },
+  "धिक्कार": {
+    "name": "Dhikkar",
+    "english": "Shame"
+  },
+  "नमक का दारोगा": {
+    "name": "Namak Ka Daroga",
+    "english": "The Salt Inspector"
+  },
+  "जिहाद": {
+    "name": "Jihad",
+    "english": "Jihad"
+  },
+  "राजा हरदौल": {
+    "name": "Raja Hardaul",
+    "english": "Raja Hardaul"
+  },
+  "तावान": {
+    "name": "Tavan",
+    "english": "The Fine"
+  },
+  "गृह-दाह": {
+    "name": "Grih Daah",
+    "english": "The Burning Home"
+  },
+  "दूध का दाम": {
+    "name": "Doodh Ka Daam",
+    "english": "The Price of Milk"
+  },
+  "जीवन का शाप": {
+    "name": "Jeevan Ka Shaap",
+    "english": "The Curse of Life"
+  },
+  "जुगुनू की चमक": {
+    "name": "Jugnu Ki Chamak",
+    "english": "The Glow of a Firefly"
+  },
+  "ममता": {
+    "name": "Mamta",
+    "english": "A Mother's Love"
+  },
+  "परीक्षा": {
+    "name": "Pariksha",
+    "english": "The Test"
+  },
+  "रसिक सम्पादक": {
+    "name": "Rasik Sampadak",
+    "english": "The Romantic Editor"
+  },
+  "उपदेश": {
+    "name": "Updesh",
+    "english": "Good Advice"
+  },
+  "अमावस्या की रात्रि": {
+    "name": "Amavasya Ki Ratri",
+    "english": "A Moonless Night"
+  },
+  "घर जमाई": {
+    "name": "Ghar Jamai",
+    "english": "The Live-in Son-in-law"
+  },
+  "गिला": {
+    "name": "Gila",
+    "english": "A Wife's Complaint"
+  },
+  "उन्माद": {
+    "name": "Unmaad",
+    "english": "Madness"
+  },
+  "माँ": {
+    "name": "Maa",
+    "english": "Mother"
+  },
+  "बेटोंवाली विधवा": {
+    "name": "Betonwali Vidhwa",
+    "english": "A Widow with Sons"
+  },
+  "न्याय": {
+    "name": "Nyay",
+    "english": "Justice"
+  },
+  "आखिरी हीला": {
+    "name": "Aakhiri Heela",
+    "english": "The Last Excuse"
+  },
+  "शिकार": {
+    "name": "Shikar",
+    "english": "The Hunt"
+  },
+  "मनोवृत्ति": {
+    "name": "Manovritti",
+    "english": "States of Mind"
+  },
+  "कैदी": {
+    "name": "Qaidi",
+    "english": "The Prisoner"
+  },
+  "पाप का अग्निकुण्ड": {
+    "name": "Paap Ka Agnikund",
+    "english": "The Fire Pit of Sin"
+  },
+  "अलग्योझा": {
+    "name": "Algyojha",
+    "english": "Living Apart"
+  },
+  "दिल की रानी": {
+    "name": "Dil Ki Rani",
+    "english": "Queen of the Heart"
+  },
+  "पूस की रात": {
+    "name": "Poos Ki Raat",
+    "english": "A Winter Night"
+  },
+  "घासवाली": {
+    "name": "Ghaswali",
+    "english": "The Grass Cutter"
+  }
+}
