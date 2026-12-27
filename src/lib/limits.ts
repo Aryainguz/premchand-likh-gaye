@@ -13,6 +13,7 @@ const LIMITS = {
   reel: { burst: 8, visitorEachDay: 30, siteEachDay: 200 },
   talk: { burst: 20, visitorEachDay: 120, siteEachDay: 600 },
   listen: { burst: 15, visitorEachDay: 60, siteEachDay: 500 },
+  page: { burst: 25, visitorEachDay: 120, siteEachDay: 1500 },
 } as const;
 
 type Action = keyof typeof LIMITS;

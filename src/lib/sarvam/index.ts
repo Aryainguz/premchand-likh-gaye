@@ -123,3 +123,16 @@ export async function speak(text: string, voice: Voice, signal?: AbortSignal) {
   if (!audios?.[0]) throw new SarvamError(502, "Bulbul sent no audio");
   return audios[0];
 }
+
+/** EmbeddingGemma: the meaning of each text as 768 numbers. Alike means close together. */
+export async function embed(texts: string[], signal?: AbortSignal) {
+  const { data } = await callSarvam<{ data: { embedding: number[] }[] }>(
+    "/v2/embeddings",
+    {
+      signal,
+      timeoutMs: 10_000,
+      body: { model: "embeddinggemma-2", input: texts },
+    },
+  );
+  return data.map(({ embedding }) => embedding);
+}
