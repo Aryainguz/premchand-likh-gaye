@@ -1,10 +1,13 @@
 import { expect, it } from "vitest";
 import {
   AHEAD,
+  CAREFULLY,
   day,
   EXPLAINING,
+  LATER,
   OPENING,
   READER,
+  TRUTH,
 } from "@/lib/munshi/companion";
 import {
   persona,
@@ -40,6 +43,9 @@ it("Munshi ji is the same on the Mac as on the website", () => {
     reader: READER,
     opening: OPENING,
     explaining: EXPLAINING,
+    carefully: CAREFULLY,
+    later: LATER,
+    truth: TRUTH,
   });
   expect(quotes).toEqual(LINES);
   expect(stories.map(({ id }) => id)).toEqual(STORY_IDS);

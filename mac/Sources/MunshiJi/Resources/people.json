@@ -1,0 +1,844 @@
+{
+  "शतरंज के खिलाड़ी": [
+    [
+      "मिर्ज़ा सज्जादअली",
+      "Mirza Sajjad Ali",
+      "one of the two chess-playing landlords"
+    ],
+    ["मीर रौशनअली", "Mir Roshan Ali", "the other chess-playing landlord"],
+    ["बेगम साहब", "Begum Sahiba", "Mirza's wife who scolds him for chess"],
+    ["वाजिदअलीशाह", "Wajid Ali Shah", "the Nawab of Lucknow"]
+  ],
+  "आत्माराम": [
+    ["महादेव सोनार", "Mahadev Sonar", "the village goldsmith of Vedon"],
+    ["आत्माराम", "Atmaram", "the goldsmith's pet parrot"],
+    ["पुरोहित जी", "Purohit ji", "the village priest"]
+  ],
+  "जुलूस": [
+    ["इब्राहीमअली", "Ibrahim Ali", "old leader of the swaraj procession"],
+    ["बीरबलसिंह", "Birbal Singh", "the daroga, son of a police superintendent"],
+    ["मिट्ठन बाई", "Mithan Bai", "the daroga's wife"],
+    ["शंभूनाथ", "Shambhunath", "shopkeeper standing on the shop ledge"],
+    ["दीनदयाल", "Deendayal", "Shambhunath's neighbor"],
+    ["मैकू", "Maiku", "man with a garland of chapatis and slippers"],
+    ["कैलाश", "Kailash", "youth assisting the procession leader"]
+  ],
+  "नशा": [
+    ["ईश्वरी", "Ishwari", "rich landlord's son and narrator's friend"],
+    [
+      "रियासत अली",
+      "Riyasat Ali",
+      "Muslim gentleman welcoming them at the station"
+    ],
+    ["रामहरख", "Ramharakh", "Brahmin gentleman welcoming them at the station"],
+    ["ठाकुर", "Thakur", "local man and Gandhi devotee seeking land"]
+  ],
+  "बड़े घर की बेटी": [
+    ["बेनीमाधव सिंह", "Benimadhav Singh", "the village zamindar and numberdar"],
+    ["श्रीकंठ सिंह", "Shrikant Singh", "the elder son and office clerk"],
+    [
+      "लालबिहारी सिंह",
+      "Lalbihari Singh",
+      "the younger son and brother of Shrikant"
+    ],
+    ["आनन्दी", "Anandi", "the elder son's wife from a talukedar family"],
+    ["भूपसिंह", "Bhup Singh", "Anandi's father and a small estate talukedar"]
+  ],
+  "गुल्ली-डण्डा": [
+    [
+      "गया",
+      "Gaya",
+      "the best gulli-danda player, the narrator's childhood playmate"
+    ],
+    ["पिताजी", "Pitaji", "the narrator's father"],
+    ["अम्मा", "Amma", "the narrator's mother standing at the door"],
+    ["मतई", "Matai", "a former friend now dead"],
+    ["दुर्गा", "Durga", "a former friend now a postman"],
+    ["मोहन", "Mohan", "a former friend now a postman"]
+  ],
+  "ईदगाह": [
+    ["हामिद", "Hamid", "poor young orphan living with his grandmother"],
+    ["अमीना", "Amina", "Hamid's old, poor grandmother"],
+    ["महमूद", "Mahmud", "a village boy, Hamid's friend"],
+    ["मोहसिन", "Mohsin", "a village boy, Hamid's friend"],
+    ["नूरे", "Noore", "a village boy, Hamid's friend"],
+    ["सम्मी", "Sammi", "a village boy, Hamid's friend"],
+    [
+      "अब्बाजान",
+      "Abba Jan",
+      "Hamid's father, who has died; Hamid is told he is away earning"
+    ]
+  ],
+  "दो बैलों की कथा": [
+    ["हीरा", "Heera", "one of the two bullocks owned by Jhoori"],
+    ["मोती", "Moti", "the other bullock owned by Jhoori"],
+    ["झूरी", "Jhoori", "the farmer who owns the two bullocks"],
+    ["गया", "Gaya", "the brother of Jhoori's wife"]
+  ],
+  "पंच परमेश्वर": [
+    ["जुम्मन शेख", "Jumman Sheikh", "Alagu's close friend since childhood"],
+    ["अलगू चौधरी", "Alagu Choudhary", "Jumman's close friend since childhood"],
+    ["बूढ़ी खाला", "Khala", "Jumman's old aunt, his mother's sister"],
+    ["करीमन", "Kariman", "Jumman's wife"],
+    ["जुमराती शेख", "Jumarati Sheikh", "Jumman's father and village teacher"],
+    [
+      "रामधन मिश्र",
+      "Ramdhan Mishra",
+      "a local man with tenants settled by Jumman"
+    ],
+    ["समझू साहु", "Samjhu Sahu", "a village trader who drives a cart"]
+  ],
+  "लॉटरी": [
+    [
+      "विक्रम",
+      "Vikram",
+      "Vikram, the narrator's friend with grand travel plans"
+    ],
+    [
+      "बड़े ठाकुर साहब",
+      "Bade Thakur Sahab",
+      "Vikram's father now a devout lottery ticket buyer"
+    ],
+    [
+      "छोटे ठाकुर साहब",
+      "Chhote Thakur Sahab",
+      "Vikram's uncle also a devout lottery ticket buyer"
+    ],
+    ["ठकुराइन", "Thakurain", "Vikram's mother who mediates family disputes"],
+    ["प्रकाश", "Prakash", "Vikram's elder brother who bought a lottery ticket"],
+    ["कुन्ती", "Kunti", "Vikram's younger sister who prays for lottery winnings"]
+  ],
+  "मंत्र": [
+    ["डाक्टर चड्ढा", "Doctor Chaddha", "a successful doctor who loves golf"],
+    ["कैलासनाथ", "Kailasnath", "the doctor's college student son"],
+    ["मृणालिनी", "Mrinalini", "a female classmate in love with Kailas"],
+    ["भगत", "Bhagat", "a poor old man whose son is ill"]
+  ],
+  "बड़े भाई साहब": [
+    [
+      "दादा",
+      "Dada",
+      "the father of the two brothers, who pays for their studies"
+    ],
+    [
+      "हेडमास्टर साहब",
+      "Headmaster Sahab",
+      "the school headmaster with an Oxford degree"
+    ]
+  ],
+  "स्तीफ़ा": [
+    ["लाला फ़तहचंद", "Lala Fatehchand", "the timid office clerk"],
+    ["शारदा", "Sharda", "the clerk's wife"],
+    ["चुन्नी", "Chunni", "their young daughter"],
+    ["साहब", "Sahib", "the arrogant drunk boss"],
+    ["चपरासी", "Chaprasi", "the office peon"],
+    ["खानसामा", "Khanasama", "the bungalow servant"]
+  ],
+  "गृह-दाह": [
+    ["सत्यप्रकाश", "Satyaprakash", "the elder son of Lala Devaprakash"],
+    ["लाला देवप्रकाश", "Lala Devaprakash", "the wealthy father"],
+    ["निर्मला", "Nirmala", "the first wife of Lala Devaprakash"],
+    ["देवप्रिया", "Devapriya", "the second wife and stepmother"],
+    ["ज्ञानप्रकाश", "Gyanaprakash", "the younger half-brother"]
+  ],
+  "क़ानूनी कुमार": [
+    [
+      "क़ानूनी कुमार",
+      "Qanooni Kumar",
+      "an M.L.A. drafting reform bills in his office"
+    ],
+    ["मिसेज़ बोस", "Mrs. Bose", "Dr. Bose's wife decrying male marital tyranny"],
+    [
+      "मिसेज़ ऐयर",
+      "Mrs. Eyre",
+      "a fashionable woman rejecting forced mountain vacations"
+    ],
+    ["मि० आचार्या", "Mr. Acharya", "a hotel-life advocate in shirt and boots"],
+    [
+      "मिसेज़ क़ानूनी कुमार",
+      "Mrs. Qanooni Kumar",
+      "the MLA's wife demanding a domestic peace bill"
+    ]
+  ],
+  "शूद्रा": [
+    [
+      "गंगा",
+      "Ganga",
+      "widowed mother living in a village hut with her daughter"
+    ],
+    ["गौरा", "Goura", "young daughter who gathers leaves to support them both"],
+    ["मँगरू", "Mangru", "a young man Goura meets"],
+    ["बूढा ब्राह्मण", "Boodha Brahmin", "an old man Goura meets on the way"]
+  ],
+  "ठाकुर का कुआँ": [
+    ["ठाकुर", "Thakur", "the village landlord"],
+    ["साहू", "Sahu", "the village moneylender"],
+    ["गंगी", "Gangi", "a poor woman who fetches water"]
+  ],
+  "पत्नी से पति": [
+    ["मिस्टर सेठ", "Mr. Seth", "the husband, a government servant"],
+    ["गोदावरी", "Godavari", "the wife, who hates foreign things"]
+  ],
+  "विद्रोही": [
+    ["कृष्णा", "Krishna", "boy living with his uncle in Lucknow"],
+    ["तारा", "Tara", "young neighbor girl in Lucknow"],
+    [
+      "चचा साहब",
+      "Chacha Sahab",
+      "uncle and guardian of the narrator in Lucknow"
+    ],
+    ["चची", "Chachi", "aunt of the narrator in the same house"],
+    ["विमलचन्द्र", "Vimalchandra", "railway officer and father of Tara"]
+  ],
+  "लांछन": [
+    ["जुगनूबाई", "Jugnu Bai", "the ashram's feared old attendant woman"],
+    [
+      "मिस खुरशेद",
+      "Miss Khurshed",
+      "the new headmistress of Indumati girls' school"
+    ],
+    ["मिसेज़ टण्डन", "Mrs. Tandon", "the head of the women's ashram"],
+    ["विलियम किंग", "William King", "a young man friend of Miss Khurshed"],
+    ["लीलावती", "Leelavati", "a mission doctor and Miss Khurshed's friend"]
+  ],
+  "नेउर": [
+    ["नेउर", "Neur", "strong village laborer over fifty who digs soil"],
+    ["बुधिया", "Budhiya", "Neur's wife"],
+    ["गोबर", "Gobar", "a farm laborer digging soil beside Neur"],
+    ["दीना", "Dina", "another farm laborer working on the field embankment"],
+    ["बाबाजी", "Babaji", "a wandering sadhu seeking alms in the village"]
+  ],
+  "प्रेरणा": [
+    ["सूर्यप्रकाश", "Suryaprakash", "the narrator's unruly young student"],
+    ["मोहन", "Mohan", "the narrator's young cousin brother"],
+    [
+      "मुख्य अधिष्ठाता",
+      "Mukhya Adhishthata",
+      "the school head terrified by Suryaprakash"
+    ],
+    [
+      "इंस्पेक्टर साहब",
+      "Inspector Sahab",
+      "the official whose visit exposes disorder"
+    ],
+    [
+      "शिक्षा मन्त्री",
+      "Shiksha Mantri",
+      "the politician who clashes with the narrator"
+    ],
+    ["मामा साहब", "Mama Sahab", "Mohan's uncle who cannot host him"]
+  ],
+  "डामुल का कैदी": [
+    ["सेठ खूबचन्दजी", "Seth Khubchand", "Bombay mill owner and former mayor"],
+    ["गोपीनाथ", "Gopinath", "young laborer representative at the mill"],
+    ["प्रमीला", "Premila", "Seth's devout wife devoted to daily worship"],
+    ["कृष्णचन्द्र", "Krishnachandra", "the mill owner's teenage son"],
+    ["केशवरामजी", "Keshavram", "Seth's friend visiting him at night"],
+    ["पुजारीजी", "Pujari", "temple priest hired for Seth's private shrine"]
+  ],
+  "बालक": [
+    ["गंगू", "Gangoo", "the narrator's servant who considers himself a Brahmin"],
+    ["गोमती देवी", "Gomti Devi", "the widow expelled from the ashram"],
+    ["हींगन", "Heengan", "a servant of the narrator"],
+    ["मैकू", "Maiku", "a servant of the narrator"]
+  ],
+  "रामलीला": [
+    ["रामचन्द्र", "Ramchandra", "the boy actor playing Ram"],
+    ["आबदीजान", "Abdijaan", "the courtesan performing at the gathering"],
+    ["चौधरी", "Chaudhary", "the Ramleela organizer and patron"],
+    ["लक्ष्मण", "Laxman", "the boy actor playing Laxman"],
+    ["सीता", "Sita", "the girl actor playing Sita"]
+  ],
+  "कप्तान-साहब": [
+    ["जगतसिंह", "Jagat Singh", "the post office clerk's wandering vagabond son"],
+    [
+      "ठाकुर भक्तसिंह",
+      "Thakur Bhakt Singh",
+      "the town's post office clerk and his father"
+    ],
+    ["माँ", "Maa", "his affectionate mother who scolds and protects him"]
+  ],
+  "डिक्री के रुपये": [
+    ["नईम", "Naim", "wealthy only son of a high official"],
+    ["कैलास", "Kailash", "son of an ordinary businessman and college friend"],
+    [
+      "कुँअर साहब",
+      "Kunwar Sahab",
+      "young prince of Vishnupur under court of wards"
+    ],
+    ["रानी", "Rani", "mother of Kunwar Sahab and queen"],
+    ["उमा", "Uma", "Kailash's wife"]
+  ],
+  "शराब की दूकान": [
+    ["मिसेज़ सकसेना", "Mrs. Sakasena", "Congress lady member and widow"],
+    ["जयराम", "Jayaram", "Young Congress law student and volunteer"],
+    ["चम्मू", "Champoo", "Jayaram's wife"],
+    ["चौधरी", "Chaudhary", "Old drunk at the liquor shop"],
+    ["कल्लू", "Kallu", "Fat mustached drunk at the liquor shop"],
+    ["ख़ानसामा", "Khan Saama", "English servant and drunkard"]
+  ],
+  "रानी-सारन्धा": [
+    [
+      "अनिरुद्धसिंह",
+      "Aniruddh Singh",
+      "brave Bundela Rajput chief with a small troop"
+    ],
+    ["शीतलादेवी", "Sheetla Devi", "Aniruddh Singh's wife lying on the bed"],
+    [
+      "सारन्धा",
+      "Sarandha",
+      "Aniruddh Singh's sister singing sweetly on the floor"
+    ]
+  ],
+  "दुर्गा का मन्दिर": [
+    [
+      "बाबू व्रजनाथ",
+      "Babu Vrajnath",
+      "a man studying law and translating at court"
+    ],
+    ["भामा", "Bhama", "the wife who cooks and manages the household"],
+    ["मुन्शी गोरेलाल", "Munshi Gorelal", "Vrajnath's friend"],
+    ["श्यामा", "Shyama", "the daughter who argues over toys with her brother"],
+    ["मुन्नू", "Munnu", "the son who argues over sweets with his sister"],
+    ["तुलसी", "Tulsi", "an old woman"]
+  ],
+  "बैंक का दिवाला": [
+    [
+      "लाला साईंदास",
+      "Lala Saaindas",
+      "Managing Director of Lucknow National Bank"
+    ],
+    ["बंगाली बाबू", "Bengali Babu", "Bank advisor skeptical of investments"],
+    [
+      "बरहल की महारानी",
+      "Maharani of Barhal",
+      "Queen of the Barhal princely state"
+    ],
+    [
+      "कुँअर जगदीशसिंह",
+      "Kunwar Jagadish Singh",
+      "New Maharaja of Barhal visiting Lucknow"
+    ],
+    ["मिस्टर नसीम", "Mr. Naseem", "Kunwar's former college friend in Lucknow"],
+    ["शिवदास", "Shivdas", "Ahir milkman and Kunwar's childhood friend"],
+    [
+      "ठाकुर रामसिंह",
+      "Thakur Ramsingh",
+      "Cousin who lost inheritance suit to queen"
+    ]
+  ],
+  "मुक्ति-मार्ग": [
+    ["झींगुर", "Jhingur", "a farmer proud of his three bighas of sugarcane"],
+    ["बुद्धू", "Buddhu", "a shepherd with twelve sheep grazing near fields"],
+    [
+      "हरिहर",
+      "Harihar",
+      "a village leader of the Chamar community, feared by farmers"
+    ]
+  ],
+  "रियासत का दीवान": [
+    ["मि० मेहता", "Mr. Mehta", "the state diwan and chief minister"],
+    ["राजा साहब", "King Sahab", "the ruler of the state"],
+    ["जयकृष्ण", "Jayakrishna", "Mehta's university student son"],
+    ["सुनीता", "Sunita", "Mehta's wife"],
+    ["महारानी", "Maharani", "the queen of the state"],
+    [
+      "पोलिटिकल एजेन्ट",
+      "Political Agent",
+      "the visiting political representative"
+    ]
+  ],
+  "चमत्कार": [
+    [
+      "चन्द्रप्रकाश",
+      "Chandra Prakash",
+      "B.A. pass giving tuition to earn a living"
+    ],
+    ["चम्पा", "Champa", "Chandra Prakash's educated wife fond of luxuries"],
+    [
+      "ठाकुर साहब",
+      "Thakur Sahab",
+      "The landlord who provides Chandra Prakash a room"
+    ],
+    [
+      "ठकुराइन",
+      "Thakuraain",
+      "Thakur Sahab's wife treating Chandra Prakash like a son"
+    ],
+    ["वीरेन्द्र", "Veerendra", "the tuition student a dull boy in a new grade"],
+    ["बीरू", "Beeru", "the Thakur's son about Chandra Prakash's age"]
+  ],
+  "जेल": [
+    ["मृदुला", "Mridula", "political prisoner returned from magistrate court"],
+    ["क्षमादेवी", "Kshmadevi", "fellow prisoner with one year remaining"],
+    ["भान", "Bhan", "Mridula's young boy"],
+    ["स्वामी", "Swami", "Mridula's husband"],
+    ["अम्माजी", "Ammaji", "Mridula's mother"],
+    ["बाबूजी", "Babuji", "Mridula's father"],
+    ["सासजी", "Sasji", "Mridula's mother in law"]
+  ],
+  "जिहाद": [
+    [
+      "धर्मदास",
+      "Dharmadas",
+      "the proud young Hindu man guarding the fleeing caravan"
+    ],
+    ["ख़जाँचन्द", "Khajanchand", "the short poor Hindu man devoted to Shyama"],
+    [
+      "श्यामा",
+      "Shyama",
+      "the young woman raised by her aunt, Khajanchand's hope"
+    ]
+  ],
+  "गृह-नीति": [
+    ["माँ", "Maa", "the son's mother living in the house"],
+    ["बेटा", "Beta", "the son and husband who works in an office"],
+    ["बहु", "Bahu", "the son's educated wife from a wealthy family"]
+  ],
+  "वेश्या": [
+    ["दयाकृष्ण", "Dayakrishnan", "a friend returning from Calcutta"],
+    ["सिंगारसिह", "Singar Singh", "a wealthy young man"],
+    ["लीला", "Leela", "Singar Singh's distressed wife"],
+    ["माधुरी", "Maduri", "a city courtesan"]
+  ],
+  "मिस पद्मा": [
+    ["मिस पद्मा", "Miss Padma", "a young woman lawyer practicing independently"],
+    ["प्रो० प्रसाद", "Prof. Prasad", "a handsome college professor and her lover"]
+  ],
+  "फ़ातिहा": [
+    ["असदखाँ", "Asad Khan", "the army soldier known as Dev"],
+    [
+      "मेजर सरदार हिम्मतसिंह",
+      "Major Sardar Himatsingh",
+      "the army major whom the soldier once saved"
+    ],
+    ["तूरया", "Turya", "the fierce Afridi woman outside the major's house"],
+    [
+      "कर्नल हैमिलटन",
+      "Colonel Hamilton",
+      "the officer who doubted the major's letters"
+    ]
+  ],
+  "कुसुम": [
+    ["महाशय नवीन", "Mahashay Navin", "Kusum's father, a poet-lawyer in Agra"],
+    ["कुसुम", "Kusum", "Navin's daughter, a young neglected wife in Muradabad"],
+    ["युवक", "Yuvak", "Kusum's husband who ignores her completely"]
+  ],
+  "झाँकी": [
+    ["अम्माँ", "Amman", "the narrator's mother"],
+    ["विद्या", "Vidya", "the narrator's wife"],
+    ["सेठ घूरेलाल", "Seth Ghurelal", "a wealthy temple owner"],
+    ["केलकरजी", "Kelkarji", "a music teacher leading a concert"]
+  ],
+  "सौत": [
+    [
+      "गोदावरी",
+      "Godavari",
+      "Pandit Devdutt's wife seeking a child through a saut"
+    ],
+    [
+      "पण्डित देवदत्त",
+      "Pandit Devdutt",
+      "Godavari's husband, a simple office worker"
+    ],
+    ["गोमती", "Gomati", "The saut brought home to share the husband's house"]
+  ],
+  "जीवन का शाप": [
+    ["कावसजी", "Kavasji", "poor newspaper editor married to Gulshan"],
+    ["शापूरजी", "Shapoorji", "wealthy cotton broker married to Sheeri Bai"],
+    ["गुलशन", "Gulshan", "Kavasji's angry and complaining wife"],
+    ["शीरी बाई", "Sheeri Bai", "Shapoorji's soft-spoken and unhappy wife"],
+    ["मिस गौहर", "Miss Gohar", "the woman hosting Shapoorji's overnight party"]
+  ],
+  "राजा हरदौल": [
+    [
+      "राजा हरदौल",
+      "Raja Hardaul",
+      "younger brother entrusted with ruling Orcha"
+    ],
+    [
+      "राजा जुझारसिंह",
+      "Raja Jujhar Singh",
+      "elder brother and king of Orcha departing for Deccan"
+    ],
+    [
+      "रानी कुलीना",
+      "Rani Kulina",
+      "queen of Orcha and wife of King Jujhar Singh"
+    ],
+    [
+      "कादिर खाँ",
+      "Kaadir Khan",
+      "undefeated wrestler from Delhi visiting Orcha"
+    ],
+    ["कालदेव", "Kaldev", "Orcha wrestler renowned for many victories"],
+    ["भालदेव", "Bhaldev", "Orcha wrestler renowned for many victories"]
+  ],
+  "कैदी": [
+    ["आइवन", "Ivan", "the prisoner released after fourteen years of torture"],
+    ["हेलेन", "Helen", "a young woman who studied with Ivan"],
+    ["रोमनाफ", "Romanoff", "the cruel governor of Ukraine province"]
+  ],
+  "कुत्सा": [
+    [
+      "पद्मा देवी",
+      "Padma Devi",
+      "a woman speaker criticizing organization workers"
+    ],
+    ["उर्मिला देवी", "Urmila Devi", "a woman defending Mahashay K"],
+    [
+      "श्यामा देवी",
+      "Shyama Devi",
+      "a woman demanding accountability from Mahashay G"
+    ],
+    [
+      "महाशय 'क'",
+      "Mahashay 'K'",
+      "an organization worker spending over a thousand"
+    ],
+    [
+      "महाशय 'ख'",
+      "Mahashay 'Kha'",
+      "an organization worker spending on motor rides"
+    ],
+    ["महाशय 'ग'", "Mahashay 'G'", "an organization worker accused of drinking"]
+  ],
+  "कायर": [
+    ["केशव", "Keshav", "a college student who opposes caste bonds"],
+    ["प्रेमा", "Prema", "a college student who believes in old customs"],
+    ["लालाजी", "Lalaji", "Prema's father and a Vaishya merchant"],
+    ["बूढ़े पण्डितजी", "Budhe Panditji", "Keshav's father and a Brahmin pensioner"]
+  ],
+  "सत्याग्रह": [
+    [
+      "पण्डित मोटेराम शास्त्री",
+      "Pandit Moteram Shastri",
+      "a pandit and religious scholar"
+    ],
+    [
+      "राय हरनन्दन साहब",
+      "Rai Harnandan Sahab",
+      "an official worried about the strike"
+    ],
+    ["राजा लालचन्द", "Raja Lalchand", "an official worried about the strike"],
+    [
+      "खाँ बहादुर मौजवी महमूदअली",
+      "Khan Bahadur Maujvi Mahmud Ali",
+      "an official worried about the strike"
+    ],
+    ["मैजिस्ट्रेट", "Magistrate", "a British officer threatening shopkeepers"],
+    ["कुँजड़िन", "Kunjarin", "a fearless neighbor woman"],
+    ["सेठ भोंदूमल", "Seth Bhondumal", "a merchant leader"]
+  ],
+  "पूस की रात": [
+    ["हल्कू", "Halku", "a poor farmer in debt"],
+    ["मुन्नी", "Munni", "Halku's wife"],
+    ["जबरा", "Jabra", "Halku's dog"],
+    ["सहना", "Sahna", "the moneylender Halku owes"]
+  ],
+  "नया विवाह": [
+    [
+      "लाला डगामल",
+      "Lala Dagamal",
+      "the shopkeeping merchant recently married again"
+    ],
+    ["लीला", "Leela", "his first wife now deceased"],
+    ["आशा", "Asha", "his new young second wife"],
+    ["जुगल", "Jugal", "the young kitchen boy learning to cook"]
+  ],
+  "सुभागी": [
+    ["सुभागी", "Subhagi", "an eleven year old girl"],
+    ["तुलसी महतो", "Tulsi Mahto", "her father and farmer"],
+    ["लक्ष्मी", "Lakshmi", "her mother"],
+    ["रामू", "Ramu", "her young brother"],
+    ["हरिहर", "Harihar", "her uncle urging marriage"],
+    ["सजनसिंह", "Sajan Singh", "the village mukhtar and Thakur"]
+  ],
+  "पछतावा": [
+    [
+      "पण्डित दुर्गानाथ",
+      "Pandit Durganath",
+      "a recent college graduate seeking work"
+    ],
+    ["मलूका", "Maluka", "an old peasant farmer from Chandpar"],
+    ["कादिर ख़ाँ", "Kadir Khan", "a peon in the landlord's household"]
+  ],
+  "उन्माद": [
+    ["मनहर", "Manhar", "an office clerk devoted to his wife"],
+    ["वागीश्वरी", "Bagishwari", "his humble wife managing their household"],
+    [
+      "मिस जेनी रोज",
+      "Miss Jenny Rose",
+      "a lively Englishwoman in a London restaurant"
+    ],
+    [
+      "लार्ड बारवर",
+      "Lord Barvar",
+      "a British minister overseeing Indian affairs"
+    ],
+    ["मि. कावर्ड", "Mr. Coward", "Lord Barvar's unmarried private secretary"]
+  ],
+  "मर्यादा की वेदी": [
+    ["मीराबाई", "Meera Bai", "the saintly singer at Chittor's temple"],
+    ["राणा भोजराज", "Rana Bhojraj", "the ruler of Chittor"],
+    ["राजकुमारी प्रभा", "Rajkumari Prabha", "the Jhalawar princess"],
+    [
+      "झालावाड़ के रावसाहब",
+      "Jhalawar's Raosaahab",
+      "Prabha's father and Jhalawar's lord"
+    ],
+    [
+      "मन्दार राज्य के कुमार",
+      "Kumar of Mandar state",
+      "Prabha's admirer from Mandar state"
+    ]
+  ],
+  "लाग-डाँट": [
+    [
+      "जोखू भगत",
+      "Jokhu Bhagat",
+      "the village faction whose door gets charas-ganja"
+    ],
+    [
+      "बेचन चौधरी",
+      "Bechan Chaudhary",
+      "the village faction whose door gets bhang-booti"
+    ]
+  ],
+  "दूध का दाम": [
+    ["सुरेश", "Suresh", "a spoiled eight year old boy"],
+    ["मंगल", "Mangal", "a poor village boy"],
+    ["मां", "Maa", "Suresh's mother"],
+    ["महेशनाथ", "Maheshnath", "Suresh's father"],
+    ["टामी", "Tommy", "a dog"],
+    ["कहार", "Kahar", "a servant carrying leftovers"]
+  ],
+  "सवा सेर गेहूँ": [
+    ["शङ्कर", "Shankar", "a poor Kurmi farmer"],
+    ["विप्र महाराज", "Vipra Maharaj", "the village Brahmin, who also lends"],
+    ["मंगल", "Mangal", "Shankar's younger brother"]
+  ],
+  "खुदाई फौजदार": [
+    ["सेठ नानकचन्द", "Seth Nanakchand", "a wealthy moneylender and landlord"],
+    ["केसर", "Kesar", "a middle-aged woman devoted to adornment"],
+    ["दारोगाजी", "Darogaji", "the local police officer"],
+    [
+      "हेड कांस्टेबिल",
+      "Head Constable",
+      "the senior policeman sent to Seth's house"
+    ],
+    ["सुपरिटेंडेंट साहब", "Superintendent", "the senior police official"]
+  ],
+  "अनुभव": [
+    [
+      "प्रियतम",
+      "Priyatam",
+      "the woman's husband sentenced to one year imprisonment"
+    ],
+    ["पिताजी", "Pitaji", "the woman's father in the forest department"],
+    [
+      "ससुरजी",
+      "Sasurji",
+      "the woman's father-in-law receiving a government pension"
+    ],
+    ["ज्ञान बाबू", "Gyan Babu", "a school master and the husband's close friend"],
+    ["मिसेज ज्ञानचन्द", "Mrs Gyanchand", "Gyan Babu's wife who shelters the woman"]
+  ],
+  "मुफ्त का यश": [
+    ["हाकिम-ज़िला", "Hakim-e-Zila", "district officer and history enthusiast"],
+    ["बलदेवसिह", "Baldev Singh", "childhood friend and landlord"],
+    ["दारोगाजी", "Daroga ji", "police inspector who framed Baldev's son"],
+    ["मुहम्मद खलील", "Muhammad Khalil", "accused in the false robbery case"],
+    ["मौलवी साहब", "Maulvi Sahib", "schoolteacher who failed to teach Baldev"]
+  ],
+  "शंखनाद": [
+    ["भानु चौधरी", "Bhanu Chaudhary", "village headman with great respect"],
+    ["वितान", "Vitan", "elder son skilled in law and court"],
+    [
+      "शान चौधरी",
+      "Shaan Chaudhary",
+      "middle son and agriculture department officer"
+    ],
+    ["गुमान", "Guman", "youngest son fond of music and wrestling"],
+    ["श्रीमतीजी", "Shrimatiji", "Vitan's wife demanding property partition"],
+    ["गुरदीन", "Gurudin", "weekly sweet seller known to village children"],
+    ["धान", "Dhan", "Guman's young son longing for sweets"]
+  ],
+  "पाप का अग्निकुण्ड": [
+    [
+      "कुँवर पृथ्वीसिंह",
+      "Kunwar Prithvisingh",
+      "prince and son of Maharaj Yashvantsingh"
+    ],
+    [
+      "महाराज यशवन्तसिंह",
+      "Maharaj Yashvantsingh",
+      "king and father of Prince Prithvisingh"
+    ],
+    [
+      "राज-नन्दिनी",
+      "Rajanandini",
+      "princess and sister of Prithvisingh, wife of Dharmasingh"
+    ],
+    [
+      "कुँबर धर्मसिंह",
+      "Kunwar Dharmasingh",
+      "prince and army officer, husband of Rajanandini"
+    ],
+    ["दुर्गाकुँवरि", "Durgakunvari", "princess and wife of Prince Prithvisingh"],
+    [
+      "व्रजविलासिनी",
+      "Vrajvilasini",
+      "young woman from Vikramnagar staying at the palace"
+    ]
+  ],
+  "सज्जनता का दंड": [
+    ["सरदार शिवसिंह", "Sardar Shivsingh", "District Engineer in Shahjahanpur"],
+    ["रामा", "Rama", "his wife"],
+    ["साईस", "Sais", "the syce"],
+    ["अर्दली", "Ardali", "the orderly"],
+    ["बाबू रामदास", "Baboo Ramdas", "an office babu"],
+    ["वकील साहब", "Vakil Sahab", "a lawyer in Meerut"],
+    ["रामदीन", "Ramdin", "a chaprasi"]
+  ],
+  "शांति": [
+    ["शांति", "Shanti", "a shy young wife newly at her in-laws"],
+    ["बाबूजी", "Babu ji", "the narrator's husband and a highly educated lawyer"],
+    ["अम्माँ", "Amman", "the narrator's strict and proud mother-in-law"],
+    ["ससुरजी", "Sasurji", "the narrator's mild father-in-law"]
+  ],
+  "नमक का दारोगा": [
+    ["मुंशी वंशीधर", "Munshi Vanshidhar", "the newly appointed salt inspector"],
+    [
+      "पण्डित अलोपीदीन",
+      "Pandit Alopideen",
+      "the richest and most powerful landlord of the area"
+    ],
+    [
+      "जमादार बदलू सिंह",
+      "Jamadar Badlu Singh",
+      "the inspector's constable subordinate"
+    ],
+    ["पिता", "Pita", "Vanshidhar's old father"]
+  ],
+  "मोटर के छींटे": [
+    [
+      "शास्त्रीजी",
+      "Shastriji",
+      "the pandit going to a judge's house for a wedding invitation"
+    ],
+    ["साहब", "Sahab", "the wealthy motor car owner"],
+    ["मेम साहब", "Mem Sahab", "the motor car owner's wife"],
+    ["ड्राइवर", "Driver", "the motor car driver"]
+  ],
+  "ममता": [
+    ["बाबू रामरक्षादास", "Babu Ramrakshadas", "wealthy Khatri host in Delhi"],
+    ["मिसेज़ रामरक्षा", "Mrs. Ramraksha", "his wife aiding his social work"],
+    [
+      "सेठ गिरधारीलाल",
+      "Seth Giridharilal",
+      "jeweller and distant relative moneylender"
+    ],
+    [
+      "मुंशी फैजुल-रहमान खाँ",
+      "Munshi Faizul-Rahman Khan",
+      "famous landlord and lawyer"
+    ],
+    [
+      "रामरक्षा की माँ",
+      "Ramraksha's mother",
+      "widow living separately in Ayodhya"
+    ]
+  ],
+  "ज्योति": [
+    ["बूटी", "Booti", "the bitter widowed mother of three children"],
+    ["मोहन", "Mohan", "the widowed mother's elder teenage son"],
+    ["रुपिया", "Rupia", "the girl Mohan secretly talks to"],
+    ["मैना", "Maina", "the widowed mother's young daughter"],
+    ["सोहन", "Sohan", "the widowed mother's younger idle son"],
+    ["धनिया", "Dhaniya", "a neighbor woman who calls Booti auntie"]
+  ],
+  "जादू": [
+    ["नीला", "Neela", "Meena's sister"],
+    ["मीना", "Meena", "Neela's sister"],
+    ["अम्मा", "Amma", "the sisters' mother"],
+    ["दादा", "Dada", "the sisters' father"]
+  ],
+  "न्याय": [
+    ["हज़रत मुहम्मद", "Hazrat Muhammad", "the prophet of Mecca"],
+    ["ज़ैनब", "Zainab", "Muhammad's daughter and secret believer"],
+    ["अबुलआस", "Abul Aas", "Zainab's husband and Meccan trader"],
+    ["खुदैजा", "Khadija", "a woman nearby sewing a torn kurta"],
+    ["अवूसिफियान", "Abu Sufyan", "a leading enemy of Islam in Mecca"]
+  ],
+  "तावान": [
+    ["छकौड़ी", "Chhakauri", "a petty cloth seller with sick wife and mother"],
+    ["अम्बा", "Amba", "the shopkeeper's severely ill wife on a cot"],
+    [
+      "महिला",
+      "Mahila",
+      "a Congress volunteer confronting him over broken boycott seal"
+    ],
+    [
+      "वृद्धा माता",
+      "Vriddha Mata",
+      "the shopkeeper's aged mother massaging the sick woman's head"
+    ],
+    [
+      "प्रधानजी",
+      "Pradhanji",
+      "the Congress committee president demanding the penalty"
+    ]
+  ],
+  "बेटोंवाली विधवा": [
+    ["फूलमती", "Phoolmati", "the widow mother of four sons and a daughter"],
+    [
+      "पण्डित अयोध्यानाथ",
+      "Pandit Ayodhyanath",
+      "the deceased father who left property and sons"
+    ],
+    ["कामता", "Kamata", "the eldest son working in an office"],
+    ["उमानाथ", "Umanath", "the second son preparing to open a dispensary"],
+    ["दयानाथ", "Dayanath", "the third son writing for magazines"],
+    ["सीतानाथ", "Sitanath", "the youngest son preparing for an M.A."],
+    ["कुमुद", "Kumud", "the unmarried daughter of the household"]
+  ],
+  "धोखा": [
+    [
+      "राजकुमारी प्रभा",
+      "Rajkumari Prabha",
+      "princess and only daughter of Rao Devi Chand"
+    ],
+    [
+      "राजा हरिश्चन्द्र",
+      "Raja Harishchandra",
+      "young king of Naugarh and Mayo College student"
+    ],
+    ["उमा", "Uma", "Prabha's close friend and companion"],
+    ["योगी", "Yogi", "young singer in saffron robes with a sitar"],
+    ["राव देवीचन्द", "Rao Devi Chand", "old nobleman and Prabha's father"]
+  ],
+  "शिकार": [
+    ["रानी वसुधा", "Rani Vasudha", "the palace queen"],
+    ["कुँअर गजराजसिह", "Kunwar Gajraj Singh", "the prince and hunter"],
+    ["मुनिया", "Munia", "hired woman feeding palace boys"],
+    ["डाक्टर साहब", "Doctor Sahab", "the old family physician"],
+    ["शोफर", "Shofer", "the motor car driver"],
+    ["रसोइये", "Rasoiye", "the palace cook"]
+  ],
+  "धिक्कार": [
+    ["मानो", "Mano", "an orphan widow living with her uncle"],
+    ["गोकुल", "Gokul", "her sympathetic cousin brother"],
+    ["ललिता", "Lalita", "her cousin sister getting married today"],
+    ["इन्द्रनाथ", "Indranath", "Gokul's close friend visiting for wedding"]
+  ],
+  "अलग्योझा": [
+    ["रग्घू", "Raghu", "Bhola's son from his first marriage"],
+    ["पन्ना", "Panna", "Bhola's second wife, stepmother to Raghu"],
+    ["भोला महतो", "Bhola Mahato", "Raghu's father who marries a second time"],
+    ["मुलिया", "Muliya", "Raghu's wife"],
+    ["केदार", "Kedar", "Panna's eldest son"],
+    ["खुन्नू", "Khunnu", "Panna's second son"],
+    ["लछमन", "Lachhman", "Panna's third son"]
+  ]
+}

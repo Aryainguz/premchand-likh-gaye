@@ -9,10 +9,13 @@ import { createCanvas, loadImage } from "@napi-rs/canvas";
 import sharp from "sharp";
 import {
   AHEAD,
+  CAREFULLY,
   day,
   EXPLAINING,
+  LATER,
   OPENING,
   READER,
+  TRUTH,
 } from "@/lib/munshi/companion";
 import {
   persona,
@@ -177,6 +180,9 @@ await Promise.all([
     reader: READER,
     opening: OPENING,
     explaining: EXPLAINING,
+    carefully: CAREFULLY,
+    later: LATER,
+    truth: TRUTH,
   }),
   book(
     "stories",

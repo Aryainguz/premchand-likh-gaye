@@ -43,6 +43,13 @@ struct Book: Decodable, Equatable, Identifiable, Sendable {
     sentences[part.clamped(to: 0...sentences.count - 1)].map(\.text).joined(separator: " ")
   }
 
+  /// Who is who, but only the people somebody has met who has read this far.
+  func people(to last: Int) -> [String] {
+    let read = text(0...last)
+    return (Shelf.people[title] ?? []).filter { read.contains($0[0]) }
+      .map { "\($0[0]) (\($0[1])): \($0[2])" }
+  }
+
   /// What he says before he takes a breath: a sentence, or a few short ones. A line of
   /// talk alone sounds torn off, and a new paragraph always begins anew.
   func breath(at start: Int) -> ClosedRange<Int>? {
@@ -68,6 +75,9 @@ struct Found: Decodable, Equatable, Sendable {
 
 enum Shelf {
   static let books: [Book] = Library.read("books")
+
+  /// For each story: a name, the same in English letters, and who that is.
+  static let people: [String: [[String]]] = Library.read("people")
 
   static func book(_ title: String) -> Book? { books.first { $0.title == title } }
 

@@ -302,6 +302,19 @@ import Testing
     #expect(!letter.content.contains(book.sentences[now.upperBound + 1].text))
   }
 
+  @Test func knowsWhoIsWhoAmongThoseWeHaveMet() throws {
+    for (title, people) in Shelf.people {
+      let book = try #require(Shelf.book(title))
+      #expect(people.allSatisfy { $0.count == 3 })
+      #expect(book.people(to: book.sentences.count - 1).count == people.count)
+    }
+    #expect(Shelf.people.count > 70)
+    let poos = try #require(Shelf.book("पूस की रात"))
+    let dog = "जबरा (Jabra)"
+    #expect(!poos.people(to: 3).contains { $0.hasPrefix(dog) })
+    #expect(poos.people(to: poos.sentences.count - 1).contains { $0.hasPrefix(dog) })
+  }
+
   @Test func namesARecordingTheSameWayEveryTime() {
     #expect(Recordings.name(of: "नमस्ते") == Recordings.name(of: "नमस्ते"))
     #expect(Recordings.name(of: "नमस्ते") != Recordings.name(of: "नमस्कार"))
@@ -469,6 +482,25 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
     #expect(asked.first?.name == "explain")
     let enough = try await sarvam.choose(from: Persona.reader, for: "बस, आज इतना ही")
     #expect(enough.first?.name == "close_book")
+  }
+
+  @Test func explainsWithoutMixingUpWhoDidWhat() async throws {
+    let ask = { @Sendable (title: String, line: String, question: String, tongue: Tongue) in
+      let book = try #require(Shelf.book(title))
+      let at = try #require(book.sentences.firstIndex { $0.text.contains(line) })
+      let answer = try await Reading.explanation(
+        of: question, in: book, at: at...at + 1, tongue: tongue, by: sarvam)
+      print("\(question)\n  \(answer)")
+      return answer
+    }
+    async let scared = ask("पत्नी से पति", "कोई तलवार सिर पर लटक", "Why is he so scared of the sahib?", .english)
+    async let money = ask("पूस की रात", "कम्मल", "Who wants the money, and what was it for?", .english)
+    async let ending = ask("ईदगाह", "चिमटे", "Will his grandmother be angry?", .english)
+    async let word = ask("पत्नी से पति", "कोई तलवार सिर पर लटक", "चपरासी का मतलब क्या है?", .hindi)
+    #expect(try await scared.contains(/wife|Godavari/))
+    #expect(try await money.contains(/Sahna|moneylender/))
+    #expect(try await ending.contains(/find out|read on|see/))
+    #expect(try await !word.isEmpty)
   }
 
   @Test func judgesAnAnswer() async throws {

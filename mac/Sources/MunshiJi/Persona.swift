@@ -5,10 +5,15 @@ enum Persona {
   /// The website and the app ask the same questions and give the same character:
   /// `pnpm mascot` copies both out of src/lib/munshi/persona.ts.
   private struct Book: Decodable {
-    let system, recalling, twoLines, toEnglish, toHindi, recallState, opening, explaining: String
+    let system, recalling, twoLines, toEnglish, toHindi, recallState, opening, explaining, carefully: String
     let day, reader: Sarvam.Tools
     let ahead: Sarvam.Question
-    let questions, recallQuestions: [String: Sarvam.Question]
+    let later: Later
+    let questions, recallQuestions, truth: [String: Sarvam.Question]
+    struct Later: Decodable {
+      let ask: Sarvam.Question
+      let note: String
+    }
   }
   private static let book: Book = Library.read("persona")
   /// With a few more rules for when he hears the answer to a question of his.
@@ -25,6 +30,17 @@ enum Persona {
   static func isAhead(_ odds: Sarvam.Odds) -> Bool { odds["ahead"]?["noul"] ?? 0 > 0.6 }
   /// Who he is when he explains a page. {language} stands for the reader's own.
   static var explaining: String { book.explaining }
+  /// Whether a question is about pages that nobody has read yet, and what he is told if it is.
+  static var later: [String: Sarvam.Question] { ["later": book.later.ask] }
+  static var notYet: String { book.later.note }
+  /// Said beside every question that is not about later pages.
+  static var carefully: String { book.carefully }
+  static func isLater(_ odds: Sarvam.Odds) -> Bool { odds["later"]?["noul"] ?? 0 > 0.6 }
+  /// How true an explanation is to the page, from -1 to 1.
+  static var truth: [String: Sarvam.Question] { book.truth }
+  static func trust(_ odds: Sarvam.Odds) -> Double {
+    (odds["faithful"]?["noul"] ?? 0) - (odds["mixed"]?["noul"] ?? 1)
+  }
 
   /// Asks for the words he says while the book opens at the page he found.
   static func opening(_ page: Found, of name: String, for words: String) -> [Sarvam.Line] {

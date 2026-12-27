@@ -204,10 +204,7 @@ final class Reading {
   /// The answer, from the pages so far and nothing after them.
   private func explain(_ question: String, as shown: String) async throws {
     aside = (shown, "")
-    let (system, letter) = Self.letter(question, in: book, at: now, tongue: tongue)
-    let answer = try await sarvam.reply(to: [system, letter], exact: true)
-      .trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !answer.isEmpty else { throw Sarvam.Trouble.busy }
+    let answer = try await Self.explanation(of: question, in: book, at: now, tongue: tongue, by: sarvam)
     let sound = try await sarvam.speak(answer, in: tongue)
     try Task.checkCancellation()
     aside = (shown, answer)
@@ -218,22 +215,59 @@ final class Reading {
     try await readOn(from: now.lowerBound)
   }
 
-  /// Enough of a story to answer from. The longest ones are cut at the front.
-  private static let remembered = 9000
+  /// 105B sometimes mixes up who did what. So it writes a few drafts at once, and Prism, which
+  /// has the same pages in front of it, picks the one that is truest to them.
+  static func explanation(
+    of question: String, in book: Book, at now: ClosedRange<Int>, tongue: Tongue, by sarvam: Sarvam
+  ) async throws -> String {
+    let read = pages(of: book, to: now)
+    let odds = try? await sarvam.decide("TEXT: \(read)\n\nQUESTION: \(question)", Persona.later)
+    let (system, letter) = letter(
+      question, in: book, at: now, tongue: tongue, isLater: Persona.isLater(odds ?? [:]))
+    let drafts: [(String, Double)] = await withTaskGroup(of: (String, Double)?.self) { group in
+      for _ in 0..<3 {
+        group.addTask {
+          guard
+            let draft = try? await sarvam.reply(to: [system, letter], exact: true)
+              .trimmingCharacters(in: .whitespacesAndNewlines), !draft.isEmpty
+          else { return nil }
+          let odds = try? await sarvam.decide(
+            "TEXT: \(read)\n\nQUESTION: \(question)\nEXPLANATION: \(draft)", Persona.truth)
+          return (draft, Persona.trust(odds ?? [:]))
+        }
+      }
+      var written: [(String, Double)] = []
+      for await draft in group { if let draft { written.append(draft) } }
+      return written
+    }
+    try Task.checkCancellation()
+    guard let best = drafts.max(by: { $0.1 < $1.1 }) else { throw Sarvam.Trouble.busy }
+    return best.0
+  }
 
-  static func letter(_ question: String, in book: Book, at now: ClosedRange<Int>, tongue: Tongue)
-    -> (Sarvam.Line, Sarvam.Line)
-  {
-    let system = Persona.explaining.replacingOccurrences(of: "{language}", with: tongue.name)
-    let read = String(book.text(0...now.upperBound).suffix(remembered))
+  /// Enough of a story to answer from. The longest ones are cut at the front.
+  private static func pages(of book: Book, to now: ClosedRange<Int>) -> String {
+    String(book.text(0...now.upperBound).suffix(9000))
+  }
+
+  static func letter(
+    _ question: String, in book: Book, at now: ClosedRange<Int>, tongue: Tongue,
+    isLater: Bool = false
+  ) -> (Sarvam.Line, Sarvam.Line) {
     let near = max(0, now.lowerBound - 3)...now.upperBound
+    let content = """
+      STORY: \(book.title)
+      PAGES READ: \(pages(of: book, to: now))
+      THIS PAGE: \(book.text(near))
+      PEOPLE: \(book.people(to: now.upperBound).joined(separator: "; "))
+      QUESTION: \(question)
+      \(isLater ? Persona.notYet : Persona.carefully)
+      """
     return (
-      .init(role: "system", content: system),
       .init(
-        role: "user",
-        content:
-          "STORY: \(book.title)\nPAGES READ: \(read)\nTHIS PAGE: \(book.text(near))\nQUESTION: \(question)"
-      )
+        role: "system",
+        content: Persona.explaining.replacingOccurrences(of: "{language}", with: tongue.name)),
+      .init(role: "user", content: content)
     )
   }
 
