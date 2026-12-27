@@ -167,7 +167,7 @@ final class Munshi {
     case .standing: break
     }
     switch talk.page {
-    case .quote: return .quote
+    case .quote, .asking: return .quote
     case .listening: return .listen
     case .thinking: return .think
     case .answer: return .talk

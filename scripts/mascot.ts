@@ -7,7 +7,16 @@
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import sharp from "sharp";
-import { persona, QUESTIONS, TO_HINDI } from "@/lib/munshi/persona";
+import {
+  persona,
+  QUESTIONS,
+  RECALL_QUESTIONS,
+  RECALL_STATE,
+  RECALLING,
+  TO_ENGLISH,
+  TO_HINDI,
+  TWO_LINES,
+} from "@/lib/munshi/persona";
 import { at, type Canvas2D } from "@/lib/reel/draw";
 import type { Kit, Piece, Puppet } from "@/lib/reel/kit";
 import { POSES_PER_SECOND } from "@/lib/reel/motion";
@@ -15,6 +24,7 @@ import { type Act, drawHead, drawPuppet } from "@/lib/reel/puppet";
 import type { Mood } from "@/lib/reel/vocabulary";
 import { romanTitle, STORIES, STORY_IDS } from "@/lib/stories/catalog";
 import { LINES } from "@/lib/stories/lines";
+import { RECALL } from "@/lib/stories/recall";
 import { dressed, MUNSHI } from "../art/munshi";
 import { paper } from "../art/paper";
 import { arm, body, head } from "../art/people";
@@ -145,8 +155,13 @@ await Promise.all([
   book("quotes", LINES),
   book("persona", {
     system: persona("mac"),
+    recalling: RECALLING,
+    twoLines: TWO_LINES,
+    toEnglish: TO_ENGLISH,
     toHindi: TO_HINDI,
     questions: QUESTIONS,
+    recallQuestions: RECALL_QUESTIONS,
+    recallState: RECALL_STATE,
   }),
   book(
     "stories",
@@ -161,6 +176,7 @@ await Promise.all([
         about,
         heart,
         brief,
+        recall: RECALL[id],
       };
     }),
   ),

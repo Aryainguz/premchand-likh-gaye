@@ -18,6 +18,85 @@ import Testing
   }
 }
 
+@Suite struct Remembering {
+  @Test func asksAfterOneThreeAndSevenDays() {
+    var memory = Memory()
+    memory.tell("poos", on: 100)
+    memory.tell("poos", on: 105)
+    #expect(memory.due(on: 100) == nil && memory.due(on: 101) == "poos")
+    memory.answered("poos", .right, on: 101)
+    #expect(memory.due(on: 103) == nil && memory.due(on: 104) == "poos")
+    memory.answered("poos", .partly, on: 104)
+    #expect(memory.due(on: 110) == nil && memory.due(on: 111) == "poos")
+    memory.answered("poos", .right, on: 111)
+    #expect(memory.due(on: 9999) == nil && memory.remembered == 1)
+  }
+
+  @Test func asksAgainTomorrowWhenItIsForgotten() {
+    var memory = Memory()
+    memory.tell("idgah", on: 5)
+    memory.answered("idgah", .unsure, on: 6)
+    #expect(memory.remembered == 0)
+    #expect(memory.due(on: 6) == nil && memory.due(on: 7) == "idgah")
+  }
+
+  @Test func countsDaysByTheClockOnTheWall() throws {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = try #require(TimeZone(identifier: "Asia/Kolkata"))
+    let day = { Memory.day(of: try! Date($0, strategy: .iso8601), in: calendar) }
+    #expect(day("2026-12-27T18:29:00Z") + 1 == day("2026-12-27T18:31:00Z"))
+    #expect(day("2026-12-26T18:31:00Z") == day("2026-12-27T18:29:00Z"))
+  }
+
+  @MainActor @Test func comesBackTheNextDayAndOnlyOnce() throws {
+    let name = "munshi-test-\(UUID().uuidString)"
+    let shelf = try #require(UserDefaults(suiteName: name))
+    defer { shelf.removePersistentDomain(forName: name) }
+    var memory = Memory()
+    memory.tell("poos", on: 10)
+    memory.save(to: shelf)
+    let talk = Conversation(key: { nil }, shelf: shelf)
+    #expect(!talk.askIfDue(on: 10))
+    #expect(talk.askIfDue(on: 11))
+    let story = try #require(Library.story("poos"))
+    #expect(talk.page == .asking(story))
+    #expect(!talk.askIfDue(on: 11))
+    #expect(Memory.load(from: shelf).due(on: 12) == "poos")
+  }
+
+  @Test func neverMarksABadDayAsAWrongAnswer() {
+    let wrong = ["wrong": 0.5, "other": 0.4]
+    let calm: Sarvam.Odds = ["kind": ["talk": 0.9, "danger": 0.01], "happened": ["noul": 0.1]]
+    #expect(Persona.verdict(from: wrong, odds: calm) == .wrong)
+    #expect(
+      Persona.verdict(from: wrong, odds: ["kind": ["talk": 1, "danger": 0], "happened": ["noul": 0.9]])
+        == nil)
+    #expect(Persona.verdict(from: wrong, odds: ["kind": ["grief": 0.9, "danger": 0]]) == nil)
+    // "He bought a toy" sounds a little like news, but it is an answer.
+    let news: Sarvam.Odds = ["kind": ["talk": 1, "danger": 0], "happened": ["noul": 0.6]]
+    #expect(Persona.verdict(from: ["wrong": 0.9], odds: news) == .wrong)
+    #expect(Persona.verdict(from: wrong, odds: news) == nil)
+    #expect(Persona.verdict(from: ["other": 0.6, "right": 0.3], odds: calm) == nil)
+  }
+
+  @Test func hearsDangerBeforeAnyAnswer() {
+    let right = ["right": 0.95]
+    #expect(Persona.verdict(from: right, odds: ["kind": ["danger": 0.6, "talk": 0.4]]) == nil)
+    #expect(Persona.verdict(from: right, odds: ["kind": ["danger": 0.35, "talk": 0.6]]) == .right)
+    #expect(
+      Persona.verdict(from: ["right": 0.4, "other": 0.3], odds: ["kind": ["danger": 0.35]]) == nil)
+    #expect(Persona.verdict(from: right, odds: [:]) == nil)
+  }
+
+  @Test func givesAwayNothingToSomebodyWhoForgot() throws {
+    let story = try #require(Library.story("idgah"))
+    let letter = { Persona.letter("हाँ", with: .init(task: .recall, story: story, verdict: $0)).content }
+    #expect(!letter(.unsure).contains(story.recall.truth))
+    #expect(letter(.unsure).contains(story.recall.hint))
+    #expect(letter(.right).contains(story.recall.truth))
+  }
+}
+
 @Suite struct Languages {
   @Test func wantsToHearEarlyOnWhichStoryItIs() {
     let told = "दिल भारी हो गया। मुझे 'नमक का दारोगा' याद आ गया। वंशीधर दारोग़ा बने।"
@@ -186,7 +265,7 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
     let odds = try await sarvam.decide(words, Persona.questions)
     let hint = try #require(Persona.hint(from: odds))
     let letter = [
-      Sarvam.Line(role: "system", content: Persona.system), Persona.letter(words, with: hint),
+      Sarvam.Line(role: "system", content: Persona.system(for: hint)), Persona.letter(words, with: hint),
     ]
     // Like the app, he may try twice.
     var reply = Persona.read(try await sarvam.reply(to: letter))
@@ -195,6 +274,17 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
     print(
       "\n> \(words) [\(hint.story?.name ?? "-"), \(hint.line?.en ?? "-")]\n\(answer.hindi)\n\(answer.english)"
     )
+  }
+
+  @Test func judgesAnAnswer() async throws {
+    let story = try #require(Library.story("idgah"))
+    for (words, verdict) in [("दादी की उँगलियाँ जल जाती थीं", Verdict.right), ("I forgot", .unsure)] {
+      let odds = try await sarvam.decide(words, Persona.questions)
+      let judged = try await sarvam.decide(
+        Persona.recallState(story, words), Persona.recallQuestions)
+      let found = Persona.verdict(from: judged["recalled"] ?? [:], odds: odds)
+      #expect(found?.knows == verdict.knows)
+    }
   }
 
   @Test func noticesDanger() async throws {
@@ -249,7 +339,7 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
   }
 
   @Test func withoutAKey() throws {
-    let talk = Conversation(key: { nil })
+    let talk = Conversation(key: { nil }, shelf: Self.scratch)
     talk.quote()
     try draw(talk, .quote, as: "quote")
     talk.poke()
@@ -257,8 +347,29 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
     try draw(talk, .stand, as: "key")
   }
 
+  @Test(.enabled(if: key != nil)) func comesBackAndIsAnswered() async throws {
+    let name = "munshi-picture"
+    let shelf = try #require(UserDefaults(suiteName: name))
+    defer { shelf.removePersistentDomain(forName: name) }
+    var memory = Memory()
+    memory.tell("poos", on: 0)
+    memory.save(to: shelf)
+    let talk = Conversation(key: { key }, shelf: shelf)
+    #expect(talk.askIfDue())
+    try draw(talk, .quote, as: "asking")
+    talk.send("अब उसे ठंड में बाहर सोना नहीं पड़ेगा")
+    try await untilAnswered(talk)
+    guard case .answer(_, _, let hint) = talk.page else {
+      Issue.record("No answer: \(String(describing: talk.page))")
+      return
+    }
+    #expect(hint.verdict == .right && talk.memory.remembered == 1)
+    try draw(talk, .talk, as: "remembered")
+    talk.close()
+  }
+
   @Test(.enabled(if: key != nil)) func aWholeConversation() async throws {
-    let talk = Conversation(key: { key })
+    let talk = Conversation(key: { key }, shelf: Self.scratch)
     talk.send("Salary came today and it is gone")
     #expect(talk.page == .thinking)
     try draw(talk, .think, as: "think")
@@ -277,6 +388,9 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
     try draw(talk, .listen, as: "help")
     talk.close()
   }
+
+  /// Never the shelf of somebody who has the app.
+  private static let scratch = UserDefaults(suiteName: "munshi-pictures")!
 
   private func untilAnswered(_ talk: Conversation) async throws {
     for _ in 0..<150 where talk.page == .thinking {

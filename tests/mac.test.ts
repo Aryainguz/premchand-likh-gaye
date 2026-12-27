@@ -1,7 +1,17 @@
 import { expect, it } from "vitest";
-import { persona, QUESTIONS, TO_HINDI } from "@/lib/munshi/persona";
+import {
+  persona,
+  QUESTIONS,
+  RECALL_QUESTIONS,
+  RECALL_STATE,
+  RECALLING,
+  TO_ENGLISH,
+  TO_HINDI,
+  TWO_LINES,
+} from "@/lib/munshi/persona";
 import { STORY_IDS } from "@/lib/stories/catalog";
 import { LINES } from "@/lib/stories/lines";
+import { RECALL } from "@/lib/stories/recall";
 import character from "../mac/Sources/MunshiJi/Resources/persona.json";
 import quotes from "../mac/Sources/MunshiJi/Resources/quotes.json";
 import stories from "../mac/Sources/MunshiJi/Resources/stories.json";
@@ -10,9 +20,17 @@ import stories from "../mac/Sources/MunshiJi/Resources/stories.json";
 it("Munshi ji is the same on the Mac as on the website", () => {
   expect(character).toEqual({
     system: persona("mac"),
+    recalling: RECALLING,
+    twoLines: TWO_LINES,
+    toEnglish: TO_ENGLISH,
     toHindi: TO_HINDI,
     questions: QUESTIONS,
+    recallQuestions: RECALL_QUESTIONS,
+    recallState: RECALL_STATE,
   });
   expect(quotes).toEqual(LINES);
   expect(stories.map(({ id }) => id)).toEqual(STORY_IDS);
+  expect(stories.map(({ recall }) => recall)).toEqual(
+    STORY_IDS.map((id) => RECALL[id]),
+  );
 });

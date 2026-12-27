@@ -4,6 +4,12 @@ import AppKit
 struct Story: Decodable, Equatable, Identifiable, Sendable {
   let id, slug, title, name, about, heart, brief: String
   let year: Int
+  let recall: Recall
+
+  /// What he asks about it the next day: always the part he had left open.
+  struct Recall: Decodable, Equatable, Sendable {
+    let hi, en, truth, hint, thought: String
+  }
 
   var page: URL { Library.site.appending(path: "kahani/\(slug)") }
 }

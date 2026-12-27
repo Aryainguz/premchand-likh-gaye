@@ -4,6 +4,7 @@ enum Paper {
   static let ink = Color(red: 0.106, green: 0.086, blue: 0.314)
   static let sheet = Color(red: 1, green: 0.98, blue: 0.94)
   static let pink = Color(red: 0.878, green: 0.212, blue: 0.478)
+  static let leaf = Color(red: 0.122, green: 0.42, blue: 0.247)
   static let gold = Color(red: 1, green: 0.761, blue: 0.227)
 
   static func hand(_ size: Double) -> Font { .custom("Kalam-Regular", size: size) }
@@ -55,6 +56,10 @@ struct Bubble: View {
         if let story = Library.story(quote.story) {
           StoryLink(story: story, label: "From \(story.name), \(String(story.year))")
         }
+      case .asking(let story):
+        words(story.recall.hi, story.recall.en)
+        StoryLink(story: story, label: "I forgot. Show me \(story.name)")
+        WriteBack(talk: talk, hint: "Click him to answer, or type")
       case .needsKey:
         KeyForm(talk: talk)
       case .listening:
@@ -63,6 +68,7 @@ struct Bubble: View {
         Text("Munshi ji is thinking…").font(.system(size: 14, weight: .medium))
       case .answer(let answer, let day, let hint):
         words(answer.hindi, answer.english)
+        if let story = hint.story, hint.verdict?.knows == true { remembered(story) }
         if let story = hint.story {
           StoryLink(story: story, label: "Watch and read \(story.name)")
         }
@@ -81,6 +87,16 @@ struct Bubble: View {
         WriteBack(talk: talk, hint: "Or type to him")
       }
     }
+  }
+
+  private func remembered(_ story: Story) -> some View {
+    let times = talk.memory.stories.first { $0.story == story.id }?.right ?? 0
+    let label =
+      times < Memory.pauses.count
+      ? "You remember! I will ask again in \(Memory.pauses[times]) days."
+      : "You remember! This story is yours now."
+    return Text(label).font(.system(size: 13, weight: .semibold))
+      .foregroundStyle(Paper.leaf)
   }
 
   private func words(_ hindi: String, _ english: String) -> some View {

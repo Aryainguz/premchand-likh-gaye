@@ -7,6 +7,8 @@ import Observation
 final class Conversation {
   enum Page: Equatable {
     case quote(Quote)
+    /// He has come back to ask about a story he told.
+    case asking(Story)
     case needsKey
     case listening
     case thinking
@@ -29,15 +31,24 @@ final class Conversation {
   private let voice = Mouth()
   private var said: [Sarvam.Line] = []
   /// The stories he has brought up already, so that "tell me one" is always a new one.
-  private var heard: Set<String> = []
+  private var heard: Set<String>
+  /// What he told on earlier days, and when he asks about it.
+  private(set) var memory: Memory { didSet { memory.save(to: shelf) } }
+  /// The story he asked about. The next message is taken as the answer.
+  private var question: Story?
   private var deck = Deck()
   private var task: Task<Void, Never>?
   private var leaving: Task<Void, Never>?
 
   private let key: () -> String?
+  private let shelf: UserDefaults
 
-  init(key: @escaping () -> String? = { Keychain.key }) {
+  init(key: @escaping () -> String? = { Keychain.key }, shelf: UserDefaults = .standard) {
     self.key = key
+    self.shelf = shelf
+    let memory = Memory.load(from: shelf)
+    self.memory = memory
+    heard = Set(memory.stories.map(\.story))
   }
 
   // MARK: - What the visitor can do
@@ -52,7 +63,26 @@ final class Conversation {
     }
   }
 
+  /// Asks about a story from an earlier day, if there is one. Says whether he did.
+  func askIfDue(on today: Int = Memory.day()) -> Bool {
+    guard let story = memory.due(on: today).flatMap(Library.story) else { return false }
+    memory.postpone(story.id, on: today)
+    ask(about: story)
+    return true
+  }
+
+  /// Tomorrow, without the wait: he asks about the story he told last.
+  func askNow() {
+    if let story = memory.stories.last.flatMap({ Library.story($0.story) }) { ask(about: story) }
+  }
+
+  private func ask(about story: Story) {
+    question = story
+    turn(to: .asking(story), for: .seconds(60))
+  }
+
   func quote() {
+    question = nil
     turn(to: .quote(deck.draw()), for: .seconds(14))
   }
 
@@ -130,14 +160,16 @@ final class Conversation {
 
   private func answer(_ words: String, with sarvam: Sarvam) async throws {
     let message = try await inHindi(words, sarvam)
-    let odds = try await sarvam.decide(message, Persona.questions)
-    guard let hint = Persona.hint(from: odds, heard: heard) else {
+    guard let hint = try await read(message, sarvam) else {
       said = []
+      question = nil
       return turn(to: .helpline)
     }
     let answer = try await write(to: message, with: hint, sarvam)
     let sound = try await sarvam.speak(answer.hindi)
-    if let story = hint.story { heard.insert(story.id) }
+    if let story = hint.story { note(story, hint) }
+    // Whoever has forgotten may try again. Anything else closes the question.
+    question = hint.verdict?.knows == false ? hint.story : nil
     page = .answer(answer, to: words, hint: hint)
 
     let lips = Task {
@@ -152,6 +184,36 @@ final class Conversation {
     }
     try await voice.say(sound)
     leave(after: .seconds(20))
+  }
+
+  /// What he should do with a message. After a question of his, Prism also judges the answer.
+  private func read(_ message: String, _ sarvam: Sarvam) async throws -> Persona.Hint? {
+    guard let story = question else {
+      return Persona.hint(from: try await sarvam.decide(message, Persona.questions), heard: heard)
+    }
+    async let meant = sarvam.decide(message, Persona.questions)
+    async let judged = sarvam.decide(
+      Persona.recallState(story, message), Persona.recallQuestions)
+    let (odds, recalled) = try await (meant, judged["recalled"] ?? [:])
+    guard let verdict = Persona.verdict(from: recalled, odds: odds) else {
+      var hint = Persona.hint(from: odds, heard: heard)
+      // The question was about this one, and he might give the ending away.
+      if hint?.story == story {
+        hint?.story = nil
+        hint?.line = nil
+      }
+      return hint
+    }
+    return Persona.Hint(task: .recall, story: story, verdict: verdict)
+  }
+
+  private func note(_ story: Story, _ hint: Persona.Hint) {
+    heard.insert(story.id)
+    if let verdict = hint.verdict {
+      memory.answered(story.id, verdict, on: Memory.day())
+    } else if hint.task == .story || hint.task == .courage {
+      memory.tell(story.id, on: Memory.day())
+    }
   }
 
   /// Asked something in Kannada he would answer in Kannada, which his Hindi voice cannot
@@ -173,7 +235,7 @@ final class Conversation {
   private func write(to words: String, with hint: Persona.Hint, _ sarvam: Sarvam) async throws
     -> Persona.Answer
   {
-    let system = Sarvam.Line(role: "system", content: Persona.system)
+    let system = Sarvam.Line(role: "system", content: Persona.system(for: hint))
     let letter = Persona.letter(words, with: hint)
     var spare: Persona.Answer?
     for _ in 1...3 {
@@ -181,21 +243,36 @@ final class Conversation {
       guard let answer = Persona.read(text), Persona.isHonest(answer.hindi, line: hint.line),
         !Persona.rambles(answer.hindi)
       else { continue }
-      // Without the English, or the name of the story, it is worth another try, but not silence.
+      // Without the name of the story it is worth another try, but not silence.
       let introduced =
         hint.task != .story
         || hint.story.map { Persona.introduces(answer.hindi, $0.title) } ?? true
-      if !answer.english.isEmpty, introduced {
+      if introduced {
         spare = answer
         break
       }
       spare = spare ?? answer
     }
-    guard let answer = spare else { throw Sarvam.Trouble.busy }
+    guard var answer = spare else { throw Sarvam.Trouble.busy }
+    if answer.english.isEmpty {
+      answer = .init(hindi: answer.hindi, english: try await inEnglish(answer.hindi, sarvam))
+    }
     let spoken = "Hindi: \(answer.hindi)\nEnglish: \(answer.english)"
     said = (said + [letter, .init(role: "assistant", content: spoken)])
       .suffix(Self.remembered)
     return answer
+  }
+
+  /// His Hindi is good, so only the translation is asked for. Without it he still speaks.
+  private func inEnglish(_ hindi: String, _ sarvam: Sarvam) async throws -> String {
+    let ask = Sarvam.Line(role: "system", content: Persona.toEnglish)
+    do {
+      return try await sarvam.reply(to: [ask, .init(role: "user", content: hindi)])
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+    } catch {
+      try Task.checkCancellation()
+      return ""
+    }
   }
 
   // MARK: - Turning pages

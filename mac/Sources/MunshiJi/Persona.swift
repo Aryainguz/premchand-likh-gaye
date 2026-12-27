@@ -5,14 +5,27 @@ enum Persona {
   /// The website and the app ask the same questions and give the same character:
   /// `pnpm mascot` copies both out of src/lib/munshi/persona.ts.
   private struct Book: Decodable {
-    let system, toHindi: String
-    let questions: [String: Sarvam.Question]
+    let system, recalling, twoLines, toEnglish, toHindi, recallState: String
+    let questions, recallQuestions: [String: Sarvam.Question]
   }
   private static let book: Book = Library.read("persona")
-  static var system: String { book.system }
+  /// With a few more rules for when he hears the answer to a question of his.
+  static func system(for hint: Hint) -> String {
+    hint.verdict == nil ? book.system : "\(book.system)\n\n\(book.recalling)"
+  }
   /// The instruction that turns a message in any other Indian language into Hindi.
   static var toHindi: String { book.toHindi }
+  /// The instruction for an answer that came without its English.
+  static var toEnglish: String { book.toEnglish }
   static var questions: [String: Sarvam.Question] { book.questions }
+  /// Asked as well when he has just asked about a story.
+  static var recallQuestions: [String: Sarvam.Question] { book.recallQuestions }
+  /// What Prism reads then: his question, the right answer, and what the visitor said.
+  static func recallState(_ story: Story, _ words: String) -> String {
+    book.recallState.replacingOccurrences(of: "{ask}", with: story.recall.hi)
+      .replacingOccurrences(of: "{truth}", with: story.recall.truth)
+      .replacingOccurrences(of: "{words}", with: words)
+  }
 
   /// What he is asked to do, in the words of his character.
   enum Task: String, Sendable {
@@ -20,6 +33,7 @@ enum Persona {
     case story = "कहानी सुनाओ"
     case courage = "हिम्मत दो"
     case grief = "साथ बैठो"
+    case recall = "याद परखो"
   }
 
   /// What he may bring up while he answers one message.
@@ -29,20 +43,45 @@ enum Persona {
     var line: Quote?
     /// The visitor told him about their day, so there is a reel in it.
     var happened = false
+    /// How well the visitor remembered the story he had asked about.
+    var verdict: Verdict?
   }
+
+  /// Or else he comforts somebody who only wanted a story.
+  private static let justAStory = #"शुरुआत: बात में सिर्फ़ कहानी माँगी गई हो, तो सीधे कहानी के नाम से शुरू करो। हौसला, उनका दिन या "आपकी बात सुनकर" मत कहो। मन उदास या थका बताया हो, तो पहले उस पर एक वाक्य।"#
 
   /// One message, with the only story and the only line he may use beside it.
   static func letter(_ words: String, with hint: Hint) -> Sarvam.Line {
+    // Whoever has forgotten gets a hint. He cannot give away what he is not told.
+    let isOpen = hint.task == .story || hint.verdict?.knows == false
     let story =
       hint.story.map {
-        "\($0.title) (\($0.year)): \(hint.task == .story ? opening(of: $0.brief) : $0.brief)"
+        "\($0.title) (\($0.year)): \(isOpen ? opening(of: $0.brief) : $0.brief)"
       } ?? "नहीं"
     var content = ["काम: \(hint.task.rawValue)", "कहानी: \(story)"]
     if hint.task == .story, let story = hint.story {
       content += ["हौसला: \(story.heart)", "किस बारे में: \(story.about)"]
     }
+    if let recall = hint.story?.recall, let verdict = hint.verdict {
+      content += ["सवाल: \(recall.hi)", "नतीजा: \(result(verdict))"]
+      content +=
+        verdict.knows
+        ? ["सही जवाब: \(recall.truth)", "सोचने की बात: \(recall.thought)"]
+        : ["इशारा: \(recall.hint)"]
+    }
     content += ["पंक्ति: \(hint.line?.hi ?? "नहीं")", "बात: \(words)"]
+    if hint.task == .story, !hint.happened { content.append(justAStory) }
+    content.append(book.twoLines)
     return .init(role: "user", content: content.joined(separator: "\n"))
+  }
+
+  private static func result(_ verdict: Verdict) -> String {
+    switch verdict {
+    case .right: "सही"
+    case .partly: "आधा सही"
+    case .wrong: "चूक गए"
+    case .unsure: "याद नहीं"
+    }
   }
 
   /// A story out of nowhere is confusing. He has to say which one it is, and why it came
@@ -72,6 +111,8 @@ enum Persona {
   private static let fits = 0.45
   /// For courage, or when a story was asked for, a looser match is good enough.
   private static let helps = 0.12
+  /// A story was asked for by its subject if it is this many times likelier than the next.
+  private static let clearly = 2.0
   /// A sad day with this much of a wish for a story in it is answered with a story.
   private static let wishes = 0.25
 
@@ -90,11 +131,8 @@ enum Persona {
     if wish == "grief" { return Hint(task: .grief) }
     let happened = odds["happened"]?["noul"] ?? 0 > 0.5
     if wish == "story" || (wish == "courage" && kind["story"] ?? 0 > wishes) {
-      let fresh = Library.stories.filter { !heard.contains($0.id) }
-      let any = (fresh.isEmpty ? Library.stories : fresh).randomElement()
-      let fitting = story.flatMap { $0.odds > (heard.contains($0.id) ? fits : helps) ? $0.id : nil }
       return Hint(
-        task: .story, story: fitting.flatMap(Library.story) ?? any, happened: happened)
+        task: .story, story: choose(from: odds["story"] ?? [:], heard: heard), happened: happened)
     }
     let enough = wish == "line" ? 0 : wish == "courage" ? helps : fits
     // A line from one story must not push out another story that fits much better.
@@ -119,6 +157,52 @@ enum Persona {
       story: (quoted?.story ?? told).flatMap(Library.story),
       line: quoted,
       happened: happened)
+  }
+
+  /// Asked for a story about friendship, Prism is sure of one. Asked for any story, it is
+  /// sure of none, and he picks: more often one that Prism likes, never one they have heard.
+  private static func choose(from odds: [String: Double], heard: Set<String>) -> Story? {
+    if let likely = best(odds, not: "none") {
+      let isClear = Library.stories.allSatisfy {
+        $0.id == likely.id || likely.odds > clearly * (odds[$0.id] ?? 0)
+      }
+      if isClear, likely.odds > (heard.contains(likely.id) ? fits : helps) {
+        return Library.story(likely.id)
+      }
+    }
+    let fresh = Library.stories.filter { !heard.contains($0.id) }
+    let pool = fresh.isEmpty ? Library.stories : fresh
+    let total = pool.reduce(0) { $0 + (odds[$1.id] ?? 0) }
+    guard total > 0 else { return pool.randomElement() }
+    var left = Double.random(in: 0..<total)
+    return pool.first {
+      left -= odds[$0.id] ?? 0
+      return left < 0
+    } ?? pool.last
+  }
+
+  /// People die in these stories, so an answer about one can sound a little dangerous. It
+  /// never sounds this dangerous, and above it nothing else counts.
+  private static let realDanger = 0.5
+  /// This much of an answer has to be about the story before a little danger is let pass.
+  private static let aboutIt = 0.7
+  /// "He bought a toy" also sounds a little like news. The visitor's own news sounds more so.
+  private static let theirOwn = 0.7
+
+  /// How well somebody remembered the story, or nil if they were not talking about it. A bad
+  /// day or a death in the family is never a wrong answer. Like `verdictFrom` on the website.
+  static func verdict(from recalled: [String: Double], odds: Sarvam.Odds) -> Verdict? {
+    let kind = odds["kind"] ?? [:]
+    let alarm = kind["danger"] ?? 1
+    let about = ["right", "partly", "wrong"].reduce(0) { $0 + (recalled[$1] ?? 0) }
+    if alarm > realDanger || (alarm > danger && about < aboutIt) { return nil }
+    guard let found = best(recalled, not: "other"), let verdict = Verdict(rawValue: found.id)
+    else { return nil }
+    // Nor is "tell me a new one".
+    let isElsewhere = ["grief", "story"].contains(best(kind, not: "danger")?.id)
+    let isNews = odds["happened"]?["noul"] ?? 0 > (about < aboutIt ? 0.5 : theirOwn)
+    if !verdict.knows, isElsewhere || isNews { return nil }
+    return found.odds > recalled["other"] ?? 0 ? verdict : nil
   }
 
   private static func quote(_ id: String) -> Quote? {

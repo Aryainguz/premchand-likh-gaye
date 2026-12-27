@@ -38,7 +38,7 @@ final class App: NSObject, NSApplicationDelegate {
 
     Task {
       try? await Task.sleep(for: .seconds(8))
-      if munshi.talk.page == nil { quote() }
+      if munshi.talk.page == nil { comeBackOrQuote() }
       while true {
         try? await Task.sleep(for: .seconds(20))
         quoteIfDue()
@@ -49,7 +49,16 @@ final class App: NSObject, NSApplicationDelegate {
   private func quoteIfDue() {
     let minutes = UserDefaults.standard.integer(forKey: "minutes")
     let due = quietSince.addingTimeInterval(Double(minutes) * 60) < .now
-    if minutes > 0, due, munshi.isFree { quote() }
+    if minutes > 0, due, munshi.isFree { comeBackOrQuote() }
+  }
+
+  /// A story he told on another day comes before a line.
+  private func comeBackOrQuote() {
+    if UserDefaults.standard.integer(forKey: "minutes") > 0, munshi.talk.askIfDue() {
+      quietSince = .now
+    } else {
+      quote()
+    }
   }
 
   /// Copy and paste need a menu to live in, even one that is never seen.
@@ -69,6 +78,10 @@ final class App: NSObject, NSApplicationDelegate {
   @objc private func quote() {
     quietSince = .now
     munshi.talk.quote()
+  }
+  @objc private func askNow() {
+    quietSince = .now
+    munshi.talk.askNow()
   }
   @objc private func talk() { munshi.talk.listen() }
   @objc private func stroll() { munshi.strolls.toggle() }
@@ -92,6 +105,12 @@ extension App: NSMenuDelegate {
     }
     _ = add("Talk to Munshi ji", #selector(talk), to: menu)
     _ = add("Say a line", #selector(quote), to: menu)
+    let memory = munshi.talk.memory
+    if !memory.stories.isEmpty {
+      _ = add("Skip to tomorrow: ask me about a story", #selector(askNow), to: menu)
+      let kept = "You remember \(memory.remembered) of \(Library.stories.count) stories"
+      menu.addItem(withTitle: kept, action: nil, keyEquivalent: "").isEnabled = false
+    }
     menu.addItem(.separator())
     _ = add("Walk around", #selector(stroll), to: menu, on: munshi.strolls)
     let often = NSMenu()
