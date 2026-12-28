@@ -118,13 +118,13 @@ final class Reading {
       }
       defer { try? FileManager.default.removeItem(at: recording) }
       state = .thinking
-      let words = try await sarvam.transcribe(recording)
-      guard !words.isEmpty else {
+      let heard = try await sarvam.transcribe(recording)
+      guard !heard.words.isEmpty else {
         trouble = "I could not make out the words."
         state = .paused
         return
       }
-      try await take(words)
+      try await take(heard.words, in: heard.tongue)
     }
   }
 
@@ -182,7 +182,8 @@ final class Reading {
   }
 
   /// He decides for himself whether that was a question, or only "go on".
-  private func take(_ words: String) async throws {
+  /// Marathi and Hindi look alike in writing, but not to Saaras: how it sounded comes first.
+  private func take(_ words: String, in spoken: Tongue? = nil) async throws {
     state = .thinking
     async let odds = sarvam.decide(words, Persona.questions)
     async let picked = sarvam.choose(from: Persona.reader, for: words)
@@ -196,7 +197,7 @@ final class Reading {
     case "start_over": try await readOn(from: 0)
     case "close_book": close()
     default:
-      tongue = Tongue.of(words, usual: tongue)
+      tongue = spoken ?? Tongue.of(words, usual: tongue)
       try await explain(words, as: words)
     }
   }
@@ -265,6 +266,7 @@ final class Reading {
       PEOPLE: \(book.people(to: now.upperBound).joined(separator: "; "))
       QUESTION: \(question)
       \(Persona.carefully(asked))
+      Write in \(tongue.name), whatever language the question is in.
       """
     return (
       .init(

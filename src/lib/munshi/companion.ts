@@ -116,7 +116,8 @@ export const ASKED = {
   instructions: "What does QUESTION want?",
   criteria: {
     word: "the meaning of a word",
-    why: "why somebody feels or did something, or who somebody is",
+    who: "who the person named in it is",
+    why: "why somebody feels or did something",
     page: "what this page says, a summary",
     future: "what will happen later in the story, or how it ends",
   },
@@ -127,6 +128,7 @@ export const ASKED = {
  * overlooked it: there it blamed the wrong person in eight answers of twelve, here in none of eight.
  */
 export const CAREFULLY = {
+  who: "Say in one short sentence who that person is: whose wife, son or friend, or what work they do. Take it from PEOPLE if they are there. Nothing about what happened, and stop there.",
   why: "Work out from PAGES READ who did the thing that caused this. It is often somebody other than the person who suffers for it. Begin with that person: the name as PEOPLE spells it, and who they are to the others. Answer only what was asked, and stop there.",
   page: "Say who is on THIS PAGE, what happens to them there, and how they feel. Stop there.",
   future:

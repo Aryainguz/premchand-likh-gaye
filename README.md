@@ -192,6 +192,7 @@ its own way:
 | --- | --- |
 | "Why is he so scared?" | 105B writes three explanations at once, with a who's-who of the story beside it, because it sometimes mixed up who did what. Prism, which has the same pages, picks the truest |
 | "What does चपरासी mean?" | He turns into a dictionary: the page, a hand-made list of old words, and no story to guess from. You may say the word in any script |
+| "Who is Godavari?" | One sentence: whose wife, whose friend, what work they do |
 | "What is going on here?" | Who is on this page, what happens to them, how they feel |
 | "Will she be angry?" | He does not tell. The model only gets the pages up to this line, so he could not even if he wanted to |
 

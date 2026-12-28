@@ -457,7 +457,7 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
     let letter = URL(filePath: #filePath).appending(
       path: "../../../../public/backstage/letter.mp3"
     ).standardized
-    #expect(try await sarvam.transcribe(letter).contains("बॉस"))
+    #expect(try await sarvam.transcribe(letter).words.contains("बॉस"))
     #expect(try await sarvam.speak("आइए, बैठिए।").count > 2000)
   }
 
@@ -520,6 +520,34 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
     #expect(try await word.contains(/फ़ाइ|फाइ|काग|दस्तावे/))
     #expect(try await tamil.contains(/உதவியாள|பணியாள|ஊழிய|பியூ/))
     #expect(try await !tamil.contains(/குமாஸ்|எழுத்த/))
+  }
+
+  @Test func saysWhoSomebodyIsInEveryLanguage() async throws {
+    let book = try #require(Shelf.book("पत्नी से पति"))
+    let at = try #require(book.sentences.firstIndex { $0.text.contains("मिसलें लेकर") })
+    let questions: [Tongue: String] = [
+      .english: "Munshi ji, who is Godavari?", .hindi: "मुंशी जी, गोदावरी कौन है?",
+      .bengali: "মুন্সী জি, গোদাবরী কে?", .tamil: "முன்ஷி ஜி, கோதாவரி யார்?",
+      .telugu: "మున్షీ జీ, గోదావరి ఎవరు?", .marathi: "मुंशीजी, गोदावरी कोण आहे?",
+      .gujarati: "મુનશીજી, ગોદાવરી કોણ છે?", .kannada: "ಮುನ್ಷಿ ಜೀ, ಗೋದಾವರಿ ಯಾರು?",
+      .malayalam: "മുൻഷി ജി, ഗോദാവരി ആരാണ്?", .punjabi: "ਮੁਨਸ਼ੀ ਜੀ, ਗੋਦਾਵਰੀ ਕੌਣ ਹੈ?",
+      .odia: "ମୁନ୍ସୀ ଜୀ, ଗୋଦାବରୀ କିଏ?",
+    ]
+    let answers = try await withThrowingTaskGroup(of: (Tongue, String).self) { group in
+      for (tongue, question) in questions {
+        group.addTask {
+          let answer = try await Reading.explanation(
+            of: question, in: book, at: at...at, tongue: tongue, by: sarvam)
+          return (tongue, answer)
+        }
+      }
+      return try await group.reduce(into: [:]) { $0[$1.0] = $1.1 }
+    }
+    for (tongue, answer) in answers {
+      print("\(tongue.name): \(answer)")
+      #expect(Tongue.of(answer, usual: tongue) == tongue)
+      #expect(answer.count < 130)
+    }
   }
 
   @Test func judgesAnAnswer() async throws {

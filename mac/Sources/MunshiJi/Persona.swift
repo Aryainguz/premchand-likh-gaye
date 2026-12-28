@@ -29,7 +29,7 @@ enum Persona {
   /// Who he is when he explains a page. {language} stands for the reader's own.
   static var explaining: String { book.explaining }
   /// What a question about a page is after, and what each kind needs from him.
-  enum Asked: String { case word, why, page, future }
+  enum Asked: String { case word, who, why, page, future }
   static var asked: [String: Sarvam.Question] { ["asked": book.asked] }
   static func asked(from odds: Sarvam.Odds) -> Asked {
     best(odds["asked"], not: "").flatMap { Asked(rawValue: $0.id) } ?? .why

@@ -29,6 +29,8 @@ final class Conversation {
   private(set) var promise: Diary.Note?
   /// The book they were in the middle of, offered again after a question from the diary.
   private(set) var left: (Diary.Bookmark, Book)?
+  /// The language he was last spoken to in. Not known when somebody types.
+  private var spoken: Tongue?
   private(set) var checkingKey = false
   private(set) var keyProblem: String?
   private(set) var level = 0.0
@@ -203,11 +205,12 @@ final class Conversation {
       }
       defer { try? FileManager.default.removeItem(at: recording) }
       page = .thinking
-      let words = try await sarvam.transcribe(recording)
-      guard !words.isEmpty else {
+      let heard = try await sarvam.transcribe(recording)
+      guard !heard.words.isEmpty else {
         return turn(to: .trouble("I could not make out the words. Come a little closer?"))
       }
-      try await answer(words, with: sarvam)
+      spoken = heard.tongue
+      try await answer(heard.words, with: sarvam)
     }
   }
 
@@ -215,6 +218,7 @@ final class Conversation {
     let words = text.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !words.isEmpty else { return }
     guard let sarvam else { return askForKey() }
+    spoken = nil
     turn(to: .thinking)
     begin { [self] in try await answer(String(words.prefix(600)), with: sarvam) }
   }
@@ -366,7 +370,7 @@ final class Conversation {
       ]).suffix(Self.remembered)
     let reading = layOut(
       opening.book, from: opening.part.lowerBound, offerAfter: opening.part.upperBound)
-    reading?.tongue = Tongue.of(words, usual: reading?.tongue ?? .english)
+    reading?.tongue = spoken ?? Tongue.of(words, usual: reading?.tongue ?? .english)
     reading?.open(with: opening.words, sound: opening.sound, promise: promise)
   }
 

@@ -13,9 +13,18 @@ struct Sarvam: Sendable {
     let role, content: String
   }
 
+  /// What somebody said, and in which language, if it is one of his.
+  struct Heard: Sendable {
+    let words: String
+    let tongue: Tongue?
+  }
+
   /// Saaras: a recording in, its words out, in the language they were said in.
-  func transcribe(_ recording: URL) async throws -> String {
-    struct Heard: Decodable { let transcript: String }
+  func transcribe(_ recording: URL) async throws -> Heard {
+    struct Answer: Decodable {
+      let transcript: String
+      let language_code: String?
+    }
     let edge = "munshi-\(UUID().uuidString)"
     var form = Data()
     for (name, value) in [
@@ -30,9 +39,11 @@ struct Sarvam: Sendable {
     )
     form.append(try Data(contentsOf: recording))
     form.append("\r\n--\(edge)--\r\n")
-    let heard: Heard = try await post(
+    let heard: Answer = try await post(
       "speech-to-text", form, type: "multipart/form-data; boundary=\(edge)")
-    return heard.transcript.trimmingCharacters(in: .whitespacesAndNewlines)
+    return Heard(
+      words: heard.transcript.trimmingCharacters(in: .whitespacesAndNewlines),
+      tongue: heard.language_code.flatMap(Tongue.init))
   }
 
   /// Sarvam 105B, in its conversational form. Told to be exact, it keeps closer to the text.
