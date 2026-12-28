@@ -257,6 +257,8 @@ final class Conversation {
   private func answer(_ words: String, with sarvam: Sarvam) async throws {
     let message = try await inHindi(words, sarvam)
     let isNews = asked != nil
+    // “It went well” says little without what it is about.
+    let day = [asked?.text, words].compactMap { $0 }.joined(separator: ": ")
     recallWhatHeAsked()
     async let choice = choose(from: Persona.day, for: message, sarvam)
     guard var hint = try await read(message, sarvam) else {
@@ -284,7 +286,7 @@ final class Conversation {
     question = hint.verdict?.knows == false ? hint.story : nil
     asked = nil
     left = isNews ? diary.bookmarks.last.flatMap { mark in Shelf.book(mark.title).map { (mark, $0) } } : nil
-    page = .answer(answer, to: words, hint: hint)
+    page = .answer(answer, to: day, hint: hint)
 
     let lips = Task {
       while !Task.isCancelled {

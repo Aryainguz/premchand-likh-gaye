@@ -685,6 +685,29 @@ private let album = ProcessInfo.processInfo.environment["PICTURES"].map { URL(fi
     talk.close()
   }
 
+  /// “It went well” would make an odd reel. The reel has to know what went well.
+  @Test(.enabled(if: key != nil)) func tellsTheReelWhatWentWell() async throws {
+    let name = "munshi-reel"
+    let shelf = try #require(UserDefaults(suiteName: name))
+    defer { shelf.removePersistentDomain(forName: name) }
+    let talk = Conversation(key: { key }, shelf: shelf)
+    talk.send("मुंशी जी, कल मेरा इंटरव्यू है। बहुत डर लग रहा है।")
+    for _ in 0..<150 where talk.diary.notes.isEmpty { try await Task.sleep(for: .milliseconds(100)) }
+    let note = try #require(talk.diary.notes.first)
+    #expect(note.text.contains("इंटरव्यू") && note.text.split(separator: " ").count <= 4)
+    talk.skipToTomorrow()
+    #expect(talk.page == .checking(note))
+    talk.send("बहुत अच्छा गया मुंशी जी, इस बार डर नहीं लगा।")
+    try await untilAnswered(talk)
+    guard case .answer(_, let day, let hint) = talk.page else {
+      Issue.record("No answer: \(String(describing: talk.page))")
+      return
+    }
+    #expect(hint.happened && day == "\(note.text): बहुत अच्छा गया मुंशी जी, इस बार डर नहीं लगा।")
+    print("the reel hears:", day)
+    talk.close()
+  }
+
   @Test(.enabled(if: key != nil)) func aWholeConversation() async throws {
     let talk = Conversation(key: { key }, shelf: Self.scratch)
     talk.send("Salary came today and it is gone")
