@@ -61,14 +61,14 @@ async function attempt<T>(path: string, options: CallOptions): Promise<T> {
     }
     throw new SarvamError(
       response.status,
-      `${path} said ${response.status}: ${detail}`,
+      `${path} said ${response.status}: ${detail || "(no readable body)"}`,
     );
   }
   try {
     return (await response.json()) as T;
   } catch (cause) {
     if (signal?.aborted) throw cause;
-    throw new SarvamError(0, `No answer from ${path}`);
+    throw new SarvamError(0, `${path} broke off mid-answer`);
   }
 }
 

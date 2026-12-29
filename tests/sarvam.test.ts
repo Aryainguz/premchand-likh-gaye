@@ -69,6 +69,25 @@ it("asks again when a successful body is truncated JSON", async () => {
   expect(fetch).toHaveBeenCalledTimes(2);
 });
 
+it("says a truncated answer broke off mid-answer", async () => {
+  vi.stubEnv("SARVAM_API_KEY", "test");
+  const fetch = vi.fn(
+    async () =>
+      new Response('{"ok":', {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }),
+  );
+  vi.stubGlobal("fetch", fetch);
+
+  await expect(ask()).rejects.toMatchObject({
+    name: "SarvamError",
+    status: 0,
+    message: "/v2/chat/completions broke off mid-answer",
+  });
+  expect(fetch).toHaveBeenCalledTimes(2);
+});
+
 it("asks again when the wait runs out while reading a successful body", async () => {
   vi.stubEnv("SARVAM_API_KEY", "test");
   const fetch = vi.fn(async (_url: string, init: RequestInit) => {
@@ -93,6 +112,7 @@ it("keeps a 503 and asks again when its error body cannot be read", async () => 
   await expect(ask()).rejects.toMatchObject({
     name: "SarvamError",
     status: 503,
+    message: "/v2/chat/completions said 503: (no readable body)",
   });
   expect(fetch).toHaveBeenCalledTimes(2);
 });
