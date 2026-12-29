@@ -53,13 +53,23 @@ async function attempt<T>(path: string, options: CallOptions): Promise<T> {
   }
 
   if (!response.ok) {
-    const detail = (await response.text()).slice(0, 300);
+    let detail = "";
+    try {
+      detail = (await response.text()).slice(0, 300);
+    } catch (cause) {
+      if (signal?.aborted) throw cause;
+    }
     throw new SarvamError(
       response.status,
       `${path} said ${response.status}: ${detail}`,
     );
   }
-  return (await response.json()) as T;
+  try {
+    return (await response.json()) as T;
+  } catch (cause) {
+    if (signal?.aborted) throw cause;
+    throw new SarvamError(0, `No answer from ${path}`);
+  }
 }
 
 /** One POST to Sarvam, tried a second time if the first failure looks temporary. */
