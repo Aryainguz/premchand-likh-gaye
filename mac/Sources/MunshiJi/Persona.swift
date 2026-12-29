@@ -47,6 +47,29 @@ enum Persona {
     return words.filter { word, _ in page.contains { $0.starts(with: letters(word)) } }
       .map { "\($0) = \($1)" }.sorted()
   }
+  /// Those of the known words that a question asks about, in whatever script it is written.
+  static func named(in question: String, among known: [String]) -> [String] {
+    let asked = question.split { $0.isWhitespace || $0.isPunctuation }.map { sound(String($0)) }
+    return known.filter { entry in
+      let word = sound(entry.components(separatedBy: " = ")[0])
+      return asked.contains {
+        // "मिसलें" asks about मिसल too, but two letters begin too many words.
+        $0 == word && word.count > 1 || word.count > 3 && $0.hasPrefix(word) && $0.count < word.count + 3
+      }
+    }
+  }
+  /// Roughly how a word sounds: "haar", हार and ஹார் are all "hr". Nobody agrees on where to write an a.
+  static func sound(_ word: String) -> String {
+    let plain = word.decomposedStringWithCanonicalMapping
+      .replacingOccurrences(of: "ड\u{93c}", with: "ड").replacingOccurrences(of: "ढ\u{93c}", with: "ढ")
+    let latin = (plain.applyingTransform(.toLatin, reverse: false) ?? plain)
+      .applyingTransform(.stripDiacritics, reverse: false) ?? plain
+    let spelled = [("ee", "i"), ("oo", "u"), ("chh", "ch"), ("w", "v"), ("a", "")]
+      .reduce(latin.lowercased().filter { $0.isASCII && $0.isLetter }) {
+        $0.replacingOccurrences(of: $1.0, with: $1.1)
+      }
+    return spelled.reduce(into: "") { if $0.last != $1 { $0.append($1) } }
+  }
   /// How true an explanation is to the page, from -1 to 1.
   static var truth: [String: Sarvam.Question] { book.truth }
   static func trust(_ odds: Sarvam.Odds) -> Double {

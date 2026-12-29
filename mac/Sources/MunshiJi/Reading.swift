@@ -282,12 +282,16 @@ final class Reading {
     _ question: String, in book: Book, at now: ClosedRange<Int>, tongue: Tongue
   ) -> [Sarvam.Line] {
     let page = book.text(max(0, now.lowerBound - 14)...now.upperBound + 8)
-    let known = Persona.known(on: page, of: Shelf.story(of: book)).joined(separator: "; ")
+    let known = Persona.known(on: page, of: Shelf.story(of: book))
+    // Under KNOWN alone he overlooked it: हार, the far fields, became a necklace.
+    let meant = Persona.named(in: question, among: known).map {
+      "\nThe word is \($0.replacingOccurrences(of: " = ", with: " and on this page it means: ")). Tell the reader only this meaning."
+    }.joined()
     return [
       .init(
         role: "system",
         content: Persona.dictionary.replacingOccurrences(of: "{language}", with: tongue.name)),
-      .init(role: "user", content: "PAGE: \(page)\nKNOWN: \(known)\nQUESTION: \(question)"),
+      .init(role: "user", content: "PAGE: \(page)\nKNOWN: \(known.joined(separator: "; "))\nQUESTION: \(question)\(meant)"),
     ]
   }
 

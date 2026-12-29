@@ -223,6 +223,23 @@ import Testing
     #expect(!debt.contains { $0.contains(")") })
   }
 
+  @MainActor @Test func hearsWhichOldWordIsMeant() throws {
+    let known = ["हार = खेत", "मिसल = फ़ाइल", "जूड़ी = मलेरिया", "मजूरी = मज़दूरी", "सहना = साहूकार का आदमी"]
+    let asked = { Persona.named(in: $0, among: known).map { String($0.prefix { $0 != " " }) } }
+    for haar in ["What does haar mean here?", "ये हार का मतलब क्या है?", "ஹார் என்றால் என்ன?", "har?"] {
+      #expect(asked(haar) == ["हार"])
+    }
+    #expect(asked("मिसलें का मतलब?") == ["मिसल"])
+    #expect(asked("What is judi?") == ["जूड़ी"])
+    #expect(asked("majoori matlab?") == ["मजूरी"])
+    #expect(asked("Who is Sahna?") == ["सहना"])
+    #expect(asked("What does her kismat mean here?").isEmpty)
+    let book = try #require(Shelf.book("पूस की रात"))
+    let at = try #require(book.sentences.firstIndex { $0.text.contains("कम्मल") })
+    let letter = Reading.lookUp("What does haar mean?", in: book, at: at...at + 1, tongue: .english)[1].content
+    #expect(letter.contains("The word is हार and on this page it means: गाँव से दूर के खेत."))
+  }
+
   @Test func decidesWhatToDo() throws {
     let calm = ["danger": 0.01, "story": 0.9, "talk": 0.05]
     let told = try #require(
@@ -538,7 +555,7 @@ private let key = ProcessInfo.processInfo.environment["SARVAM_API_KEY"]
     async let tamil = ask("पत्नी से पति", "कोई तलवार सिर पर लटक", "முன்ஷி ஜி, சப்ராசி என்றால் என்ன?", .tamil)
     async let field = ask("पूस की रात", "कम्मल", "What does haar mean here?", .english)
     async let fever = ask("पत्नी से पति", "जूड़ी", "What is judi?", .english)
-    #expect(try await field.contains(/field|farm|land/))
+    #expect(try await field.contains(/\bfields?\b|\bfarm/))
     #expect(try await fever.contains(/fever|malaria|shiver|chill/))
     #expect(try await scared.contains(/wife|Godavari/))
     #expect(try await money.contains(/Sahna|moneylender/))
