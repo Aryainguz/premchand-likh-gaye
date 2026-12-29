@@ -17,7 +17,7 @@
     "lines": "node --env-file=.env.local --conditions=react-server --import tsx scripts/record-lines.ts",
     "library": "node --env-file=.env.local --conditions=react-server --import tsx scripts/library.ts",
     "people": "node --env-file=.env.local --conditions=react-server --import tsx scripts/people.ts",
-    "mascot": "tsx scripts/mascot.ts",
+    "mascot": "tsx scripts/mascot.ts && biome format --write mac/Sources/MunshiJi/Resources/persona.json",
     "cards": "tsx scripts/share-cards.ts",
     "films": "node --env-file=.env.local --conditions=react-server --import tsx films/build.ts"
   },

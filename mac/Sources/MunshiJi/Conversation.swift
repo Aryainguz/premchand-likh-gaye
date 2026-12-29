@@ -343,7 +343,7 @@ final class Conversation {
       try Task.checkCancellation()
       return nil
     }
-    let letter = Persona.opening(found, of: book.name, for: words)
+    let letter = Persona.opening(found, in: book, for: words)
     var bridge: Persona.Answer?
     for _ in 1...2 where bridge == nil {
       bridge = Persona.read(try await sarvam.reply(to: letter)).flatMap {

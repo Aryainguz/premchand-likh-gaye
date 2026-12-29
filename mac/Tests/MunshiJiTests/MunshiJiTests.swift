@@ -179,6 +179,17 @@ import Testing
     #expect(Persona.read("Hindi: बोरियत भ ['कमरे में']\nEnglish: Boredom") == nil)
   }
 
+  /// "वही अनुराग, वही आवेश" begins a page of झाँकी, and he took अनुराग, love, for a man.
+  @Test func tellsHimWhoIsOnThePageHeOpens() throws {
+    let book = try #require(Shelf.book("झाँकी"))
+    let page = Found(story: book.title, first: 186, last: 190, text: book.text(186...190))
+    let letter = Persona.opening(page, in: book, for: "झगड़ा हो गया")[1].content
+    #expect(letter.contains("विद्या (Vidya): the narrator's wife"))
+    #expect(letter.contains("इससे पहले: "))
+    #expect(letter.contains(book.sentences[185].text))
+    #expect(letter.contains("इसके बाद: \(book.sentences[191].text)"))
+  }
+
   @Test func neverMakesUpAQuotation() {
     let line = Library.quotes[0]
     #expect(Persona.isHonest("आइए, बैठिए।", line: nil))

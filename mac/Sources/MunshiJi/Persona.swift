@@ -54,9 +54,17 @@ enum Persona {
   }
 
   /// Asks for the words he says while the book opens at the page he found.
-  static func opening(_ page: Found, of name: String, for words: String) -> [Sarvam.Line] {
+  /// He is told who is who and what stands around the page. Without that he took a noun for a
+  /// name, and one friend for the other.
+  static func opening(_ page: Found, in story: MunshiJi.Book, for words: String) -> [Sarvam.Line] {
+    let people = story.people(to: page.last).joined(separator: "; ")
+    let before = page.first > 0 ? story.text(max(0, page.first - 6)...page.first - 1) : "नहीं"
+    let end = story.sentences.count - 1
+    let after = page.last < end ? story.text(page.last + 1...min(end, page.last + 8)) : "नहीं"
     let letter = [
-      "काम: पन्ना खोलो", "कहानी: \(page.story) (in English: \(name))", "पन्ना: \(page.text)", "पंक्ति: नहीं", "बात: \(words)",
+      "काम: पन्ना खोलो", "कहानी: \(page.story) (in English: \(story.name))",
+      "लोग: \(people.isEmpty ? "नहीं" : people)", "इससे पहले: \(before)", "पन्ना: \(page.text)", "इसके बाद: \(after)",
+      "पंक्ति: नहीं", "बात: \(words)",
       book.twoLines,
     ]
     return [

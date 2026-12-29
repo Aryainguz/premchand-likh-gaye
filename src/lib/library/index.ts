@@ -19,8 +19,9 @@ const FROM_EACH = 2;
 /** Below this he says that he has no page for it. A page that does not fit is worse. */
 const SURE = 0.15;
 
+/** Somebody who wants to give up was read pages about giving up, until this said not to. */
 const PICK =
-  'प्रेमचंद का कौन सा अंश पढ़कर इसे लगेगा कि "यह तो बिल्कुल मेरी ही बात है"? मुख्य इंसान के वही हालात और वही मन हो। सिर्फ़ एक जैसे शब्द होना काफ़ी नहीं।';
+  'प्रेमचंद का कौन सा अंश पढ़कर इसे लगेगा कि "यह तो बिल्कुल मेरी ही बात है"? मुख्य इंसान के वही हालात और वही मन हो। सिर्फ़ एक जैसे शब्द होना काफ़ी नहीं। पर जो हार गया हो या सब छोड़ देना चाहता हो, उसके लिए वह अंश चुनो जहाँ ऐसे ही टूटे हुए को कोई हिम्मत दिलाता है या कोई फिर से ज़ोर लगाता है। वह अंश कभी नहीं, जहाँ इंसान हार मानकर रह जाता है।';
 
 interface Judged {
   passage: Passage;
