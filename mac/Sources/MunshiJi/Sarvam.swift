@@ -148,6 +148,19 @@ struct Sarvam: Sendable {
     words.replacing(#/([।?!.])\s+(?=\S)/#) { "\($0.output.1)\n\n" }
   }
 
+  /// The books write ६०) for sixty rupees and २।।) for two rupees and eight annas. Bulbul reads
+  /// the number and leaves out the money. Brackets that open are only brackets.
+  static func priced(_ words: String) -> String {
+    let annas = ["", "चार आने", "आठ आने", "बारह आने"]
+    return words.replacing(#/\([^()]*\)|([0-9०-९]+)\s*(।{0,3})\s*\)(?!\s*रु)|(।{2,3})\s*\)/#) { mark in
+      let (whole, number, quarters, only) = mark.output
+      if let only { return annas[only.count] }
+      guard let number, let quarters else { return String(whole) }
+      let rupees = ["1", "१"].contains(number) ? "एक रुपया" : "\(number) रुपये"
+      return quarters.isEmpty ? rupees : "\(rupees) \(annas[quarters.count])"
+    }
+  }
+
   /// Bulbul: words in, an MP3 out, in the same voice whatever the language.
   func speak(_ words: String, in tongue: Tongue = .hindi) async throws -> Data {
     struct Ask: Encodable {
@@ -161,7 +174,7 @@ struct Sarvam: Sendable {
     }
     struct Spoken: Decodable { let audios: [Data] }
     let ask = Ask(
-      language_code: tongue.rawValue, text: Self.unhurried(words),
+      language_code: tongue.rawValue, text: Self.unhurried(Self.priced(words)),
       pace: tongue == .hindi ? 0.78 : 0.88)
     let spoken: Spoken = try await post("text-to-speech", json: ask)
     guard let sound = spoken.audios.first else { throw Trouble.refused(502) }

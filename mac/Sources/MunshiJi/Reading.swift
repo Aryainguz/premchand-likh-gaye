@@ -337,7 +337,8 @@ enum Recordings {
   private static let folder = URL.cachesDirectory.appending(path: "MunshiJi/pages")
 
   static func of(_ words: String, by sarvam: Sarvam) async throws -> Data {
-    let file = folder.appending(path: name(of: words))
+    // Named after what is said, so a line he used to say wrongly is recorded again.
+    let file = folder.appending(path: name(of: Sarvam.priced(words)))
     if let kept = try? Data(contentsOf: file) { return kept }
     let sound = try await sarvam.speak(words)
     try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

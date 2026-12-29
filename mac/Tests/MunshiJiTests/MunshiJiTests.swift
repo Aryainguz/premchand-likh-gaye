@@ -208,6 +208,21 @@ import Testing
     #expect(Sarvam.unhurried("सुनिए। एक था हामिद। फिर?") == "सुनिए।\n\nएक था हामिद।\n\nफिर?")
   }
 
+  /// "गेहूँ के दाम ६०) हुए" came out as "sixty were", in a story about a debt.
+  @Test func readsOldPricesAsMoney() throws {
+    #expect(Sarvam.priced("गेहूँ के दाम ६०) हुए।") == "गेहूँ के दाम ६० रुपये हुए।")
+    #expect(Sarvam.priced("नहीं १० ) के लिए") == "नहीं १० रुपये के लिए")
+    #expect(Sarvam.priced("आरती में १) डालते") == "आरती में एक रुपया डालते")
+    #expect(Sarvam.priced("सूद का दर २।।) सैकड़े।") == "सूद का दर २ रुपये आठ आने सैकड़े।")
+    #expect(Sarvam.priced("।।) का स्टाम्प,") == "आठ आने का स्टाम्प,")
+    for same in ["( २ ) कई साल बीते।", "(1880 से 1936)", "(वह चली जाती है।)", "टोपी और जूते।)"] {
+      #expect(Sarvam.priced(same) == same)
+    }
+    let debt = try #require(Shelf.book("सवा सेर गेहूँ")).sentences.map { Sarvam.priced($0.text) }
+    #expect(debt.contains("साल-भर में न देने पर सूद का दर २ रुपये आठ आने सैकड़े।"))
+    #expect(!debt.contains { $0.contains(")") })
+  }
+
   @Test func decidesWhatToDo() throws {
     let calm = ["danger": 0.01, "story": 0.9, "talk": 0.05]
     let told = try #require(

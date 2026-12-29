@@ -45,6 +45,8 @@ TOO_MANY_MISTAKES = 2.6
 WORD = re.compile(r"[\u0900-\u0963\u0970-\u097f]+")
 DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 ENDS = re.compile(r"[।?!:;…—\-][\"”’')]*\s*$|[\"”’]\s*$")
+# २।।) is two rupees and eight annas, and no sentence ends there.
+SENTENCE = re.compile(r"(?:[०-९]*।{1,3}\)(?=\s*[\u0900-\u0963])|[^।?!])+[।?!]*[\"”’')]*")
 SPEAKING = re.compile(r"(?<![\u0900-\u0963])(कहा|कही|बोला|बोली|बोले|पूछा|था|थी|थे)\s*-\s*(?=[\u0900-\u0963])")
 ENDINGS = ("को", "का", "की", "के", "से", "में", "ने", "पर", "तक")
 
@@ -173,7 +175,8 @@ def main(dump):
             return word
 
         text = WORD.sub(mend, text)
-        text = re.sub(r"\s+([।?!,;])", r"\1", text)
+        # But "। ।।)" is a full stop and then eight annas.
+        text = re.sub(r"\s+(?!।+\s*\))([।?!,;])", r"\1", text)
         text = re.sub(r"([\u0900-\u0963]+) - (?=\1(?![\u0900-\u0963]))", r"\1-", text)
         # "बोली-कर चुके" is somebody speaking after a dash, not one word.
         text = SPEAKING.sub(r"\1 — ", text)
@@ -209,7 +212,7 @@ def main(dump):
                 words=story["words"],
                 # A paragraph: the page it begins on, then its sentences.
                 paragraphs=[
-                    [page, *[s.strip() for s in re.findall(r"[^।?!]+[।?!]*[\"”’')]*", part) if WORD.search(s)]]
+                    [page, *[s.strip() for s in SENTENCE.findall(part) if WORD.search(s)]]
                     for page, part in story["parts"]
                 ],
             )
